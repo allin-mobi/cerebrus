@@ -1847,7 +1847,7 @@ body.cb-lectura #cb-editor-vacio .cuerpo{opacity:.4;pointer-events:none}
 #cb-cli-lista .t{padding:6px 11px 4px;font:600 .58rem 'IBM Plex Mono',monospace;letter-spacing:1px;text-transform:uppercase;color:#8a8173}
 #cb-cli-lista button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #2a2520;color:#ede0cc;padding:7px 11px;cursor:pointer;font:400 .82rem Inter,system-ui,sans-serif}
 #cb-cli-lista button.on, #cb-cli-lista button:hover{background:rgba(212,162,76,.14)}
-#cb-cli-lista button .d{display:block;font-size:.7rem;color:#a39a8c;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}`;let Wo=null,Pr=[],er=-1;const Tc=e=>document.getElementById(e);function jc(){Wo&&(Wo.remove(),Wo=null),Pr=[],er=-1}function Ep(e){const t=bC(hC(window.DB&&DB.projects||[],window.P&&P.id),window.__clientesCB);if(Pr=gC(e.value,t).filter(a=>Jt(a.cliente)!==Jt(e.value)||a.email||a.telefono||a.direccion),!Pr.length){jc();return}if(!Tc("cb-estilos-cli")){const a=document.createElement("style");a.id="cb-estilos-cli",a.textContent=yC,document.head.appendChild(a)}Wo||(Wo=document.createElement("div"),Wo.id="cb-cli-lista",Wo.setAttribute("role","listbox"),e.parentElement.appendChild(Wo),Wo.addEventListener("mousedown",a=>{const o=a.target.closest("button[data-i]");o&&(a.preventDefault(),F1(+o.dataset.i))})),er=Math.min(er,Pr.length-1),Wo.innerHTML='<div class="t">Clientes que ya están cargados</div>'+Pr.map((a,o)=>{const n=[a.telefono,a.email,a.direccion||a.obras[0]].filter(Boolean).join(" · ")||a.n+" presupuesto"+(a.n===1?"":"s");return`<button type="button" role="option" data-i="${o}" class="${o===er?"on":""}">${Nh(a.cliente)}<span class="d">${Nh(n)}</span></button>`}).join("")}function F1(e){const t=Pr[e],a=Tc("f-cliente");if(!t||!a)return;a.value=t.cliente;const o=[];[["f-direccion","direccion","dirección"],["f-email","email","email"],["f-telefono","telefono","teléfono"]].forEach(([n,r,s])=>{const i=Tc(n);i&&!i.value.trim()&&t[r]&&(i.value=t[r],o.push(s),i.dispatchEvent(new Event("input",{bubbles:!0})))}),a.dispatchEvent(new Event("input",{bubbles:!0})),jc(),o.length&&window.toast&&window.toast("✓ "+t.cliente+": se completaron "+o.join(", "))}function Qh(){const e=Tc("f-cliente");!e||!e.dataset||typeof e.addEventListener!="function"||e.dataset.cbCli||(e.dataset.cbCli="1",e.setAttribute("aria-autocomplete","list"),e.addEventListener("input",()=>{er=-1,Ep(e)}),e.addEventListener("focus",()=>{e.value.trim().length>=2&&Ep(e)}),e.addEventListener("blur",()=>setTimeout(jc,120)),e.addEventListener("keydown",t=>{Wo&&(t.key==="ArrowDown"||t.key==="ArrowUp"?(t.preventDefault(),er=(er+(t.key==="ArrowDown"?1:-1)+Pr.length)%Pr.length,Ep(e)):t.key==="Enter"&&er>=0?(t.preventDefault(),F1(er)):t.key==="Escape"&&(t.stopPropagation(),jc()))}))}typeof document!="undefined"&&(document.readyState==="loading"?document.addEventListener("DOMContentLoaded",Qh):Qh());const oi=e=>document.getElementById(e);function xC(){const e=oi("sidebar"),t=oi("cb-btn-proyectos");if(!e||!t)return;const o=(t.offsetParent?t:document.getElementById("cb-mas-cot")||t).getBoundingClientRect();e.style.left=Math.max(12,Math.min(o.left,window.innerWidth-Math.min(360,window.innerWidth-24)-12))+"px",e.style.top=o.bottom+6+"px",e.classList.add("abierto"),t.setAttribute("aria-expanded","true"),setTimeout(()=>{var n;return(n=oi("proj-search"))==null?void 0:n.focus()},0)}function Dl(){var e,t;(e=oi("sidebar"))==null||e.classList.remove("abierto"),(t=oi("cb-btn-proyectos"))==null||t.setAttribute("aria-expanded","false")}const Cp=()=>{var e;return!!((e=oi("sidebar"))!=null&&e.classList.contains("abierto"))};typeof document!="undefined"&&(document.addEventListener("click",e=>{const t=e.target;if(t.closest&&t.closest("#cb-btn-proyectos")){Cp()?Dl():xC();return}if(Cp()){if(t.closest('#sidebar [data-action="proj-open"]')&&!t.closest('[data-action="proj-del"]')){setTimeout(Dl,0);return}!t.closest("#sidebar")&&!t.closest('[role="dialog"], .toast, #toast')&&Dl()}}),document.addEventListener("keydown",e=>{e.key==="Escape"&&Cp()&&Dl()}));Yg();zi();ha();pa();hs();fo();_initialPlacardSnap&&Ed(_initialPlacardSnap);bt();oa();_i();Ni();typeof Ye=="function"&&Ye();typeof Zt=="function"&&Zt();ld();Ot();typeof cn=="function"&&cn();un();(function(){const t=document.getElementById("app-version");if(!t)return;const a="50.0.0",o="02/12/2026 23:12";t.textContent=`Cotizator v${a} · ${o}`})();const wC=Symbol.for("@supabase/supabase-js.traceContextExtractor");function EC(){return globalThis[wC]}function Fd(e,t){var a={};for(var o in e)Object.prototype.hasOwnProperty.call(e,o)&&t.indexOf(o)<0&&(a[o]=e[o]);if(e!=null&&typeof Object.getOwnPropertySymbols=="function")for(var n=0,o=Object.getOwnPropertySymbols(e);n<o.length;n++)t.indexOf(o[n])<0&&Object.prototype.propertyIsEnumerable.call(e,o[n])&&(a[o[n]]=e[o[n]]);return a}function CC(e,t,a,o){function n(r){return r instanceof a?r:new a(function(s){s(r)})}return new(a||(a=Promise))(function(r,s){function i(c){try{l(o.next(c))}catch(d){s(d)}}function A(c){try{l(o.throw(c))}catch(d){s(d)}}function l(c){c.done?r(c.value):n(c.value).then(i,A)}l((o=o.apply(e,t||[])).next())})}const kC=e=>e?(...t)=>e(...t):(...t)=>fetch(...t);class Nm extends Error{constructor(t,a="FunctionsError",o){super(t),this.name=a,this.context=o}toJSON(){return{name:this.name,message:this.message,context:this.context}}}class SC extends Nm{constructor(t){super("Failed to send a request to the Edge Function","FunctionsFetchError",t)}}class Jh extends Nm{constructor(t){super("Relay Error invoking the Edge Function","FunctionsRelayError",t)}}class Vh extends Nm{constructor(t){super("Edge Function returned a non-2xx status code","FunctionsHttpError",t)}}var Wp;(function(e){e.Any="any",e.ApNortheast1="ap-northeast-1",e.ApNortheast2="ap-northeast-2",e.ApSouth1="ap-south-1",e.ApSoutheast1="ap-southeast-1",e.ApSoutheast2="ap-southeast-2",e.CaCentral1="ca-central-1",e.EuCentral1="eu-central-1",e.EuWest1="eu-west-1",e.EuWest2="eu-west-2",e.EuWest3="eu-west-3",e.SaEast1="sa-east-1",e.UsEast1="us-east-1",e.UsWest1="us-west-1",e.UsWest2="us-west-2"})(Wp||(Wp={}));class IC{constructor(t,{headers:a={},customFetch:o,region:n=Wp.Any}={}){this.url=t,this.headers=a,this.region=n,this.fetch=kC(o)}setAuth(t){this.headers.Authorization=`Bearer ${t}`}invoke(t){return CC(this,arguments,void 0,function*(a,o={}){var n,r;let s,i,A;try{const{headers:l,method:c,body:d,signal:p,timeout:u}=o;let f={},{region:h}=o;h||(h=this.region);const m=new URL(`${this.url}/${a}`);h&&h!=="any"&&(f["x-region"]=h,m.searchParams.set("forceFunctionRegion",h));let g;const x=!!l&&Object.keys(l).some(k=>k.toLowerCase()==="content-type");d&&!x?typeof Blob!="undefined"&&d instanceof Blob||d instanceof ArrayBuffer?(f["Content-Type"]=d.type||"application/octet-stream",g=d):typeof d=="string"?(f["Content-Type"]="text/plain",g=d):typeof FormData!="undefined"&&d instanceof FormData?g=d:(f["Content-Type"]="application/json",g=JSON.stringify(d)):d&&typeof d!="string"&&!(typeof Blob!="undefined"&&d instanceof Blob)&&!(d instanceof ArrayBuffer)&&!(typeof FormData!="undefined"&&d instanceof FormData)?g=JSON.stringify(d):g=d;let y=p;u&&(i=new AbortController,s=setTimeout(()=>i.abort(),u),p?(y=i.signal,A=()=>i.abort(),p.addEventListener("abort",A)):y=i.signal);const w=yield this.fetch(m.toString(),{method:c||"POST",headers:Object.assign(Object.assign(Object.assign({},f),this.headers),l),body:g,signal:y}).catch(k=>{throw new SC(k)}),S=w.headers.get("x-relay-error");if(S&&S==="true")throw new Jh(w);if(!w.ok)throw new Vh(w);let E=((n=w.headers.get("Content-Type"))!==null&&n!==void 0?n:"text/plain").split(";")[0].trim().toLowerCase(),C;return E==="application/json"?C=yield w.json():E==="application/octet-stream"||E==="application/pdf"?C=yield w.blob():E==="text/event-stream"?C=w:E==="multipart/form-data"?C=yield w.formData():C=yield w.text(),{data:C,error:null,response:w}}catch(l){return{data:null,error:l,response:l instanceof Vh||l instanceof Jh?l.context:void 0}}finally{s&&clearTimeout(s),A&&((r=o.signal)===null||r===void 0||r.removeEventListener("abort",A))}})}}var ni=class extends Error{constructor(e){super(e.message),this.name="PostgrestError",this.details=e.details,this.hint=e.hint,this.code=e.code}toJSON(){return{name:this.name,message:this.message,details:this.details,hint:this.hint,code:this.code}}};const D1=3,Kh=e=>Math.min(1e3*2**e,3e4),PC=[520,503],_1=["GET","HEAD","OPTIONS"];function DA(e){"@babel/helpers - typeof";return DA=typeof Symbol=="function"&&typeof Symbol.iterator=="symbol"?function(t){return typeof t}:function(t){return t&&typeof Symbol=="function"&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t},DA(e)}function MC(e,t){if(DA(e)!="object"||!e)return e;var a=e[Symbol.toPrimitive];if(a!==void 0){var o=a.call(e,t);if(DA(o)!="object")return o;throw new TypeError("@@toPrimitive must return a primitive value.")}return(t==="string"?String:Number)(e)}function BC(e){var t=MC(e,"string");return DA(t)=="symbol"?t:t+""}function TC(e,t,a){return(t=BC(t))in e?Object.defineProperty(e,t,{value:a,enumerable:!0,configurable:!0,writable:!0}):e[t]=a,e}function Gh(e,t){var a=Object.keys(e);if(Object.getOwnPropertySymbols){var o=Object.getOwnPropertySymbols(e);t&&(o=o.filter(function(n){return Object.getOwnPropertyDescriptor(e,n).enumerable})),a.push.apply(a,o)}return a}function ns(e){for(var t=1;t<arguments.length;t++){var a=arguments[t]!=null?arguments[t]:{};t%2?Gh(Object(a),!0).forEach(function(o){TC(e,o,a[o])}):Object.getOwnPropertyDescriptors?Object.defineProperties(e,Object.getOwnPropertyDescriptors(a)):Gh(Object(a)).forEach(function(o){Object.defineProperty(e,o,Object.getOwnPropertyDescriptor(a,o))})}return e}function Wh(e,t){return new Promise(a=>{if(t!=null&&t.aborted){a();return}const o=setTimeout(()=>{t==null||t.removeEventListener("abort",n),a()},e);function n(){clearTimeout(o),a()}t==null||t.addEventListener("abort",n)})}function jC(e,t,a,o){return!(!o||a>=D1||!_1.includes(e)||!PC.includes(t))}async function z1(e,t,a,o){let n=0;for(;;){const A=ns({},a.headers);n>0&&(A["X-Retry-Count"]=String(n));let l;try{l=await e(t,{method:a.method,headers:A,body:a.body,signal:a.signal})}catch(c){var r;if((c==null?void 0:c.name)==="AbortError"||(c==null?void 0:c.code)==="ABORT_ERR"||(c==null?void 0:c.name)==="TimeoutError"&&(!((r=a.signal)===null||r===void 0)&&r.aborted)||!_1.includes(a.method))throw c;if(o&&n<D1){const d=Kh(n);n++,await Wh(d,a.signal);continue}throw c}if(jC(a.method,l.status,n,o)){var s,i;const c=(s=(i=l.headers)===null||i===void 0?void 0:i.get("Retry-After"))!==null&&s!==void 0?s:null,d=c!==null?Math.max(0,parseInt(c,10)||0)*1e3:Kh(n);await l.text(),n++,await Wh(d,a.signal);continue}return l}}var HC=class{constructor(e){var t,a,o,n,r;this.shouldThrowOnError=!1,this.retryEnabled=!0,this.method=e.method,this.url=e.url,this.headers=new Headers(e.headers),this.schema=e.schema,this.body=e.body,this.shouldThrowOnError=(t=e.shouldThrowOnError)!==null&&t!==void 0?t:!1,this.signal=e.signal,this.isMaybeSingle=(a=e.isMaybeSingle)!==null&&a!==void 0?a:!1,this.shouldStripNulls=(o=e.shouldStripNulls)!==null&&o!==void 0?o:!1,this.urlLengthLimit=(n=e.urlLengthLimit)!==null&&n!==void 0?n:8e3,this.retryEnabled=(r=e.retry)!==null&&r!==void 0?r:!0,e.fetch?this.fetch=e.fetch:this.fetch=fetch}throwOnError(){return this.shouldThrowOnError=!0,this}stripNulls(){if(this.headers.get("Accept")==="text/csv")throw new Error("stripNulls() cannot be used with csv()");return this.shouldStripNulls=!0,this}setHeader(e,t){return this.headers=new Headers(this.headers),this.headers.set(e,t),this}retry(e){return this.retryEnabled=e,this}then(e,t){var a=this;if(this.schema===void 0||(["GET","HEAD"].includes(this.method)?this.headers.set("Accept-Profile",this.schema):this.headers.set("Content-Profile",this.schema)),this.method!=="GET"&&this.method!=="HEAD"&&this.headers.set("Content-Type","application/json"),this.shouldStripNulls){const s=this.headers.get("Accept");s==="application/vnd.pgrst.object+json"?this.headers.set("Accept","application/vnd.pgrst.object+json;nulls=stripped"):(!s||s==="application/json")&&this.headers.set("Accept","application/vnd.pgrst.array+json;nulls=stripped")}const o=this.fetch;let r=(async()=>{const s={};a.headers.forEach((A,l)=>{s[l]=A});const i=await z1(o,a.url.toString(),{method:a.method,headers:s,body:JSON.stringify(a.body,(A,l)=>typeof l=="bigint"?l.toString():l),signal:a.signal},a.retryEnabled);return await a.processResponse(i)})();return this.shouldThrowOnError||(r=r.catch(s=>{var i;let A="",l="",c="";const d=s==null?void 0:s.cause;if(d){var p,u,f,h;const x=(p=d==null?void 0:d.message)!==null&&p!==void 0?p:"",y=(u=d==null?void 0:d.code)!==null&&u!==void 0?u:"";A=`${(f=s==null?void 0:s.name)!==null&&f!==void 0?f:"FetchError"}: ${s==null?void 0:s.message}`,A+=`
+#cb-cli-lista button .d{display:block;font-size:.7rem;color:#a39a8c;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}`;let Wo=null,Pr=[],er=-1;const Tc=e=>document.getElementById(e);function jc(){Wo&&(Wo.remove(),Wo=null),Pr=[],er=-1}function Ep(e){const t=bC(hC(window.DB&&DB.projects||[],window.P&&P.id),window.__clientesCB);if(Pr=gC(e.value,t).filter(a=>Jt(a.cliente)!==Jt(e.value)||a.email||a.telefono||a.direccion),!Pr.length){jc();return}if(!Tc("cb-estilos-cli")){const a=document.createElement("style");a.id="cb-estilos-cli",a.textContent=yC,document.head.appendChild(a)}Wo||(Wo=document.createElement("div"),Wo.id="cb-cli-lista",Wo.setAttribute("role","listbox"),e.parentElement.appendChild(Wo),Wo.addEventListener("mousedown",a=>{const o=a.target.closest("button[data-i]");o&&(a.preventDefault(),F1(+o.dataset.i))})),er=Math.min(er,Pr.length-1),Wo.innerHTML='<div class="t">Clientes que ya están cargados</div>'+Pr.map((a,o)=>{const n=[a.telefono,a.email,a.direccion||a.obras[0]].filter(Boolean).join(" · ")||a.n+" presupuesto"+(a.n===1?"":"s");return`<button type="button" role="option" data-i="${o}" class="${o===er?"on":""}">${Nh(a.cliente)}<span class="d">${Nh(n)}</span></button>`}).join("")}function F1(e){const t=Pr[e],a=Tc("f-cliente");if(!t||!a)return;a.value=t.cliente;const o=[];[["f-direccion","direccion","dirección"],["f-email","email","email"],["f-telefono","telefono","teléfono"]].forEach(([n,r,s])=>{const i=Tc(n);i&&!i.value.trim()&&t[r]&&(i.value=t[r],o.push(s),i.dispatchEvent(new Event("input",{bubbles:!0})))}),a.dispatchEvent(new Event("input",{bubbles:!0})),jc(),o.length&&window.toast&&window.toast("✓ "+t.cliente+": se completaron "+o.join(", "))}function Qh(){const e=Tc("f-cliente");!e||!e.dataset||typeof e.addEventListener!="function"||e.dataset.cbCli||(e.dataset.cbCli="1",e.setAttribute("aria-autocomplete","list"),e.addEventListener("input",()=>{er=-1,Ep(e)}),e.addEventListener("focus",()=>{e.value.trim().length>=2&&Ep(e)}),e.addEventListener("blur",()=>setTimeout(jc,120)),e.addEventListener("keydown",t=>{Wo&&(t.key==="ArrowDown"||t.key==="ArrowUp"?(t.preventDefault(),er=(er+(t.key==="ArrowDown"?1:-1)+Pr.length)%Pr.length,Ep(e)):t.key==="Enter"&&er>=0?(t.preventDefault(),F1(er)):t.key==="Escape"&&(t.stopPropagation(),jc()))}))}typeof document!="undefined"&&(document.readyState==="loading"?document.addEventListener("DOMContentLoaded",Qh):Qh());const oi=e=>document.getElementById(e);function xC(){const e=oi("sidebar"),t=oi("cb-btn-proyectos");if(!e||!t)return;const o=(t.offsetParent?t:document.getElementById("cb-mas-cot")||t).getBoundingClientRect();e.style.left=Math.max(12,Math.min(o.left,window.innerWidth-Math.min(360,window.innerWidth-24)-12))+"px",e.style.top=o.bottom+6+"px",e.classList.add("abierto"),t.setAttribute("aria-expanded","true"),setTimeout(()=>{var n;return(n=oi("proj-search"))==null?void 0:n.focus()},0)}function Dl(){var e,t;(e=oi("sidebar"))==null||e.classList.remove("abierto"),(t=oi("cb-btn-proyectos"))==null||t.setAttribute("aria-expanded","false")}const Cp=()=>{var e;return!!((e=oi("sidebar"))!=null&&e.classList.contains("abierto"))};typeof document!="undefined"&&(document.addEventListener("click",e=>{const t=e.target;if(t.closest&&t.closest("#cb-btn-proyectos")){Cp()?Dl():xC();return}if(Cp()){if(t.closest('#sidebar [data-action="proj-open"]')&&!t.closest('[data-action="proj-del"]')){setTimeout(Dl,0);return}!t.closest("#sidebar")&&!t.closest('[role="dialog"], .toast, #toast')&&Dl()}}),document.addEventListener("keydown",e=>{e.key==="Escape"&&Cp()&&Dl()}));Yg();zi();ha();pa();hs();fo();_initialPlacardSnap&&Ed(_initialPlacardSnap);bt();oa();_i();Ni();typeof Ye=="function"&&Ye();typeof Zt=="function"&&Zt();ld();Ot();typeof cn=="function"&&cn();un();(function(){const t=document.getElementById("app-version");if(!t)return;const a="50.0.0",o="03/12/2026 10:16";t.textContent=`Cotizator v${a} · ${o}`})();const wC=Symbol.for("@supabase/supabase-js.traceContextExtractor");function EC(){return globalThis[wC]}function Fd(e,t){var a={};for(var o in e)Object.prototype.hasOwnProperty.call(e,o)&&t.indexOf(o)<0&&(a[o]=e[o]);if(e!=null&&typeof Object.getOwnPropertySymbols=="function")for(var n=0,o=Object.getOwnPropertySymbols(e);n<o.length;n++)t.indexOf(o[n])<0&&Object.prototype.propertyIsEnumerable.call(e,o[n])&&(a[o[n]]=e[o[n]]);return a}function CC(e,t,a,o){function n(r){return r instanceof a?r:new a(function(s){s(r)})}return new(a||(a=Promise))(function(r,s){function i(c){try{l(o.next(c))}catch(d){s(d)}}function A(c){try{l(o.throw(c))}catch(d){s(d)}}function l(c){c.done?r(c.value):n(c.value).then(i,A)}l((o=o.apply(e,t||[])).next())})}const kC=e=>e?(...t)=>e(...t):(...t)=>fetch(...t);class Nm extends Error{constructor(t,a="FunctionsError",o){super(t),this.name=a,this.context=o}toJSON(){return{name:this.name,message:this.message,context:this.context}}}class SC extends Nm{constructor(t){super("Failed to send a request to the Edge Function","FunctionsFetchError",t)}}class Jh extends Nm{constructor(t){super("Relay Error invoking the Edge Function","FunctionsRelayError",t)}}class Vh extends Nm{constructor(t){super("Edge Function returned a non-2xx status code","FunctionsHttpError",t)}}var Wp;(function(e){e.Any="any",e.ApNortheast1="ap-northeast-1",e.ApNortheast2="ap-northeast-2",e.ApSouth1="ap-south-1",e.ApSoutheast1="ap-southeast-1",e.ApSoutheast2="ap-southeast-2",e.CaCentral1="ca-central-1",e.EuCentral1="eu-central-1",e.EuWest1="eu-west-1",e.EuWest2="eu-west-2",e.EuWest3="eu-west-3",e.SaEast1="sa-east-1",e.UsEast1="us-east-1",e.UsWest1="us-west-1",e.UsWest2="us-west-2"})(Wp||(Wp={}));class IC{constructor(t,{headers:a={},customFetch:o,region:n=Wp.Any}={}){this.url=t,this.headers=a,this.region=n,this.fetch=kC(o)}setAuth(t){this.headers.Authorization=`Bearer ${t}`}invoke(t){return CC(this,arguments,void 0,function*(a,o={}){var n,r;let s,i,A;try{const{headers:l,method:c,body:d,signal:p,timeout:u}=o;let f={},{region:h}=o;h||(h=this.region);const m=new URL(`${this.url}/${a}`);h&&h!=="any"&&(f["x-region"]=h,m.searchParams.set("forceFunctionRegion",h));let g;const x=!!l&&Object.keys(l).some(k=>k.toLowerCase()==="content-type");d&&!x?typeof Blob!="undefined"&&d instanceof Blob||d instanceof ArrayBuffer?(f["Content-Type"]=d.type||"application/octet-stream",g=d):typeof d=="string"?(f["Content-Type"]="text/plain",g=d):typeof FormData!="undefined"&&d instanceof FormData?g=d:(f["Content-Type"]="application/json",g=JSON.stringify(d)):d&&typeof d!="string"&&!(typeof Blob!="undefined"&&d instanceof Blob)&&!(d instanceof ArrayBuffer)&&!(typeof FormData!="undefined"&&d instanceof FormData)?g=JSON.stringify(d):g=d;let y=p;u&&(i=new AbortController,s=setTimeout(()=>i.abort(),u),p?(y=i.signal,A=()=>i.abort(),p.addEventListener("abort",A)):y=i.signal);const w=yield this.fetch(m.toString(),{method:c||"POST",headers:Object.assign(Object.assign(Object.assign({},f),this.headers),l),body:g,signal:y}).catch(k=>{throw new SC(k)}),S=w.headers.get("x-relay-error");if(S&&S==="true")throw new Jh(w);if(!w.ok)throw new Vh(w);let E=((n=w.headers.get("Content-Type"))!==null&&n!==void 0?n:"text/plain").split(";")[0].trim().toLowerCase(),C;return E==="application/json"?C=yield w.json():E==="application/octet-stream"||E==="application/pdf"?C=yield w.blob():E==="text/event-stream"?C=w:E==="multipart/form-data"?C=yield w.formData():C=yield w.text(),{data:C,error:null,response:w}}catch(l){return{data:null,error:l,response:l instanceof Vh||l instanceof Jh?l.context:void 0}}finally{s&&clearTimeout(s),A&&((r=o.signal)===null||r===void 0||r.removeEventListener("abort",A))}})}}var ni=class extends Error{constructor(e){super(e.message),this.name="PostgrestError",this.details=e.details,this.hint=e.hint,this.code=e.code}toJSON(){return{name:this.name,message:this.message,details:this.details,hint:this.hint,code:this.code}}};const D1=3,Kh=e=>Math.min(1e3*2**e,3e4),PC=[520,503],_1=["GET","HEAD","OPTIONS"];function DA(e){"@babel/helpers - typeof";return DA=typeof Symbol=="function"&&typeof Symbol.iterator=="symbol"?function(t){return typeof t}:function(t){return t&&typeof Symbol=="function"&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t},DA(e)}function MC(e,t){if(DA(e)!="object"||!e)return e;var a=e[Symbol.toPrimitive];if(a!==void 0){var o=a.call(e,t);if(DA(o)!="object")return o;throw new TypeError("@@toPrimitive must return a primitive value.")}return(t==="string"?String:Number)(e)}function BC(e){var t=MC(e,"string");return DA(t)=="symbol"?t:t+""}function TC(e,t,a){return(t=BC(t))in e?Object.defineProperty(e,t,{value:a,enumerable:!0,configurable:!0,writable:!0}):e[t]=a,e}function Gh(e,t){var a=Object.keys(e);if(Object.getOwnPropertySymbols){var o=Object.getOwnPropertySymbols(e);t&&(o=o.filter(function(n){return Object.getOwnPropertyDescriptor(e,n).enumerable})),a.push.apply(a,o)}return a}function ns(e){for(var t=1;t<arguments.length;t++){var a=arguments[t]!=null?arguments[t]:{};t%2?Gh(Object(a),!0).forEach(function(o){TC(e,o,a[o])}):Object.getOwnPropertyDescriptors?Object.defineProperties(e,Object.getOwnPropertyDescriptors(a)):Gh(Object(a)).forEach(function(o){Object.defineProperty(e,o,Object.getOwnPropertyDescriptor(a,o))})}return e}function Wh(e,t){return new Promise(a=>{if(t!=null&&t.aborted){a();return}const o=setTimeout(()=>{t==null||t.removeEventListener("abort",n),a()},e);function n(){clearTimeout(o),a()}t==null||t.addEventListener("abort",n)})}function jC(e,t,a,o){return!(!o||a>=D1||!_1.includes(e)||!PC.includes(t))}async function z1(e,t,a,o){let n=0;for(;;){const A=ns({},a.headers);n>0&&(A["X-Retry-Count"]=String(n));let l;try{l=await e(t,{method:a.method,headers:A,body:a.body,signal:a.signal})}catch(c){var r;if((c==null?void 0:c.name)==="AbortError"||(c==null?void 0:c.code)==="ABORT_ERR"||(c==null?void 0:c.name)==="TimeoutError"&&(!((r=a.signal)===null||r===void 0)&&r.aborted)||!_1.includes(a.method))throw c;if(o&&n<D1){const d=Kh(n);n++,await Wh(d,a.signal);continue}throw c}if(jC(a.method,l.status,n,o)){var s,i;const c=(s=(i=l.headers)===null||i===void 0?void 0:i.get("Retry-After"))!==null&&s!==void 0?s:null,d=c!==null?Math.max(0,parseInt(c,10)||0)*1e3:Kh(n);await l.text(),n++,await Wh(d,a.signal);continue}return l}}var HC=class{constructor(e){var t,a,o,n,r;this.shouldThrowOnError=!1,this.retryEnabled=!0,this.method=e.method,this.url=e.url,this.headers=new Headers(e.headers),this.schema=e.schema,this.body=e.body,this.shouldThrowOnError=(t=e.shouldThrowOnError)!==null&&t!==void 0?t:!1,this.signal=e.signal,this.isMaybeSingle=(a=e.isMaybeSingle)!==null&&a!==void 0?a:!1,this.shouldStripNulls=(o=e.shouldStripNulls)!==null&&o!==void 0?o:!1,this.urlLengthLimit=(n=e.urlLengthLimit)!==null&&n!==void 0?n:8e3,this.retryEnabled=(r=e.retry)!==null&&r!==void 0?r:!0,e.fetch?this.fetch=e.fetch:this.fetch=fetch}throwOnError(){return this.shouldThrowOnError=!0,this}stripNulls(){if(this.headers.get("Accept")==="text/csv")throw new Error("stripNulls() cannot be used with csv()");return this.shouldStripNulls=!0,this}setHeader(e,t){return this.headers=new Headers(this.headers),this.headers.set(e,t),this}retry(e){return this.retryEnabled=e,this}then(e,t){var a=this;if(this.schema===void 0||(["GET","HEAD"].includes(this.method)?this.headers.set("Accept-Profile",this.schema):this.headers.set("Content-Profile",this.schema)),this.method!=="GET"&&this.method!=="HEAD"&&this.headers.set("Content-Type","application/json"),this.shouldStripNulls){const s=this.headers.get("Accept");s==="application/vnd.pgrst.object+json"?this.headers.set("Accept","application/vnd.pgrst.object+json;nulls=stripped"):(!s||s==="application/json")&&this.headers.set("Accept","application/vnd.pgrst.array+json;nulls=stripped")}const o=this.fetch;let r=(async()=>{const s={};a.headers.forEach((A,l)=>{s[l]=A});const i=await z1(o,a.url.toString(),{method:a.method,headers:s,body:JSON.stringify(a.body,(A,l)=>typeof l=="bigint"?l.toString():l),signal:a.signal},a.retryEnabled);return await a.processResponse(i)})();return this.shouldThrowOnError||(r=r.catch(s=>{var i;let A="",l="",c="";const d=s==null?void 0:s.cause;if(d){var p,u,f,h;const x=(p=d==null?void 0:d.message)!==null&&p!==void 0?p:"",y=(u=d==null?void 0:d.code)!==null&&u!==void 0?u:"";A=`${(f=s==null?void 0:s.name)!==null&&f!==void 0?f:"FetchError"}: ${s==null?void 0:s.message}`,A+=`
 
 Caused by: ${(h=d==null?void 0:d.name)!==null&&h!==void 0?h:"Error"}: ${x}`,y&&(A+=` (${y})`),d!=null&&d.stack&&(A+=`
 ${d.stack}`)}else{var m;A=(m=s==null?void 0:s.stack)!==null&&m!==void 0?m:""}const g=this.url.toString().length;return(s==null?void 0:s.name)==="AbortError"||(s==null?void 0:s.code)==="ABORT_ERR"?(c="",l="Request was aborted (timeout or manual cancellation)",g>this.urlLengthLimit&&(l+=`. Note: Your request URL is ${g} characters, which may exceed server limits. If selecting many fields, consider using views. If filtering with large arrays (e.g., .in('id', [many IDs])), consider using an RPC function to pass values server-side.`)):((d==null?void 0:d.name)==="HeadersOverflowError"||(d==null?void 0:d.code)==="UND_ERR_HEADERS_OVERFLOW")&&(c="",l="HTTP headers exceeded server limits (typically 16KB)",g>this.urlLengthLimit&&(l+=`. Your request URL is ${g} characters. If selecting many fields, consider using views. If filtering with large arrays (e.g., .in('id', [200+ IDs])), consider using an RPC function instead.`)),{success:!1,error:{message:`${(i=s==null?void 0:s.name)!==null&&i!==void 0?i:"FetchError"}: ${s==null?void 0:s.message}`,details:A,hint:l,code:c},data:null,count:null,status:0,statusText:""}})),r.then(e,t)}async processResponse(e){var t=this;let a=null,o=null,n=null,r=e.status,s=e.statusText;if(e.ok){var i,A;if(t.method!=="HEAD"){var l;const u=await e.text();if(u!=="")if(t.headers.get("Accept")==="text/csv")o=u;else if(t.headers.get("Accept")&&(!((l=t.headers.get("Accept"))===null||l===void 0)&&l.includes("application/vnd.pgrst.plan+text")))o=u;else try{o=JSON.parse(u)}catch(f){if(a={message:u},o=null,t.shouldThrowOnError)throw new ni({message:u,details:"",hint:"",code:""})}}const d=(i=t.headers.get("Prefer"))===null||i===void 0?void 0:i.match(/count=(exact|planned|estimated)/),p=(A=e.headers.get("content-range"))===null||A===void 0?void 0:A.split("/");if(d&&p&&p.length>1&&(n=parseInt(p[1])),t.isMaybeSingle&&Array.isArray(o))if(o.length>1){if(a={code:"PGRST116",details:`Results contain ${o.length} rows, application/vnd.pgrst.object+json requires 1 row`,hint:null,message:"JSON object requested, multiple (or no) rows returned"},o=null,n=null,r=406,s="Not Acceptable",t.shouldThrowOnError){var c;throw new ni(ns(ns({},a),{},{hint:(c=a.hint)!==null&&c!==void 0?c:""}))}}else o.length===1?o=o[0]:o=null}else{const d=await e.text();try{a=JSON.parse(d),Array.isArray(a)&&e.status===404&&(o=[],a=null,r=200,s="OK")}catch(p){e.status===404&&d===""?(r=204,s="No Content"):a={message:d}}if(a&&t.shouldThrowOnError)throw new ni(a)}return{success:a===null,error:a,data:o,count:n,status:r,statusText:s}}returns(){return this}overrideTypes(){return this}},LC=class extends HC{throwOnError(){return super.throwOnError()}select(e){let t=!1;const a=(e!=null?e:"*").split("").map(o=>/\s/.test(o)&&!t?"":(o==='"'&&(t=!t),o)).join("");return this.url.searchParams.set("select",a),this.headers.append("Prefer","return=representation"),this}order(e,{ascending:t=!0,nullsFirst:a,foreignTable:o,referencedTable:n=o}={}){const r=n?`${n}.order`:"order",s=this.url.searchParams.get(r);return this.url.searchParams.set(r,`${s?`${s},`:""}${e}.${t?"asc":"desc"}${a===void 0?"":a?".nullsfirst":".nullslast"}`),this}limit(e,{foreignTable:t,referencedTable:a=t}={}){const o=typeof a=="undefined"?"limit":`${a}.limit`;return this.url.searchParams.set(o,`${e}`),this}range(e,t,{foreignTable:a,referencedTable:o=a}={}){const n=typeof o=="undefined"?"offset":`${o}.offset`,r=typeof o=="undefined"?"limit":`${o}.limit`;return this.url.searchParams.set(n,`${e}`),this.url.searchParams.set(r,`${t-e+1}`),this}abortSignal(e){return this.signal=e,this}single(){return this.headers.set("Accept","application/vnd.pgrst.object+json"),this}maybeSingle(){return this.isMaybeSingle=!0,this}csv(){return this.headers.set("Accept","text/csv"),this}geojson(){return this.headers.set("Accept","application/geo+json"),this}explain({analyze:e=!1,verbose:t=!1,settings:a=!1,buffers:o=!1,wal:n=!1,format:r="text"}={}){var s;const i=[e?"analyze":null,t?"verbose":null,a?"settings":null,o?"buffers":null,n?"wal":null].filter(Boolean).join("|"),A=(s=this.headers.get("Accept"))!==null&&s!==void 0?s:"application/json";return this.headers.set("Accept",`application/vnd.pgrst.plan+${r}; for="${A}"; options=${i};`),r==="json"?this:this}rollback(){return this.headers.append("Prefer","tx=rollback"),this}returns(){return this}maxAffected(e){return this.headers.append("Prefer","handling=strict"),this.headers.append("Prefer",`max-affected=${e}`),this}};const Zh=new RegExp("[,()]");var Us=class extends LC{throwOnError(){return super.throwOnError()}eq(e,t){return this.url.searchParams.append(e,`eq.${t}`),this}neq(e,t){return this.url.searchParams.append(e,`neq.${t}`),this}gt(e,t){return this.url.searchParams.append(e,`gt.${t}`),this}gte(e,t){return this.url.searchParams.append(e,`gte.${t}`),this}lt(e,t){return this.url.searchParams.append(e,`lt.${t}`),this}lte(e,t){return this.url.searchParams.append(e,`lte.${t}`),this}like(e,t){return this.url.searchParams.append(e,`like.${t}`),this}likeAllOf(e,t){return this.url.searchParams.append(e,`like(all).{${t.join(",")}}`),this}likeAnyOf(e,t){return this.url.searchParams.append(e,`like(any).{${t.join(",")}}`),this}ilike(e,t){return this.url.searchParams.append(e,`ilike.${t}`),this}ilikeAllOf(e,t){return this.url.searchParams.append(e,`ilike(all).{${t.join(",")}}`),this}ilikeAnyOf(e,t){return this.url.searchParams.append(e,`ilike(any).{${t.join(",")}}`),this}regexMatch(e,t){return this.url.searchParams.append(e,`match.${t}`),this}regexIMatch(e,t){return this.url.searchParams.append(e,`imatch.${t}`),this}is(e,t){return this.url.searchParams.append(e,`is.${t}`),this}isDistinct(e,t){return this.url.searchParams.append(e,`isdistinct.${t}`),this}in(e,t){const a=Array.from(new Set(t)).map(o=>typeof o=="string"&&Zh.test(o)?`"${o}"`:`${o}`).join(",");return this.url.searchParams.append(e,`in.(${a})`),this}notIn(e,t){const a=Array.from(new Set(t)).map(o=>typeof o=="string"&&Zh.test(o)?`"${o}"`:`${o}`).join(",");return this.url.searchParams.append(e,`not.in.(${a})`),this}contains(e,t){return typeof t=="string"?this.url.searchParams.append(e,`cs.${t}`):Array.isArray(t)?this.url.searchParams.append(e,`cs.{${t.join(",")}}`):this.url.searchParams.append(e,`cs.${JSON.stringify(t)}`),this}containedBy(e,t){return typeof t=="string"?this.url.searchParams.append(e,`cd.${t}`):Array.isArray(t)?this.url.searchParams.append(e,`cd.{${t.join(",")}}`):this.url.searchParams.append(e,`cd.${JSON.stringify(t)}`),this}rangeGt(e,t){return this.url.searchParams.append(e,`sr.${t}`),this}rangeGte(e,t){return this.url.searchParams.append(e,`nxl.${t}`),this}rangeLt(e,t){return this.url.searchParams.append(e,`sl.${t}`),this}rangeLte(e,t){return this.url.searchParams.append(e,`nxr.${t}`),this}rangeAdjacent(e,t){return this.url.searchParams.append(e,`adj.${t}`),this}overlaps(e,t){return typeof t=="string"?this.url.searchParams.append(e,`ov.${t}`):this.url.searchParams.append(e,`ov.{${t.join(",")}}`),this}textSearch(e,t,{config:a,type:o}={}){let n="";o==="plain"?n="pl":o==="phrase"?n="ph":o==="websearch"&&(n="w");const r=a===void 0?"":`(${a})`;return this.url.searchParams.append(e,`${n}fts${r}.${t}`),this}match(e){return Object.entries(e).filter(([t,a])=>a!==void 0).forEach(([t,a])=>{this.url.searchParams.append(t,`eq.${a}`)}),this}not(e,t,a){return this.url.searchParams.append(e,`not.${t}.${a}`),this}or(e,{foreignTable:t,referencedTable:a=t}={}){const o=a?`${a}.or`:"or";return this.url.searchParams.append(o,`(${e})`),this}filter(e,t,a){return this.url.searchParams.append(e,`${t}.${a}`),this}},RC=class{constructor(e,{headers:t={},schema:a,fetch:o,urlLengthLimit:n=8e3,retry:r}){this.url=e,this.headers=new Headers(t),this.schema=a,this.fetch=o,this.urlLengthLimit=n,this.retry=r}cloneRequestState(){return{url:new URL(this.url.toString()),headers:new Headers(this.headers)}}select(e,t){const{head:a=!1,count:o}=t!=null?t:{},n=a?"HEAD":"GET";let r=!1;const s=(e!=null?e:"*").split("").map(l=>/\s/.test(l)&&!r?"":(l==='"'&&(r=!r),l)).join(""),{url:i,headers:A}=this.cloneRequestState();return i.searchParams.set("select",s),o&&A.append("Prefer",`count=${o}`),new Us({method:n,url:i,headers:A,schema:this.schema,fetch:this.fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}insert(e,{count:t,defaultToNull:a=!0}={}){var o;const n="POST",{url:r,headers:s}=this.cloneRequestState();if(t&&s.append("Prefer",`count=${t}`),a||s.append("Prefer","missing=default"),Array.isArray(e)){const i=e.reduce((A,l)=>A.concat(Object.keys(l)),[]);if(i.length>0){const A=[...new Set(i)].map(l=>`"${l}"`);r.searchParams.set("columns",A.join(","))}}return new Us({method:n,url:r,headers:s,schema:this.schema,body:e,fetch:(o=this.fetch)!==null&&o!==void 0?o:fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}upsert(e,{onConflict:t,ignoreDuplicates:a=!1,count:o,defaultToNull:n=!0}={}){var r;const s="POST",{url:i,headers:A}=this.cloneRequestState();if(A.append("Prefer",`resolution=${a?"ignore":"merge"}-duplicates`),t!==void 0&&i.searchParams.set("on_conflict",t),o&&A.append("Prefer",`count=${o}`),n||A.append("Prefer","missing=default"),Array.isArray(e)){const l=e.reduce((c,d)=>c.concat(Object.keys(d)),[]);if(l.length>0){const c=[...new Set(l)].map(d=>`"${d}"`);i.searchParams.set("columns",c.join(","))}}return new Us({method:s,url:i,headers:A,schema:this.schema,body:e,fetch:(r=this.fetch)!==null&&r!==void 0?r:fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}update(e,{count:t}={}){var a;const o="PATCH",{url:n,headers:r}=this.cloneRequestState();return t&&r.append("Prefer",`count=${t}`),new Us({method:o,url:n,headers:r,schema:this.schema,body:e,fetch:(a=this.fetch)!==null&&a!==void 0?a:fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}delete({count:e}={}){var t;const a="DELETE",{url:o,headers:n}=this.cloneRequestState();return e&&n.append("Prefer",`count=${e}`),new Us({method:a,url:o,headers:n,schema:this.schema,fetch:(t=this.fetch)!==null&&t!==void 0?t:fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}};function OC(e,t){try{const s=JSON.parse(e);if(s&&typeof s=="object"&&!Array.isArray(s)){var a,o,n,r;return new ni({message:String((a=s.message)!==null&&a!==void 0?a:e),details:(o=s.details)!==null&&o!==void 0?o:"",hint:(n=s.hint)!==null&&n!==void 0?n:"",code:(r=s.code)!==null&&r!==void 0?r:""})}}catch(s){}return new ni({message:e||t,details:"",hint:"",code:""})}function Xh(e,t,a){var o;const n=e;return{success:!1,error:new ni({message:`${(o=n==null?void 0:n.name)!==null&&o!==void 0?o:"FetchError"}: ${n==null?void 0:n.message}`,details:"",hint:"",code:""}),data:null,count:null,status:t,statusText:a}}function $C(e,t){return t===void 0||t<=0?e:(a,o)=>{const n=new AbortController,r=setTimeout(()=>n.abort(),t),s=o==null?void 0:o.signal;if(s){if(s.aborted)return clearTimeout(r),e(a,o);const i=()=>{clearTimeout(r),n.abort()};return s.addEventListener("abort",i,{once:!0}),e(a,ns(ns({},o),{},{signal:n.signal})).finally(()=>{clearTimeout(r),s.removeEventListener("abort",i)})}return e(a,ns(ns({},o),{},{signal:n.signal})).finally(()=>clearTimeout(r))}}var FC=class q1{constructor(t,{headers:a={},schema:o,fetch:n,timeout:r,urlLengthLimit:s=8e3,retry:i,wrapFetch:A}={}){this.url=t,this.headers=new Headers(a),this.schemaName=o,this.urlLengthLimit=s,this.timeout=r,this.wrapFetch=A,this.baseFetch=n!=null?n:globalThis.fetch,this.fetch=this.baseFetch?this.decorateFetch(this.baseFetch):void 0,this.retry=i}decorateFetch(t){return $C(this.wrapFetch?this.wrapFetch(t):t,this.timeout)}from(t,a){var o,n;if(!t||typeof t!="string"||t.trim()==="")throw new Error("Invalid relation name: relation must be a non-empty string.");return new RC(new URL(`${this.url}/${t}`),{headers:new Headers(this.headers),schema:this.schemaName,fetch:a!=null&&a.fetch?this.decorateFetch(a.fetch):this.fetch,urlLengthLimit:(o=a==null?void 0:a.urlLengthLimit)!==null&&o!==void 0?o:this.urlLengthLimit,retry:(n=a==null?void 0:a.retry)!==null&&n!==void 0?n:this.retry})}schema(t){return new q1(this.url,{headers:this.headers,schema:t,fetch:this.baseFetch,timeout:this.timeout,wrapFetch:this.wrapFetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}async getOpenApiSpec(){var t=this,a;const o=new Headers(t.headers);o.set("Accept","application/openapi+json"),t.schemaName&&o.set("Accept-Profile",t.schemaName);const n={};o.forEach((l,c)=>{n[c]=l});const r=(a=t.fetch)!==null&&a!==void 0?a:globalThis.fetch;let s;try{var i;s=await z1(r,`${t.url}/`,{method:"GET",headers:n},(i=t.retry)!==null&&i!==void 0?i:!0)}catch(l){return Xh(l,0,"")}let A;try{A=await s.text()}catch(l){return Xh(l,s.status,s.statusText)}if(s.ok)try{return{success:!0,error:null,data:JSON.parse(A),count:null,status:s.status,statusText:s.statusText}}catch(l){}return{success:!1,error:OC(A,s.statusText),data:null,count:null,status:s.status,statusText:s.statusText}}rpc(t,a={},{head:o=!1,get:n=!1,count:r}={}){var s;let i;const A=new URL(`${this.url}/rpc/${t}`);let l;const c=u=>u!==null&&typeof u=="object"&&(!Array.isArray(u)||u.some(c)),d=o&&Object.values(a).some(c);d?(i="POST",l=a):o||n?(i=o?"HEAD":"GET",Object.entries(a).filter(([u,f])=>f!==void 0).map(([u,f])=>[u,Array.isArray(f)?`{${f.join(",")}}`:`${f}`]).forEach(([u,f])=>{A.searchParams.append(u,f)})):(i="POST",l=a);const p=new Headers(this.headers);return d?p.set("Prefer",r?`count=${r},return=minimal`:"return=minimal"):r&&p.set("Prefer",`count=${r}`),new Us({method:i,url:A,headers:p,schema:this.schemaName,body:l,fetch:(s=this.fetch)!==null&&s!==void 0?s:fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}};class DC{constructor(){}static detectEnvironment(){var t;if(typeof WebSocket!="undefined")return{type:"native",wsConstructor:WebSocket};const a=globalThis;if(typeof globalThis!="undefined"&&typeof a.WebSocket!="undefined")return{type:"native",wsConstructor:a.WebSocket};const o=typeof global!="undefined"?global:void 0;if(o&&typeof o.WebSocket!="undefined")return{type:"native",wsConstructor:o.WebSocket};if(typeof globalThis!="undefined"&&typeof a.WebSocketPair!="undefined"&&typeof globalThis.WebSocket=="undefined")return{type:"cloudflare",error:"Cloudflare Workers detected. WebSocket clients are not supported in Cloudflare Workers.",workaround:"Use Cloudflare Workers WebSocket API for server-side WebSocket handling, or deploy to a different runtime."};if(typeof globalThis!="undefined"&&a.EdgeRuntime||typeof navigator!="undefined"&&(!((t=navigator.userAgent)===null||t===void 0)&&t.includes("Vercel-Edge")))return{type:"unsupported",error:"Edge runtime detected (Vercel Edge/Netlify Edge). WebSockets are not supported in edge functions.",workaround:"Use serverless functions or a different deployment target for WebSocket functionality."};const n=globalThis.process;if(n){const r=n.versions;if(r&&r.node)return{type:"unsupported",error:"Node.js detected but native WebSocket not found.",workaround:"Ensure you are running Node.js 22+ or provide a WebSocket implementation via the transport option."}}return{type:"unsupported",error:"Unknown JavaScript runtime without WebSocket support.",workaround:"Ensure you're running in a supported environment (browser, Node.js, Deno) or provide a custom WebSocket implementation."}}static getWebSocketConstructor(){const t=this.detectEnvironment();if(t.wsConstructor)return t.wsConstructor;let a=t.error||"WebSocket not supported in this environment.";throw t.workaround&&(a+=`
@@ -4959,7 +4959,7 @@ html.cb-celu .toast { bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
       <div class="notice" id="notice" hidden role="status"><p id="notice-text"></p><button type="button" id="notice-x" aria-label="Cerrar aviso">×</button></div>
       <div class="scale-note" id="scale-note" hidden><i></i>Cuadrícula de 10&nbsp;cm</div>
       <div class="labels" id="labels"></div>
-      <div class="abrir-chip" id="abrir-chip" hidden role="status"><span id="abrir-chip-txt"></span><button type="button" id="abrir-mano" hidden title="Pasar la bisagra de esta puerta al otro costado (solo en pantalla)">⇄ Cambiar mano</button><button type="button" id="abrir-cerrar-todo">Cerrar todo</button><button type="button" id="abrir-salir" aria-label="Dejar de abrir">×</button></div>
+      <div class="abrir-chip" id="abrir-chip" hidden role="status"><span id="abrir-chip-txt"></span><button type="button" id="abrir-mano" hidden title="Pasar la bisagra de esta puerta al otro costado (queda guardado en esta compu)">⇄ Cambiar mano</button><button type="button" id="abrir-pist" hidden title="Alacena: abrir esta puerta para arriba con pistones, o volver a bisagra común (queda guardado en esta compu)">↥ Pistón</button><button type="button" id="abrir-cerrar-todo">Cerrar todo</button><button type="button" id="abrir-salir" aria-label="Dejar de abrir">×</button></div>
       <div class="pick-rect" id="pick-rect" hidden></div>
       <div class="sel-rect" id="sel-rect" hidden><span></span></div>
       <div class="pick-bar" id="pick-bar" hidden role="status">
@@ -8696,6 +8696,7 @@ $('#btn-abrir').addEventListener('click', () => setAbrir(!abrirMode));   // Cere
 $('#btn-herrajes').addEventListener('click', () => verHerrajes(!herrVer));   // Cerebrus
 $('#abrir-cerrar-todo').addEventListener('click', () => cerrarTodo());
 $('#abrir-mano').addEventListener('click', () => cambiarMano());
+$('#abrir-pist').addEventListener('click', () => cambiarPiston());   // Cerebrus (Coco 03/12): alacena con pistones
 $('#abrir-salir').addEventListener('click', () => setAbrir(false));
 $('#btn-showall').addEventListener('click', showAll);
 $('#btn-rotate').addEventListener('click', () => {
@@ -9660,6 +9661,8 @@ function prepararAbrir() {
   moviles = [];
   if (!model) return;
   const U = 1 / (model.toMM || 1);
+  const aper = leerAperturas();   // Cerebrus (Coco 03/12): mano o pistón elegidos a mano en esta compu
+  let zPiso = Infinity; for (const p of model.pieces) zPiso = Math.min(zPiso, cajaDe(p).mn[2]);
   // "marco" = piezas dibujadas en las mismas coordenadas: cada módulo del Cotizator es uno; un plano de Rhino, todo junto
   const marcos = new Map();
   const conMod = !!(model.modulos && model.modulos.length);
@@ -9753,7 +9756,12 @@ function prepararAbrir() {
         }
         if (!lado) lado = 'der';
       }
-      const mv = { tipo: 'gira', que: 'puerta', pieces: [p], g, lado, ladoCiego, t: 0, obj: 0 };
+      // alacena (puerta de hasta 1 m de alto, a 1 m o más del piso o con código A1, AI5…): se puede pasar a pistones
+      const alacena = lado === 'arriba' || (b.d[2] <= 1000 * U && (b.mn[2] - zPiso >= 1000 * U || /\\sAI?\\d/i.test(p.name)));
+      const ladoAuto = lado, aMano = aper[String(p.i)];
+      if ((aMano === 'izq' || aMano === 'der') && lado !== 'abajo') lado = aMano;
+      else if (aMano === 'arriba' && alacena) lado = 'arriba';
+      const mv = { tipo: 'gira', que: 'puerta', pieces: [p], g, lado, ladoAuto, alacena, ladoCiego, t: 0, obj: 0 };
       armarGiro(mv);
       moviles.push(mv); p.movil = mv;
     }
@@ -9999,6 +10007,7 @@ function armarHerrajes() {
   for (const mv of moviles) {
     const cands = porMarco.get(mv.marco) || model.pieces;
     try {
+      mv.pist = null;   // se vuelven a armar (la puerta pudo pasar de pistón a bisagra)
       if (mv.tipo === 'gira') { if (!/\\bLAV/i.test(mv.pieces[0].name)) herrajesPuerta(mv, cands, U); }   // el panel del lavavajillas va pegado a su puerta: sin bisagras
       else if (mv.tipo === 'sale') herrajesCajon(mv, cands, U);
     } catch (e) { console.warn('Iris: no pude dibujar los herrajes de', mv.pieces[0]?.name, e); }
@@ -10027,16 +10036,39 @@ function armarGiro(mv) {
   mv.ang = THREE.MathUtils.degToRad(lado === 'arriba' || lado === 'abajo' ? 85 : mv.pilastra ? 90 : 100);
   mv.que = lado === 'arriba' ? 'puerta (pistón)' : lado === 'abajo' ? 'puerta (abre para abajo)' : 'puerta · ' + (mv.pilastra ? 'bisagra pilastra · ' : '') + (lado === 'der' ? 'mano derecha' : 'mano izquierda');
 }
-// "⇄ Cambiar mano": la última puerta tocada pasa la bisagra al otro costado (solo en pantalla)
+// Cerebrus (Coco 03/12): la mano o el pistón que se eligen a mano quedan guardados en ESTA compu para este plano
+const claveAperturas = () => 'iris-aperturas:' + ((model && model.fileName) || '') + ':' + (model ? model.pieces.length : 0);
+function leerAperturas() { try { const a = JSON.parse(localStorage.getItem(claveAperturas()) || '{}'); return a && typeof a === 'object' ? a : {}; } catch (e) { return {}; } }
+// cambia de qué lado abre una puerta: 'izq' / 'der' (bisagra) o 'arriba' (pistones, solo alacenas)
+function ponerLado(mv, lado) {
+  if (!mv || mv.tipo !== 'gira' || mv.lado === lado || mv.lado === 'abajo') return;
+  if (lado === 'arriba' && !mv.alacena) return;
+  if (mv.lado === 'izq' || mv.lado === 'der') mv.ladoBis = mv.lado;   // para volver a la misma mano
+  mv.lado = lado;
+  armarGiro(mv);
+  armarHerrajes();   // Cerebrus: bisagras y pistones donde corresponde
+  if (mv.obj) { mv.t = 0; ponerMovil(mv); animarMoviles(); } else ponerMovil(mv);
+  try {
+    const a = leerAperturas(), k = String(mv.pieces[0].i);
+    if (lado === mv.ladoAuto) delete a[k]; else a[k] = lado;
+    if (Object.keys(a).length) localStorage.setItem(claveAperturas(), JSON.stringify(a)); else localStorage.removeItem(claveAperturas());
+  } catch (e) { /* sin lugar: queda solo en pantalla */ }
+  requestRender(); pintarAbrirChip();
+  if (typeof tpRepintarSiAbierto === 'function') tpRepintarSiAbierto();
+}
+// "⇄ Cambiar mano": la última puerta tocada pasa la bisagra al otro costado
 var ultimoMovil = null;
 function cambiarMano() {
   const mv = ultimoMovil;
   if (!mv || mv.tipo !== 'gira' || !(mv.lado === 'izq' || mv.lado === 'der')) return;
-  mv.lado = mv.lado === 'izq' ? 'der' : 'izq';
-  armarGiro(mv);
-  armarHerrajes();   // Cerebrus: las bisagras pasan al otro costado
-  if (mv.obj) { mv.t = 0; ponerMovil(mv); animarMoviles(); } else ponerMovil(mv);
-  requestRender(); pintarAbrirChip();
+  ponerLado(mv, mv.lado === 'izq' ? 'der' : 'izq');
+}
+// "↥ Pistón" / "↔ Bisagra": alacena que abre para arriba con pistones, o vuelve a bisagra común
+function ladoBisagra(mv) { return mv.ladoBis || (mv.ladoAuto === 'izq' || mv.ladoAuto === 'der' ? mv.ladoAuto : 'der'); }
+function cambiarPiston() {
+  const mv = ultimoMovil;
+  if (!mv || mv.tipo !== 'gira' || !mv.alacena) return;
+  ponerLado(mv, mv.lado === 'arriba' ? ladoBisagra(mv) : 'arriba');
 }
 function ponerMovil(mv) {
   const t = mv.t, e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
@@ -10091,10 +10123,12 @@ function pintarAbrirChip() {
   chip.hidden = !abrirMode;
   if (!abrirMode) return;
   const abiertos = moviles.filter((m) => m.obj).length;
-  const um = ultimoMovil && moviles.includes(ultimoMovil) && ultimoMovil.tipo === 'gira' && (ultimoMovil.lado === 'izq' || ultimoMovil.lado === 'der') ? ultimoMovil : null;
+  const um = ultimoMovil && moviles.includes(ultimoMovil) && ultimoMovil.tipo === 'gira' && (ultimoMovil.lado === 'izq' || ultimoMovil.lado === 'der' || ultimoMovil.lado === 'arriba') ? ultimoMovil : null;
   $('#abrir-chip-txt').textContent = um ? um.que.charAt(0).toUpperCase() + um.que.slice(1)
     : abiertos ? \`\${abiertos} abiert\${abiertos === 1 ? 'o' : 'os'} · tocá para cerrar\` : 'Tocá una puerta o un cajón para abrirlo';
-  $('#abrir-mano').hidden = !um;
+  $('#abrir-mano').hidden = !um || um.lado === 'arriba';
+  $('#abrir-pist').hidden = !um || !um.alacena;   // Cerebrus (Coco 03/12)
+  if (um) $('#abrir-pist').textContent = um.lado === 'arriba' ? '↔ Bisagra común' : '↥ Pistón';
   $('#abrir-cerrar-todo').hidden = !abiertos;
 }
 function setAbrir(on) {
@@ -10328,12 +10362,15 @@ function tpTrazos() {   // texto y cotas (las usan la hoja de cada mueble y las 
     return s;
   };
   // cadena: puntos en mm del mueble → marcas en cada uno y el número en los tramos de 20 mm o más (las juntas de 2–3 mm no)
-  const cadena = (vals, map, fijo, vertical) => {
+  // forzar = tramos [a, b] que llevan número aunque sean chicos (el espesor de un lateral externo): va corrido al costado
+  const cadena = (vals, map, fijo, vertical, forzar = []) => {
     const pts = [...new Set(vals.map((v) => Math.round(v * 2) / 2))].sort((a, b) => a - b).filter((v, i, a) => i === 0 || v - a[i - 1] >= 0.5);
     let s = '';
     for (let i = 1; i < pts.length; i++) {
       const lg = pts[i] - pts[i - 1], a = map(pts[i - 1]), b = map(pts[i]);
+      const chico = lg < 20 && lg >= 5 && forzar.some(([f0, f1]) => Math.abs(f0 - pts[i - 1]) < 1.5 && Math.abs(f1 - pts[i]) < 1.5);
       s += vertical ? dimV(Math.min(a, b), Math.max(a, b), fijo, lg >= 20 ? tpN(lg) : '') : dimH(Math.min(a, b), Math.max(a, b), fijo, lg >= 20 ? tpN(lg) : '');
+      if (chico) s += vertical ? T(fijo + 3.2, (a + b) / 2 + 0.9, tpN(lg), 'text-anchor="start"') : T((a + b) / 2, fijo + 3.3, tpN(lg), 'text-anchor="middle"');
     }
     return s;
   };
@@ -10349,7 +10386,7 @@ function tpHojaSVG(m, nro, total) {
   const kA = ESC.find((k) => entra(k, listas ? 166 : 268, 146)) || 200;   // A: listas a la derecha
   const filasDesp = op.despiece ? tpDespiece(m).length : 0;
   const yListas = (k) => Math.max(104, 40 + H / k + (cotas ? 16 : 8));   // B: las listas empiezan debajo del dibujo
-  const kB = ESC.find((k) => entra(k, 262, 100) && filasDesp * 2.4 + 10 <= 186 - yListas(k)) || 0;   // B: listas abajo
+  const kB = ESC.find((k) => entra(k, 262, 100) && filasDesp * 2.6 + 10 <= 186 - yListas(k)) || 0;   // B: listas abajo
   const abajo = !!(listas && vistas && kB && kB <= kA);
   const e = abajo ? kB : kA;
   const { T, dimH, dimV, cadena } = tpTrazos();
@@ -10397,8 +10434,19 @@ function tpHojaSVG(m, nro, total) {
       const fr = sinHojas
         ? piezas.filter(({ p, r }) => /^ZOC\\b/i.test(p.name) || (r.v1 - r.v0 <= 30 && r.u1 - r.u0 > 100) || (p.movil && p.movil.tipo === 'sale'))   // sin frentes: estantes, piso, techo y cajas de cajón
         : piezas.filter(({ p }) => tpEsFrente(p) || /^ZOC\\b/i.test(p.name));
-      const vs = [0, H, m.zoc, ...fr.flatMap(({ r }) => [r.v0, r.v1])].filter((v) => v >= 0 && v <= H);
-      if (vs.length > 2) c += cadena(vs, Y, X(W) + 5, true);
+      let vs = [0, H, m.zoc, ...fr.flatMap(({ r }) => [r.v0, r.v1])].filter((v) => v >= 0 && v <= H), finosF = [];
+      if (sinHojas) {   // Coco 03/12: sin puertas, solo la cota corrida de los frentines (piso → placa del frentín de abajo → faja → frente → faja), no los cajones por dentro
+        const fh = piezas.filter(({ p, r }) => /^FTIN\\b/i.test(p.name) && r.v1 - r.v0 <= 25 && r.d1 - r.d0 > 25).sort((a, b) => a.r.v0 - b.r.v0);
+        const fv = piezas.filter(({ p, r }) => /^FTIN\\b/i.test(p.name) && r.d1 - r.d0 <= 25 && r.v1 - r.v0 > 25 && r.v1 - r.v0 <= 200);
+        const pis = piezas.filter(({ p }) => /^PISO\\b/i.test(p.name)).sort((a, b) => a.r.v0 - b.r.v0)[0];
+        if (fh.length || fv.length) {
+          // la cara de abajo de cada placa horizontal también marca: hasta abajo de la placa del frentín de arriba = el despunte del lateral
+          vs = [...fv.flatMap(({ r }) => [r.v0, r.v1]), ...fh.map(({ r }) => r.v0)];   // solo la cara de abajo: la de arriba partiría la faja de 70
+          if (fh.length && pis && fh[0].r.v0 - pis.r.v1 >= 20) vs.push(pis.r.v1);
+          finosF = fh.map(({ r }) => [Math.round(r.v0 * 2) / 2, Math.round(r.v1 * 2) / 2]);
+        }
+      }
+      if (vs.length > 2 || (sinHojas && vs.length === 2)) c += cadena(vs, Y, X(W) + 5, true, finosF);
       c += dimV(Y(H), Y(0), X(W) + (vs.length > 2 ? 12 : 5), tpN(H));
       // anchos de los frentes si hay más de uno al lado del otro
       const fs = piezas.filter(({ p }) => /^(PTA|FTE)\\b/i.test(p.name));
@@ -10433,8 +10481,8 @@ function tpHojaSVG(m, nro, total) {
   if (op.despiece) {
     const filas = tpDespiece(m);
     const lim = abajo || !(op.herrajes || op.notas) ? 186 : 130;
-    const rh = Math.max(2.2, Math.min(3.4, (lim - y - 6) / Math.max(1, filas.length)));
-    const fs = Math.min(2.3, rh * 0.72);
+    const rh = Math.max(2.4, Math.min(4, (lim - y - 6) / Math.max(1, filas.length)));   // Coco 03/12: más grande para leer en A4
+    const fs = Math.min(2.8, rh * 0.74);
     side += \`<text class="tit" x="\${cx}" y="\${y}">DESPIECE · lo dibujado</text>\`;
     y += 4;
     const col = [cx, cx + cw * 0.27, cx + cw * 0.36, cx + cw * 0.68];
@@ -10456,7 +10504,7 @@ function tpHojaSVG(m, nro, total) {
     side += \`<text class="tit" x="\${cx}" y="\${y}">HERRAJES · deducidos del dibujo</text>\`;
     y += 1; side += \`<line x1="\${cx}" y1="\${y}" x2="277" y2="\${y}" class="fuerte"/>\`;
     if (!hs.length) { y += 3.6; side += T(cx, y, '— (no se ven puertas ni cajones)', 'class="txt"'); }
-    for (const h of hs) { y += 3.6; side += T(cx, y, h.n + ' × ' + h.t, 'class="txt"'); }
+    for (const h of hs) { y += 4; side += T(cx, y, h.n + ' × ' + h.t, 'class="txt"'); }
     y += 7;
   }
   if (op.notas) {
@@ -10464,14 +10512,14 @@ function tpHojaSVG(m, nro, total) {
     side += \`<text class="tit" x="\${cx}" y="\${y}">NOTAS DE LA OBRA</text>\`;
     y += 1; side += \`<line x1="\${cx}" y1="\${y}" x2="277" y2="\${y}" class="fuerte"/>\`;
     if (!ns.length) { y += 3.6; side += T(cx, y, '— (sin notas abiertas en este mueble)', 'class="txt"'); }
-    const porLinea = Math.floor(cw / 1.25);
+    const porLinea = Math.floor(cw / 1.45);
     for (const n of ns) {
       const tipo = tipoDe(n), col = tipo === 'problema' ? '#d92d20' : tipo === 'tarea' ? '#c4600a' : '#1d5ca6';
       const pal = String(n.text || '').replace(/\\s+/g, ' ').trim().split(' '), lineas = [];
       let l = (tipo === 'problema' ? 'Problema' : tipo === 'tarea' ? 'Tarea' : 'Nota') + ' ' + (n.n || '') + ' · ';
       for (const w of pal) { if ((l + w).length > porLinea) { lineas.push(l); l = '   '; } l += w + ' '; }
       lineas.push(l + (n.autor ? '(' + n.autor + ')' : ''));
-      for (const [i, t] of lineas.entries()) { y += 3.4; if (y > 186) break; side += T(cx, y, t, \`class="txt" \${i ? '' : \`fill="\${col}" font-weight="600"\`}\`); }
+      for (const [i, t] of lineas.entries()) { y += 3.8; if (y > 186) break; side += T(cx, y, t, \`class="txt" \${i ? '' : \`fill="\${col}" font-weight="600"\`}\`); }
       y += 1;
       if (y > 186) break;
     }
@@ -10700,6 +10748,33 @@ function tpVistaSVG(v, nro, total) {
     const Xu = (q) => x0 + (q - U0) / e, Yv = (z) => yTop + (V1 - z) / e;
     const rect = (r, cls) => { const w = (r.u1 - r.u0) / e, h = (r.v1 - r.v0) / e; return w < 0.05 || h < 0.05 ? '' : \`<rect x="\${Xu(r.u0).toFixed(2)}" y="\${Yv(r.v1).toFixed(2)}" width="\${w.toFixed(2)}" height="\${h.toFixed(2)}" class="\${cls}"/>\`; };
     const corta = (t) => t.r.d0 < -1 && t.r.d1 > 1;
+    // Cerebrus (Coco 03/12): las piezas que dan las cotas de taller de cada mueble
+    //   cuerpo = piso + laterales + techo/TP + EBA (sin zócalo, lateral externo, puertas ni frentines) · piso = la placa horizontal
+    //   más baja (PISO; en alacenas y columnas el TP de abajo, no el EBA) · LATE finito = lateral externo visto de canto
+    //   FTIN: la placa horizontal (40 de fondo) y la faja vertical (50 arriba, 70 la intermedia de las cajoneras)
+    const tpInfo = (q) => {
+      if (q._info) return q._info;
+      const N = (p) => String(p.name || '').trim().split(/\\s+/)[0].toUpperCase();
+      const rs = [...q.r].map(([p, r]) => ({ n: N(p), r }));
+      const est = rs.filter((x) => /^(PISO|LAT|TP|TECH|TECHO|EBA|VERT|BASE|INT)$/.test(x.n));
+      const ext = (arr, k0, k1) => arr.length ? [Math.min(...arr.map((x) => x.r[k0])), Math.max(...arr.map((x) => x.r[k1]))] : null;
+      const piso = rs.filter((x) => /^(PISO|TP|BASE)$/.test(x.n) && x.r.v1 - x.r.v0 <= 30).sort((a, b) => a.r.v0 - b.r.v0)[0] || null;
+      const pisos = piso ? rs.filter((x) => x.n === piso.n && Math.abs(x.r.v0 - piso.r.v0) < 5 && x.r.v1 - x.r.v0 <= 30) : [];   // un mueble de 2 cuerpos tiene 2 pisos
+      const latTp = rs.filter((x) => /^(LAT|TP)$/.test(x.n));
+      const I = {
+        alto: ext(est, 'v0', 'v1'),
+        ancho: piso && /^PISO$/.test(piso.n) ? ext(pisos, 'u0', 'u1') : ext(latTp.length ? latTp : est, 'u0', 'u1'),
+        cortes: piso && /^PISO$/.test(piso.n) ? pisos.flatMap((x) => [x.r.u0, x.r.u1]) : [],
+        piso,
+        late: rs.filter((x) => x.n === 'LATE' && x.r.u1 - x.r.u0 <= 40).map((x) => [x.r.u0, x.r.u1]),
+        lateTodos: rs.filter((x) => x.n === 'LATE').map((x) => [x.r.u0, x.r.u1]),   // también los rellenos de frente
+        ftinH: rs.filter((x) => x.n === 'FTIN' && x.r.v1 - x.r.v0 <= 25 && x.r.d1 - x.r.d0 > 25).sort((a, b) => a.r.v0 - b.r.v0),
+        ftinV: rs.filter((x) => x.n === 'FTIN' && x.r.d1 - x.r.d0 <= 25 && x.r.v1 - x.r.v0 > 25 && x.r.v1 - x.r.v0 <= 200),
+      };
+      const us = [...(I.ancho || []), ...I.lateTodos.flat()];
+      I.u0 = us.length ? Math.min(...us) : q.U0; I.u1 = us.length ? Math.max(...us) : q.U1;
+      return (q._info = I);
+    };
     const clase = (t) => corta(t) ? 'cut' : !t.c ? (/^artef/i.test(tpCapa(t.p)) ? 'art' : 'mes') : tpEsFrente(t.p) ? 'fte' : 'pz';
     const lejos = todos.filter((t) => !corta(t)).sort((a, b) => b.r.d0 - a.r.d0 || b.r.d1 - a.r.d1);
     let g = lejos.map((t) => rect(t.r, clase(t))).join('') + todos.filter(corta).map((t) => rect(t.r, 'cut')).join('');
@@ -10722,7 +10797,7 @@ function tpVistaSVG(v, nro, total) {
       }
     }
     // códigos de los muebles que se ven
-    let et = '';
+    let et = '', prof = '';
     const puestas = [];
     for (const c of X.muebles) {
       if (!c.vis) continue;
@@ -10732,19 +10807,43 @@ function tpVistaSVG(v, nro, total) {
       const cx = Xu((cu0 + cu1) / 2), w = c.m.codigo.length * 1.75 + 2.4;
       let cy = Yv((c.V0 + c.V1) / 2);
       if ((cu1 - cu0) / e < w * 0.7) continue;
-      while (puestas.some((q) => Math.abs(q[0] - cx) < (q[2] + w) / 2 + 0.6 && Math.abs(q[1] - cy) < 4.8)) cy += 5;   // dos muebles en el mismo lugar: uno debajo del otro
+      const paso = cotas ? 8.6 : 5;   // con cotas, debajo del globo va la profundidad del piso
+      while (puestas.some((q) => Math.abs(q[0] - cx) < (q[2] + w) / 2 + 0.6 && Math.abs(q[1] - cy) < paso - 0.2)) cy += paso;   // dos muebles en el mismo lugar: uno debajo del otro
       puestas.push([cx, cy, w]);
       et += \`<rect x="\${(cx - w / 2).toFixed(2)}" y="\${(cy - 2.1).toFixed(2)}" width="\${w.toFixed(2)}" height="4.2" rx="2.1"/>\` + T(cx, cy + 1.05, c.m.codigo, 'text-anchor="middle"');
+      const ps = cotas && tpInfo(c).piso;   // Cerebrus (Coco 03/12): profundidad del piso (P) debajo del código
+      if (ps) {   // en su cartelito blanco: que las líneas de atrás no lo empasten (Coco 03/12, se imprime en blanco y negro)
+        const tx = 'P ' + tpN(ps.r.d1 - ps.r.d0), wp = tx.length * 1.8 + 1.6;
+        prof += \`<rect class="fondo" x="\${(cx - wp / 2).toFixed(2)}" y="\${(cy + 2.8).toFixed(2)}" width="\${wp.toFixed(2)}" height="3.9" rx=".6"/>\` + T(cx, cy + 5.75, tx, 'text-anchor="middle"');
+      }
     }
     svg += \`<text class="tit" x="8" y="20">VISTA \${esc(v.nombre.toUpperCase())}\${sinHojas ? ' · SIN PUERTAS NI FRENTES' : ''}</text><g class="dib">\${g}</g><g class="sim">\${sim}</g><g class="etq">\${et}</g>\`;
     if (cotas) {
       const vis = X.muebles.filter((c) => c.vis), dePiso = vis.filter((c) => c.V0 - piso < 250), altos = vis.filter((c) => c.V0 - piso >= 250);
       let c = '';
       if (vis.length) {
-        const MU0 = Math.min(...vis.map((q) => q.U0)), MU1 = Math.max(...vis.map((q) => q.U1));
-        if (altos.length) c += cadena(altos.flatMap((q) => [q.U0, q.U1]), Xu, Yv(V1) - 6, false);
+        // Cerebrus (Coco 03/12): cadenas con el ancho del PISO de cada bajo/columna (alacenas: lat + TP + lat) y el espesor
+        // de cada lateral externo; el total va de punta a punta de esos cuerpos (un frentín estirado no lo agranda)
+        const MU0 = Math.min(...vis.map((q) => tpInfo(q).u0)), MU1 = Math.max(...vis.map((q) => tpInfo(q).u1));
+        const puntos = (qs) => qs.flatMap((q) => { const I = tpInfo(q); return [I.u0, I.u1, ...(I.ancho || []), ...I.cortes, ...I.lateTodos.flat()]; });
+        const finos = (qs) => qs.flatMap((q) => tpInfo(q).late);
+        if (altos.length) c += cadena(puntos(altos), Xu, Yv(V1) - 6, false, finos(altos));
         c += dimH(Xu(MU0), Xu(MU1), Yv(V1) - (altos.length ? 12 : 6), tpN(MU1 - MU0), Yv(V1) - 0.6);
-        if (dePiso.length) c += cadena([MU0, MU1, ...dePiso.flatMap((q) => [q.U0, q.U1])], Xu, Yv(piso) + 6, false);
+        if (dePiso.length) c += cadena([MU0, MU1, ...puntos(dePiso)], Xu, Yv(piso) + 6, false, finos(dePiso));
+        // adentro de cada mueble, contra su costado izquierdo: el alto del cuerpo (piso + lateral + techo; alacenas con el EBA)
+        // y, en los bajos, las fajas verticales de los frentines y lo que hay del piso (cara de arriba) a la placa del frentín de abajo
+        for (const q of vis) {
+          const I = tpInfo(q);
+          if (!I.alto || !I.ancho || (I.ancho[1] - I.ancho[0]) / e < 8) continue;
+          const xa = Xu(I.ancho[0]) + 3.6, xb = xa + 4.6;   // el número va a la izquierda de su línea: que no pise el lateral
+          c += dimV(Yv(I.alto[1]), Yv(I.alto[0]), xa, tpN(I.alto[1] - I.alto[0]));
+          if (!sinHojas) continue;   // Coco 03/12: las medidas de los frentines solo en la vista sin puertas ni frentes (con puertas no se ven)
+          // cota corrida (Coco 03/12): una sola línea de abajo arriba — piso → placa del frentín de abajo → faja → frente → faja
+          // cada placa horizontal también marca: hasta abajo de la placa del frentín de arriba = el despunte del lateral (Coco 03/12)
+          const h = I.ftinH[0], pts = [...I.ftinV.flatMap((f) => [f.r.v0, f.r.v1]), ...I.ftinH.map((f) => f.r.v0)];
+          if (h && I.piso && h.r.v0 - I.piso.r.v1 >= 20) pts.push(I.piso.r.v1);
+          if (pts.length >= 2) c += cadena(pts, Yv, xb, true, I.ftinH.map((f) => [Math.round(f.r.v0 * 2) / 2, Math.round(f.r.v1 * 2) / 2]));
+        }
       }
       const vs = [piso, V1];
       for (const q of dePiso) { vs.push(q.V1); if (q.m.zoc) vs.push(q.V0 + q.m.zoc); }
@@ -10752,7 +10851,7 @@ function tpVistaSVG(v, nro, total) {
       for (const t of todos) if (!t.c && /^mesadas?/i.test(tpCapa(t.p))) vs.push(t.r.v0, t.r.v1);
       c += cadena(vs.filter((z) => z >= piso - 0.5 && z <= V1 + 0.5), Yv, Xu(U1) + 6, true);
       c += dimV(Yv(V1), Yv(piso), Xu(U1) + 14, tpN(V1 - piso));
-      svg += \`<g class="cota">\${c}</g>\`;
+      svg += \`<g class="cota">\${c}\${prof}</g>\`;
     }
   }
   // ── columna derecha: dónde está el corte, qué muebles entran ──
@@ -10788,7 +10887,7 @@ function tpVistaSVG(v, nro, total) {
     const max = Math.floor((b - a - 3) / 1.75);
     cab += T(a + 1.6, 3.6, t, 'class="et"') + T(a + 1.6, 9.4, val.length > max ? val.slice(0, max - 1) + '…' : val, 'class="val"');
   }
-  const pie = T(0, 189, 'Medidas en mm, del plano 3D. Vista desde la línea de corte hacia donde apuntan las flechas; en gris lo que corta la línea.', 'class="pie"');
+  const pie = T(0, 189, 'Medidas en mm, del plano 3D. Vista desde la línea de corte hacia donde apuntan las flechas; en gris lo que corta la línea.' + (tp.op.cotas ? ' P = profundidad del piso.' : ''), 'class="pie"');
   return \`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 277 190" class="tp-svg">\${cab}\${svg}\${side}\${pie}</svg>\`;
 }
 
@@ -10867,15 +10966,15 @@ const TP_CSS = \`
 .tp-fila input{width:17px;height:17px;accent-color:var(--accent);flex:none}
 .tp-fila button{flex:1;min-width:0;text-align:left;border:0;background:transparent;color:var(--ink);font:500 14px var(--font-ui);padding:7px 2px;cursor:pointer;display:flex;flex-direction:column}
 .tp-fila button small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tp-hoja{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto;background:color-mix(in srgb,var(--paper) 70%,#000 30%)}
-.tp-hoja .tp-svg{width:min(100%,calc((100vh - 120px) * 277 / 190));height:auto;background:#fff;box-shadow:0 10px 40px rgb(0 0 0 / .35);padding:2.5%;box-sizing:content-box}
+.tp-hoja{flex:1;min-width:0;display:flex;align-items:flex-start;justify-content:flex-start;padding:18px;overflow:auto;background:color-mix(in srgb,var(--paper) 70%,#000 30%)}
+.tp-hoja .tp-svg{width:min(calc(100% / 1.06),calc((100vh - 120px) * 277 / 190));height:auto;background:#fff;box-shadow:0 10px 40px rgb(0 0 0 / .35);padding:2.5%;box-sizing:content-box}
 .tp-op{width:250px;flex:none;border-left:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:9px;background:var(--panel);overflow-y:auto}
 .tp-op h4{margin:8px 0 2px;font:600 12px var(--font-label);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .tp-op label{display:flex;gap:9px;align-items:center;font-size:14px;cursor:pointer}
 .tp-op input{width:17px;height:17px;accent-color:var(--accent)}
 .tp-op p{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.4}
 .tp-svg{font-family:'IBM Plex Mono',ui-monospace,monospace}
-.tp-svg text{font-size:2.3px;fill:#1d2939}
+.tp-svg text{font-size:2.7px;fill:#1d2939}
 .tp-svg .tit{font:700 2.6px var(--font-label,sans-serif);letter-spacing:.12px;fill:#475467}
 .tp-svg .et{font:600 2px var(--font-label,sans-serif);fill:#667085}
 .tp-svg .val{font:700 3.2px var(--font-label,sans-serif)}
@@ -10892,7 +10991,8 @@ const TP_CSS = \`
 .tp-svg .sim polyline{fill:none;stroke:#98a2b3;stroke-width:.15;stroke-dasharray:1.4 .8}
 .tp-svg .cota line{stroke:\${TP_COTA};stroke-width:.14}
 .tp-svg .cota line.ext{stroke-width:.1;opacity:.7}
-.tp-svg .cota text{fill:\${TP_COTA};font-size:2.3px}
+.tp-svg .cota text{fill:\${TP_COTA};font-size:2.9px;paint-order:stroke;stroke:#fff;stroke-width:.7px;stroke-linejoin:round}
+.tp-svg .cota rect.fondo{fill:#fff;stroke:\${TP_COTA};stroke-width:.12}
 .tp-svg .dib rect.mes{fill:#f2f4f7;stroke:#667085;stroke-width:.18}
 .tp-svg .dib rect.art{fill:none;stroke:#98a2b3;stroke-width:.15;stroke-dasharray:1 .6}
 .tp-svg .dib line.piso{stroke:#1d2939;stroke-width:.45}
@@ -10906,7 +11006,19 @@ const TP_CSS = \`
 .tp-op .tp-campo input{width:auto;height:auto;flex:1;min-width:0;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
 .tp-op .tp-campo span{width:100%;font-size:12.5px;color:var(--muted)}
 .tp-op .btn{justify-content:center}
-#tp-vop[hidden],#tp-mop[hidden]{display:none!important}
+#tp-vop[hidden],#tp-mop[hidden],#tp-aper[hidden]{display:none!important}
+.tp-hoja>.tp-svg{margin:auto;flex:none}
+.tp-hoja.zoom{cursor:grab}
+.tp-hoja.lupa{cursor:zoom-in}
+.tp-zoom{display:flex;gap:6px}
+#tp-lupa[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tp-hoja.zoom.moviendo{cursor:grabbing;user-select:none}
+.tp-ap{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px}
+.tp-ap small{display:block;color:var(--muted);font-size:12px}
+.tp-seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
+.tp-seg button{border:0;background:var(--paper);color:var(--ink);font:500 13px var(--font-ui);padding:5px 8px;cursor:pointer}
+.tp-seg button+button{border-left:1px solid var(--line)}
+.tp-seg button.on{background:var(--accent);color:var(--accent-ink)}
 .tp-planta{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;height:100%}
 .tp-pl-ayuda{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;max-width:100%}
 .tp-pl-ayuda small{flex-basis:100%;color:var(--muted);font-size:12.5px;order:3}
@@ -10926,6 +11038,7 @@ const tpEl = document.createElement('div');
 tpEl.id = 'tp'; tpEl.hidden = true; tpEl.setAttribute('role', 'dialog'); tpEl.setAttribute('aria-label', 'Planos de taller');
 tpEl.innerHTML = \`<div class="tp-top"><b>📐 Planos de taller</b><label>Obra <input id="tp-tit" type="text" autocomplete="off"></label><span class="sp"></span>
   <span id="tp-cuenta" style="font-size:14px;color:var(--muted)"></span>
+  <span class="tp-zoom"><button class="btn" type="button" id="tp-lupa" aria-pressed="false" title="Lupa: tocá la hoja para acercarte ahí (Shift + click aleja). Con zoom, arrastrá para moverte.">🔍 Lupa</button><button class="btn" type="button" id="tp-zmenos" title="Alejar" aria-label="Alejar" disabled>−</button><button class="btn" type="button" id="tp-zent" title="Ver la hoja entera" disabled>Hoja entera</button></span>
   <button class="btn" type="button" id="tp-imprimir">Imprimir / PDF</button><button class="btn" type="button" id="tp-cerrar">✕ Cerrar</button></div>
   <div class="tp-body"><div class="tp-lista" id="tp-lista"></div><div class="tp-hoja" id="tp-hoja"></div>
   <div class="tp-op" id="tp-op">
@@ -10950,6 +11063,7 @@ tpEl.innerHTML = \`<div class="tp-top"><b>📐 Planos de taller</b><label>Obra <
     <label><input type="checkbox" data-op="corte"> Corte lateral</label>
     <label><input type="checkbox" data-op="interior"> Interior punteado (cajones, estantes)</label>
     <label><input type="checkbox" data-op="cotas"> Cotas automáticas</label>
+    <div id="tp-aper" hidden style="display:flex;flex-direction:column;gap:7px"></div>
     <h4>Detalles de producción</h4>
     <label><input type="checkbox" data-op="despiece"> Despiece</label>
     <label><input type="checkbox" data-op="herrajes"> Herrajes</label>
@@ -10987,7 +11101,71 @@ function tpPintarHoja() {
   $('#tp-hoja').innerHTML = v ? tpVistaSVG(v, nro, lista.length || 1) : m ? tpHojaSVG(m, nro, lista.length || 1) : '';
   $('#tp-vop').hidden = !v; $('#tp-mop').hidden = !!v;
   if (v) { const a = document.activeElement; if (a !== $('#tp-vnom')) $('#tp-vnom').value = v.nombre; if (a !== $('#tp-vprof')) $('#tp-vprof').value = tpN(v.prof || 0); $('#tp-vpuertas').checked = !v.sinPuertas; }
+  else tpPintarAper(m);
+  tpAplicarZoom();
 }
+// Cerebrus (Coco 03/12): LUPA para revisar una parte de la hoja. Con la lupa prendida, click = acercar ahí (×2),
+// Shift + click = alejar; con zoom se arrastra la hoja para moverla; "Hoja entera" vuelve. (La rueda del mouse desplaza, no acerca.)
+tp.zoom = 1; tp.lupa = false;
+function tpAplicarZoom() {
+  const h = $('#tp-hoja'), s = h && h.querySelector(':scope > .tp-svg');
+  $('#tp-zmenos').disabled = $('#tp-zent').disabled = tp.zoom <= 1.01;
+  $('#tp-lupa').setAttribute('aria-pressed', String(tp.lupa));
+  if (!h) return;
+  h.classList.toggle('lupa', tp.lupa && !tp.planta);
+  if (!s) return;
+  s.style.width = tp.zoom > 1.01 ? \`calc(min(calc(100% / 1.06), calc((100vh - 120px) * 277 / 190)) * \${tp.zoom.toFixed(3)})\` : '';
+  h.classList.toggle('zoom', tp.zoom > 1.01);
+}
+function tpZoomA(z, cx, cy) {   // cx, cy: el punto de la pantalla que queda quieto (si no, el centro de la hoja)
+  const h = $('#tp-hoja'), s = h.querySelector(':scope > .tp-svg'); if (!s) return;
+  const hr = h.getBoundingClientRect();
+  if (cx == null) { cx = hr.left + hr.width / 2; cy = hr.top + hr.height / 2; }
+  const r0 = s.getBoundingClientRect(), fx = (cx - r0.left) / r0.width, fy = (cy - r0.top) / r0.height;
+  tp.zoom = Math.min(8, Math.max(1, z));
+  tpAplicarZoom();
+  const r1 = s.getBoundingClientRect();
+  if (tp.lupa && z > 1) { cx = hr.left + hr.width / 2; cy = hr.top + hr.height / 2; }   // con la lupa, lo que se tocó queda en el medio
+  h.scrollLeft += r1.left + fx * r1.width - cx; h.scrollTop += r1.top + fy * r1.height - cy;
+}
+$('#tp-lupa').addEventListener('click', () => { tp.lupa = !tp.lupa; tpAplicarZoom(); });
+$('#tp-zmenos').addEventListener('click', () => tpZoomA(tp.zoom / 2));
+$('#tp-zent').addEventListener('click', () => { tp.zoom = 1; tpAplicarZoom(); });
+$('#tp-hoja').addEventListener('pointerdown', (e) => {
+  const h = e.currentTarget;
+  if (tp.planta || e.button !== 0 || !e.target.closest('.tp-svg') || (!tp.lupa && tp.zoom <= 1.01)) return;
+  const x0 = e.clientX, y0 = e.clientY, sl = h.scrollLeft, st = h.scrollTop, shift = e.shiftKey;
+  let movio = false;
+  h.setPointerCapture(e.pointerId);
+  const mover = (ev) => {
+    if (!movio && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 5) return;
+    movio = true; h.classList.add('moviendo');
+    h.scrollLeft = sl - (ev.clientX - x0); h.scrollTop = st - (ev.clientY - y0);
+  };
+  const soltar = (ev) => {
+    h.classList.remove('moviendo'); h.removeEventListener('pointermove', mover); h.removeEventListener('pointerup', soltar); h.removeEventListener('pointercancel', soltar);
+    if (!movio && ev.type === 'pointerup' && tp.lupa) tpZoomA(shift ? tp.zoom / 2 : tp.zoom * 2, x0, y0);
+  };
+  h.addEventListener('pointermove', mover); h.addEventListener('pointerup', soltar); h.addEventListener('pointercancel', soltar);
+});
+// Cerebrus (Coco 03/12): de qué lado abre cada puerta del mueble (mano izquierda / derecha, o pistón en alacenas), igual que en Iris
+function tpPintarAper(m) {
+  const el = $('#tp-aper'); if (!el) return;
+  const ps = m ? m.pieces.filter((p) => p.movil && p.movil.tipo === 'gira' && p.movil.pieces[0] === p && p.movil.lado !== 'abajo' && m.r.get(p)) : [];
+  ps.sort((a, b) => m.r.get(a).u0 - m.r.get(b).u0 || m.r.get(b).v0 - m.r.get(a).v0);
+  tp.aper = ps.map((p) => p.movil);
+  if (!ps.length) { el.hidden = true; el.innerHTML = ''; return; }
+  let h = '<h4>Apertura de las puertas</h4>';
+  ps.forEach((p, i) => {
+    const mv = p.movil, r = m.r.get(p), opc = [['izq', 'Izq.'], ['der', 'Der.']];
+    if (mv.alacena) opc.push(['arriba', 'Pistón']);
+    h += \`<div class="tp-ap"><span>\${ps.length > 1 ? 'Puerta ' + (i + 1) : 'Puerta'}<small>\${tpN(r.u1 - r.u0)} × \${tpN(r.v1 - r.v0)}</small></span><span class="tp-seg">\` +
+      opc.map(([l, t]) => \`<button type="button" data-tp-lado="\${i}:\${l}" class="\${mv.lado === l ? 'on' : ''}" aria-pressed="\${mv.lado === l}" title="\${l === 'arriba' ? 'Abre para arriba con pistones' : 'Bisagra a la ' + (l === 'izq' ? 'izquierda' : 'derecha') + ', mirando el mueble de frente'}">\${t}</button>\`).join('') + '</span></div>';
+  });
+  h += '<p>Izq. / Der. = de qué lado va la bisagra, mirando el mueble de frente. Queda guardado en esta compu para este plano (también en Iris).</p>';
+  el.innerHTML = h; el.hidden = false;
+}
+function tpRepintarSiAbierto() { if (!tpEl.hidden && !tp.planta) { tpPintarLista(); tpPintarHoja(); } }
 function abrirPlanosTaller() {
   if (!model || !model.pieces || !model.pieces.length) { toast('Primero abrí un plano.', 'error'); return; }
   tp.muebles = tpArmarMuebles();
@@ -11009,6 +11187,8 @@ function cerrarPlanosTaller() { tp.planta = null; tpEl.hidden = true; }
 tpEl.addEventListener('click', (e) => {
   const v = e.target.closest('[data-tp-ver]');
   if (v) { tp.planta = null; tp.actual = +v.dataset.tpVer; tp.vista = -1; tpPintarLista(); tpPintarHoja(); return; }
+  const ld = e.target.closest('[data-tp-lado]');   // Cerebrus (Coco 03/12): mano o pistón de una puerta
+  if (ld) { const [i, l] = ld.dataset.tpLado.split(':'); ponerLado(tp.aper && tp.aper[+i], l); return; }
   const vb = e.target.closest('[data-tp-vborrar]');   // Cerebrus: ✕ de cada vista en la lista
   if (vb) { tpBorrarVista(+vb.dataset.tpVborrar); return; }
   const vi = e.target.closest('[data-tp-vista]');
