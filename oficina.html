@@ -879,7 +879,10 @@ function afueraDe([x,y,w,h],[l,g,c],ew,eh,W,Hh){const v=l=='arriba'||l=='abajo',
 function hilo([x,y,w,h],[l,g],X,Y,ew,eh){const v=l=='arriba'||l=='abajo',a=v?Math.max(x,X+10):Math.max(y,Y+6),b=v?Math.min(x+w,X+ew-10):Math.min(y+h,Y+eh-6);if(b<a)return null;const m=(a+b)/2-1,n=g+5;return v?[m-X,l=='arriba'?eh:-n,2,n]:[l=='izq'?ew:-n,m-Y,n,2]}
 /* Mientras se gira, cada cartel queda clavado a lo suyo: no se corre ni salta, y si uno secundario queda abajo de otro se apaga (Coco, 24/12).
    Recién al soltar, el que quedó encimado se corre una sola vez, suave. */
+let listaAntes=false;
 function placeLabels(asentar){const W=stage.clientWidth,Hh=stage.clientHeight,used=[],CU=cuerpos(W,Hh),chico=W<520,IL=iluminado(W,Hh),fl=LUZ.map(l=>l[0]).join();if(fl!=luzAntes){luzAntes=fl;asentar=true}
+  // al abrirse una lista (Administración, Taller…) las burbujas de al lado se corren; al cerrarla vuelven adonde estaban (Coco, 24/12)
+  const lista=[...lbs.keys()].some(k=>k[0]=='L');if(lista!=listaAntes){listaAntes=lista;for(const e of lbs.values()){if(lista)e.casa=e.off;else if(e.casa!==undefined){e.off=e.casa;delete e.casa}}}
   for(const [k,e] of [...lbs].sort((a,b)=>orden(b)-orden(a))){const q=e.pos(),st=e.el.style,poner=(x,y)=>{st.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;st.visibility=''};if(!q){st.visibility='hidden';continue}v3.set(...q).project(cam);const ax=(v3.x+1)/2*W,ay=(1-v3.y)/2*Hh;
     if(k[0]=='L'){const x=Math.max(4,Math.min(W-e.w-4,ax-e.w/2)),y=Math.max(4,Math.min(Hh-e.h-4,ay-24));poner(x,y);used.push([x,y,e.w,e.h]);continue}
     const R0=IL.get(k);let H=e.el.querySelector(':scope>.hilo');if(!R0)H?.remove();
