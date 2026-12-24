@@ -55,6 +55,7 @@ h1{font:700 19px/1.1 var(--label);margin:0}
 body.mira [data-act=heat],body.mira [data-act=edit],body.mira [data-act=simular],body.mira .tabs [data-v=patrones],body.mira .tabs [data-v=pres]{display:none}
 .stk{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;color:var(--ink);min-height:42px}.stk small,.stk b small{display:block;font-weight:400;font-size:12px;color:var(--muted)}.stk b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.stk b.bajo{color:#ffb52e}.stk:hover span{color:var(--accent)}.stk-ed{padding:12px 0 14px;border-bottom:1px solid var(--line)}.stk-ed p{margin:8px 0 10px}.stk-q{display:flex;gap:6px}.stk-q input{flex:1 1 70px;min-width:0;min-height:40px;margin:0;padding:6px 10px;font-size:16px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}.stk-q .btn{flex:none;padding:0 11px}.stk-ed .quita{background:none;border:0;padding:8px 0 0;min-height:32px;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:3px}.stk-ed .quita:hover{color:var(--ink)}
 .lb.luz{border-color:#ffb52e;z-index:3;gap:7px}.lb.luz b{color:#ffb52e}.lb.luz.rec{border-color:#4f9bff}.lb.luz.rec b{color:#7db5ff}.lb.luz small{font-weight:500;color:var(--muted)}
+.lb .hilo{position:absolute;pointer-events:none;border-radius:2px;background:#ffb52e;box-shadow:0 0 3px #000a}.lb.rec .hilo{background:#4f9bff}
 .lb .enc{color:var(--atencion)}
 .lb.z.sel{outline:2px solid var(--accent)}
 .lb.i.con{min-width:42px;min-height:42px;border-radius:21px;padding:5px 8px;border:2px solid var(--accent);box-shadow:0 2px 8px #0004;z-index:2}.lb.i.con svg{width:24px;height:24px}
@@ -601,8 +602,9 @@ let BUS='';
 const llano=t=>String(t??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),hallados=L=>{const q=llano(BUS).split(/\s+/).filter(Boolean);return q.length?L.filter(a=>{const t=llano(a.nombre+' '+a.clave);return q.every(p=>t.includes(p))}):[]};
 function luces(){if(heat||edit||!N.on)return[];const L=lugaresStock(S);if(BUS.trim()){const F=hallados(guardado());return L.map(l=>({...l,arts:F.filter(a=>enLugar(a.ubicacion,l.nombre))})).filter(l=>l.arts.length)}
   return sel?.kind=='zone'&&L.some(l=>l.k=='zone'&&l.id==sel.id)?L.map(l=>({...l,cuantos:guardado().filter(a=>enLugar(a.ubicacion,l.nombre)).length})):[]}
+let LUZ=[],luzAntes=''; // lo iluminado: sus carteles van afuera, con un hilito (Coco, 24/12)
 function encender(l){const o=find({kind:l.k,id:l.id});if(!o)return;const col=esPila(l)?'#4f9bff':'#ffb52e';let x,z,w,d,h=.5;if(l.k=='zone'){w=o.w;d=o.d;x=o.x+w/2;z=o.z+d/2}else{const g=world.children.find(c=>c.userData.kind=='item'&&c.userData.id==l.id);if(!g)return;const b=new THREE.Box3().setFromObject(g);w=b.max.x-b.min.x+.12;d=b.max.z-b.min.z+.12;h=b.max.y+.08;x=(b.min.x+b.max.x)/2;z=(b.min.z+b.max.z)/2}
-  const luz=(g,op)=>{const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:op,depthWrite:false}));m.userData={own:1,kind:l.k,id:l.id};world.add(m);return m},caja=luz(boxG,.55);caja.scale.set(w,h,d);caja.position.set(x,h/2+.01,z);
+  const luz=(g,op)=>{const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:op,depthWrite:false}));m.userData={own:1,kind:l.k,id:l.id};world.add(m);return m},caja=luz(boxG,.55);LUZ.push([!l.arts&&l.k==sel?.kind&&l.id==sel.id?'z'+l.id:'l'+l.k+l.id,x-w/2,x+w/2,h,z-d/2,z+d/2]);caja.scale.set(w,h,d);caja.position.set(x,h/2+.01,z);
   const p=luz(cartG,.42);p.rotation.x=-Math.PI/2;p.scale.set(w+.8,d+.8,1);p.position.set(x,.035,z);world.add(outline(x-w/2-.4,z-d/2-.4,w+.8,d+.8,.05,col));if(BUS.trim())vivos.push(t=>{caja.material.opacity=.55+.25*Math.sin(t*4)})}
 function build(){
   free(world);const {w,d}=S.plan;scene.background=new THREE.Color(C.stage);
@@ -626,7 +628,7 @@ function build(){
   if(taller)for(const i of S.items)if(['escu','peg','perf','asp','comp'].includes(i.type))maquina(i);
   for(const i of S.items)if(insumosDe('item',i.id,true).length){const m=new THREE.Mesh(avisoG,mat('#fbb315'));m.position.set(i.x,2.35,i.z);m.castShadow=true;m.userData={kind:'item',id:i.id};world.add(m)}
   for(const q of casitas()){box(world,q.w,.16,q.d,q.x+q.w/2,-.16,q.z+q.d/2,C.ground).castShadow=false;world.add(outline(q.x,q.z,q.w,q.d,.03,sel?.id==q.q.id?C.accent:C.obra))}
-  const LZ=luces();for(const l of LZ)encender(l);scene.traverse(q=>{if(q.isLight){q.userData.plena??=q.intensity;q.intensity=q.userData.plena*(LZ.length?.5:1)}}); // el resto se atenúa
+  LUZ=[];const LZ=luces();for(const l of LZ)encender(l);scene.traverse(q=>{if(q.isLight){q.userData.plena??=q.intensity;q.intensity=q.userData.plena*(LZ.length?.5:1)}}); // el resto se atenúa
   lugarObras();for(const q of OB)for(const [i,sec] of paquetes(q).entries()){const p=pilas[i?q.id+'#'+i:q.id];if(!p)continue;const g=new THREE.Group();if(sec!=null)paquetito(g,i);else PILA[q.etapa=='pausa'?'compras':q.etapa](g,q);g.position.set(p[0],0,p[1]);g.userData={kind:'obra',id:q.id};world.add(g);if(sel?.id==q.id&&q.etapa!='instalacion')world.add(outline(p[0]-.8,p[1]-.6,1.6,1.2,.05,C.accent))}
   if(taller){const sp=spots(),usadas=new Set();S.people.filter(p=>donde(p)=='taller'&&sp[p.id]&&trabaja(p)).forEach((p,n)=>{const [x,z]=sp[p.id],m=S.items.filter(i=>['mesa','banco'].includes(i.type)&&!usadas.has(i.id)&&Math.hypot(i.x-x,i.z-z)<2.6).sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z))[0];if(m){usadas.add(m.id);armado(m.x+.1,.93,m.z+.05,n*5)}else armado(x,.02,z+1,n*5)})}
   const r=Math.max(w+14,d+6)*.75;Object.assign(sun.shadow.camera,{left:-r,right:r,top:r,bottom:-r,near:1,far:r*5});sun.position.set(-r*.7,r*1.5,r*.6);sun.shadow.camera.updateProjectionMatrix();
@@ -834,15 +836,28 @@ const orden=([k,e])=>k[0]=='L'?5:e.el.matches('.sel')?4:FIJAS.includes(k)&&!heat
 function cuerpos(W,Hh){return[...figs].map(([id,f])=>{const p=f.position,s=f.scale.x,sol=f.rotation.x<-.5,a=v3.set(p.x,p.y+(sol?.75:1.5)*s,p.z).project(cam),x=(a.x+1)/2*W,y=(1-a.y)/2*Hh,b=v3.set(p.x,p.y,p.z).project(cam),y1=(1-b.y)/2*Hh,x1=(b.x+1)/2*W,h=Math.max(8,y1-y),w=Math.max(10,h*(sol?1.1:.6));return[(x+x1)/2-w/2,y,w,h,id]})}
 const pisa=(x,y,w,h,u)=>Math.max(0,Math.min(x+w,u[0]+u[2])-Math.max(x,u[0]))*Math.max(0,Math.min(y+h,u[1]+u[3])-Math.max(y,u[1]));
 const VUELTAS=[[0,0],[0,-.6],[0,.6],[.5,0],[-.5,0],[.5,-.6],[-.5,-.6],[.5,.6],[-.5,.6],[0,-1.2],[0,1.2],[.95,0],[-.95,0],[.95,-1],[-.95,-1],[.95,1],[-.95,1],[0,-1.9],[0,1.9],[1.4,0],[-1.4,0],[.6,-1.9],[-.6,-1.9],[.6,1.9],[-.6,1.9],[0,-2.6],[0,2.6],[1.4,-1.6],[-1.4,-1.6],[1.4,1.6],[-1.4,1.6],[0,-3.4],[0,3.4]];
+/* Cada lugar iluminado, como se ve en la pantalla: [x, y, ancho, alto] */
+function iluminado(W,Hh){const m=new Map();for(const [k,x0,x1,h,z0,z1] of LUZ){let a=1e9,b=-1e9,c=1e9,d=-1e9,atras=false;for(const x of[x0,x1])for(const y of[0,h])for(const z of[z0,z1]){v3.set(x,y,z).project(cam);atras||=v3.z>=1;const X=(v3.x+1)/2*W,Y=(1-v3.y)/2*Hh;a=Math.min(a,X);b=Math.max(b,X);c=Math.min(c,Y);d=Math.max(d,Y)}if(!atras)m.set(k,[a,c,b-a,d-c])}return m}
+/* Dónde puede ir el cartel de un lugar iluminado: afuera, de los cuatro lados, corrido y más o menos lejos. [lado, distancia, corrimiento] */
+const LADOS=[];for(const g of[12,30,52])for(const [i,l] of['arriba','abajo','izq','der'].entries())for(const c of[0,-.5,.5,-.9,.9])LADOS.push([l,g,c,(g-12)/60+Math.abs(c)*.25+(i>1?.12:i*.04)]);
+function afueraDe([x,y,w,h],[l,g,c],ew,eh,W,Hh){const v=l=='arriba'||l=='abajo',X=v?x+w/2-ew/2+c*(w+ew)/2:l=='izq'?x-g-ew:x+w+g,Y=v?l=='arriba'?y-g-eh:y+h+g:y+h/2-eh/2+c*(h+eh)/2;return[v?Math.max(4,Math.min(W-ew-4,X)):X,v?Y:Math.max(4,Math.min(Hh-eh-4,Y))]}
+/* El hilito: derecho, del borde del cartel hasta entrar un poco en lo iluminado; null si no se enfrentan */
+function hilo([x,y,w,h],[l,g],X,Y,ew,eh){const v=l=='arriba'||l=='abajo',a=v?Math.max(x,X+10):Math.max(y,Y+6),b=v?Math.min(x+w,X+ew-10):Math.min(y+h,Y+eh-6);if(b<a)return null;const m=(a+b)/2-1,n=g+5;return v?[m-X,l=='arriba'?eh:-n,2,n]:[l=='izq'?ew:-n,m-Y,n,2]}
 /* Mientras se gira, cada cartel queda clavado a lo suyo: no se corre ni salta, y si uno secundario queda abajo de otro se apaga (Coco, 24/12).
    Recién al soltar, el que quedó encimado se corre una sola vez, suave. */
-function placeLabels(asentar){const W=stage.clientWidth,Hh=stage.clientHeight,used=[],CU=cuerpos(W,Hh),chico=W<520;
+function placeLabels(asentar){const W=stage.clientWidth,Hh=stage.clientHeight,used=[],CU=cuerpos(W,Hh),chico=W<520,IL=iluminado(W,Hh),fl=LUZ.map(l=>l[0]).join();if(fl!=luzAntes){luzAntes=fl;asentar=true}
   for(const [k,e] of [...lbs].sort((a,b)=>orden(b)-orden(a))){const q=e.pos(),st=e.el.style,poner=(x,y)=>{st.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;st.visibility=''};if(!q){st.visibility='hidden';continue}v3.set(...q).project(cam);const ax=(v3.x+1)/2*W,ay=(1-v3.y)/2*Hh;
     if(k[0]=='L'){const x=Math.max(4,Math.min(W-e.w-4,ax-e.w/2)),y=Math.max(4,Math.min(Hh-e.h-4,ay-24));poner(x,y);used.push([x,y,e.w,e.h]);continue}
+    const R0=IL.get(k);let H=e.el.querySelector(':scope>.hilo');if(!R0)H?.remove();
+    else{const ar=e.w*e.h,mal=c=>{const [x,y]=afueraDe(R0,c,e.w,e.h,W,Hh);if(x<4||y<4||x+e.w>W-4||y+e.h>Hh-4||!hilo(R0,c,x,y,e.w,e.h))return 99;let s=0;for(const u of used)s+=pisa(x-3,y-3,e.w+6,e.h+6,u)/ar*6;for(const u of CU)s+=pisa(x,y,e.w,e.h,u)/ar*5;for(const [,u] of IL)s+=pisa(x,y,e.w,e.h,u)/ar*8;return s};
+      const era=e.lado;if(!era||!girando&&(asentar||mal(era)>.05)){let b=1e9;for(const c of LADOS){const s=mal(c)+c[3];if(s<b-1e-6){b=s;e.lado=c}}}
+      if(mal(e.lado)>=99&&!girando){H?.remove()}else{
+      const [x,y]=afueraDe(R0,e.lado,e.w,e.h,W,Hh),r=hilo(R0,e.lado,x,y,e.w,e.h);e.el.classList.toggle('suave',!!era&&!girando&&!drag);e.el.classList.remove('tapado');e.off=null;poner(x,y);used.push([x,y,e.w,e.h]);
+      if(!r)H?.remove();else{if(!H){H=document.createElement('i');H.className='hilo';e.el.append(H)}H.style.cssText=`left:${r[0]-1}px;top:${r[1]-1}px;width:${r[2]}px;height:${r[3]}px`;used.push([x+r[0],y+r[1],r[2],r[3]])}continue}}
     if(chico&&ay<50&&!e.el.matches('.sel')||v3.z>=1||ax<-e.w/2||ax>W+e.w/2||ay<-e.h||ay>Hh+e.h){st.visibility='hidden';e.off=null;continue}
     const per=k[0]=='p',arriba=per||k[0]=='o',firme=per||e.keep,ar=e.w*e.h,x0=ax-e.w/2,y0=ay-(arriba?e.h+1:e.h/2),dw=k[0]=='o'||k[0]=='f'?e.w:Math.min(e.w,60),
       lugar=o=>[Math.max(4,Math.min(W-e.w-4,x0+o[0])),firme?Math.max(4,Math.min(Hh-e.h-4,y0+o[1])):y0+o[1]],
-      choca=(x,y)=>{let c=0;for(const u of used)c+=pisa(x-2,y-1,e.w+4,e.h+2,u)/ar;return c},tapa=(x,y)=>{let c=0;for(const u of CU)c+=pisa(x,y,e.w,e.h,u)/ar*(k=='p'+u[4]?.4:1);return c},
+      choca=(x,y)=>{let c=0;for(const u of used)c+=pisa(x-2,y-1,e.w+4,e.h+2,u)/ar;return c},tapa=(x,y)=>{let c=0;for(const u of CU)c+=pisa(x,y,e.w,e.h,u)/ar*(k=='p'+u[4]?.4:1);if(!per)for(const [,u] of IL)c+=pisa(x,y,e.w,e.h,u)/ar;return c},
       costo=o=>{const [x,y]=lugar(o);return choca(x,y)*6+tapa(x,y)*5+(Math.abs(o[0])/60+Math.abs(o[1])/28)*.12};
     const antes=e.off;if(!antes||!girando&&(asentar||choca(...lugar(antes))*6+tapa(...lugar(antes))*5>.05)){let b=antes?costo(antes)-.06:1e9,m=antes;for(const [dx,dy] of VUELTAS){if(b<=0)break;const o=[dx*dw,dy*e.h],y=y0+o[1];if(y<4||y+e.h>Hh-4)continue;const c=costo(o);if(c<b-1e-6){b=c;m=o}}e.off=m||[0,0]}
     e.el.classList.toggle('suave',!!antes&&!girando&&!drag&&Math.hypot(ax-e.ax,ay-e.ay)<30);e.ax=ax;e.ay=ay;
