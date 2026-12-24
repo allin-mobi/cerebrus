@@ -14,7 +14,7 @@
 :root{
   --paper:#f3f5f4;--panel:#fff;--ink:#1a2126;--muted:#5a666d;--line:#d5dbdc;--stage:#dde3e4;--floor:#f4f2ec;--wall:#c3c9cb;--ground:#d0d7d9;
   --accent:#1d5ca6;--accent-ink:#fff;--accent-soft:#e2ebf6;
-  --taller:#257de0;--casa:#f47230;--obra:#00b894;--viaje:#f2a600;--banco:#ee7fac;--fuera:#8b969b;
+  --taller:#257de0;--casa:#f47230;--obra:#00b894;--viaje:#f2a600;--banco:#ee7fac;--playa:#7a5be0;--fuera:#8b969b;
   --bien:#0a8a1d;--atencion:#fbb315;--problema:#dc3c3d;
   --h0:#edf2f8;--h1:#cce3fd;--h2:#9dc8f7;--h3:#6aabf1;--h4:#338ced;--h5:#1b64be;--h6:#0e3d7e;
   --r:8px;--ui:"Barlow",system-ui,"Segoe UI",sans-serif;--label:"Barlow Semi Condensed","Barlow",system-ui,sans-serif;color-scheme:light}
@@ -22,7 +22,7 @@
 :root{
   --paper:#111517;--panel:#181d20;--ink:#e6ebed;--muted:#97a3a9;--line:#2b3438;--stage:#1c2225;--floor:#3a4043;--wall:#6b767b;--ground:#262e32;
   --accent:#6ea8ec;--accent-ink:#0a1828;--accent-soft:#1b2b3e;
-  --taller:#338ced;--casa:#e76624;--obra:#00a888;--viaje:#d28e05;--banco:#e24d8b;--fuera:#76828a;--bien:#0aac23;
+  --taller:#338ced;--casa:#e76624;--obra:#00a888;--viaje:#d28e05;--banco:#e24d8b;--playa:#a98bf0;--fuera:#76828a;--bien:#0aac23;
   --h0:#20282d;--h1:#0e3d7e;--h2:#1757ac;--h3:#2370cd;--h4:#338ced;--h5:#6aabf1;--h6:#b6d5f8;color-scheme:dark}
 /* adentro de Cerebrus: sin su propia barra de título y con los colores de la casa */
 :root.adentro{--paper:#0f0d0b;--panel:#171411;--ink:#ede0cc;--muted:#a39a8c;--line:#2e2923;--stage:#12100e;--floor:#3b3834;--wall:#6f675c;--ground:#26221d;--accent:#d4a24c;--accent-ink:#1a1612;--accent-soft:#2a2318}
@@ -45,7 +45,7 @@ h1{font:700 19px/1.1 var(--label);margin:0}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .lb{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform}
 .lb.p{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:2px 9px 2px 7px;font-weight:600;font-size:13px;display:flex;align-items:center;box-shadow:0 1px 4px #0003}
-.lb.p.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.lb.p{pointer-events:auto;cursor:grab;touch-action:none}.lb.p.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .lb.z{font:600 13px/1.2 var(--label);color:var(--ink);background:color-mix(in srgb,var(--panel) 78%,transparent);padding:3px 7px;border-radius:5px;display:flex;align-items:center;gap:5px}
 .lb.i{pointer-events:auto;border:1px solid var(--line);background:var(--panel);min-width:30px;min-height:30px;padding:3px 6px;border-radius:15px;justify-content:center;box-shadow:0 1px 4px #0003}.lb.i svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.lb.i:hover{border-color:var(--accent)}.lb.i:focus-visible{outline:2px solid var(--accent)}
 .lb .enc{color:var(--atencion)}
@@ -103,6 +103,15 @@ summary{cursor:pointer;margin-top:12px;color:var(--accent);font-weight:500}
 #toast button{background:none;border:0;color:inherit;font-weight:600;text-decoration:underline}
 dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);max-width:420px;padding:22px}dialog::backdrop{background:#0007}
 dialog p{margin:0 0 16px}dialog input{width:100%;min-height:42px;padding:6px 10px;font-size:16px;margin-bottom:16px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+dialog label{display:block;font-size:13px;color:var(--muted)}dialog select,dialog textarea{display:block;width:100%;min-height:42px;padding:6px 10px;margin:3px 0 16px;font-size:16px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}dialog label input{margin-top:3px}
+.lb.p small{margin-left:4px;font-weight:500;color:var(--muted);font-size:12px}
+.tabs button{padding:0 4px;flex:1 1 auto}
+.pr-nav{display:flex;align-items:center;gap:8px;margin-bottom:14px}.pr-nav b{flex:1;text-align:center;font:700 16px/1.2 var(--label)}
+.pr{padding:12px 14px 6px}.pr-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-size:13px;color:var(--muted)}.pr-top b{color:var(--ink);font-size:16px}
+.pr-cuerpo{display:flex;gap:16px;align-items:center;margin-bottom:8px}.pr-cuerpo.anio{display:block}.pr-cuerpo p{margin:0;font-size:14px;line-height:1.7;color:var(--muted)}.pr-cuerpo p b{color:var(--ink);font-variant-numeric:tabular-nums}.pr-cuerpo.anio p{margin-top:8px}
+.pr-cal{display:grid;grid-template-columns:repeat(5,31px);gap:3px;flex:none;font-size:11px;color:var(--muted);text-align:center}.pr-cal button,.pr-anio button{position:relative;border:1px solid transparent;border-radius:5px;background:none;color:var(--ink);padding:0;height:27px;font-size:12px;font-variant-numeric:tabular-nums}
+.pr-cal .vino{background:color-mix(in srgb,var(--bien) 26%,transparent)}.pr .falta{background:var(--problema);color:#fff;font-weight:600}.pr .vac{background:var(--playa);color:#14101f;font-weight:600}.pr-cal .feriado{background:var(--line);color:var(--muted);cursor:default}.pr-cal .futuro,.pr-cal .sin{border-color:var(--line);color:var(--muted)}.pr-cal .sin{border-style:dashed}.pr-cal .hoy{outline:2px solid var(--ink);outline-offset:-1px}.pr-cal button small{font-size:9px;margin-left:2px}
+.pr-anio{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}.pr-anio button{height:38px;background:var(--panel)}.pr-anio small{display:block;font-size:10px;opacity:.75;font-weight:400}
 @media(max-width:560px){#views{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;pointer-events:auto}#views .btn{flex:none}.lb.o:not(.sel) small{display:none}}
 @media(max-width:860px){.app{grid-template:auto minmax(0,1fr) 44%/minmax(0,1fr);grid-template-areas:"bar" "stage" "side"}.side{border-left:0;border-top:1px solid var(--line)}.bar{padding:8px 12px;justify-content:space-between}.counts{order:3;flex:0 0 100%;font-size:12px;gap:2px 9px}.counts .dot{margin-right:4px}.lb.i.con{min-width:36px;min-height:36px;padding:3px 6px}.lb.i.con svg{width:20px;height:20px}.lb .n{min-width:19px;height:19px;line-height:19px;font-size:11px;top:-7px;right:-7px}.tools{gap:5px}.tools .btn{padding:0 9px;font-size:13px;min-height:40px}.lb.p{font-size:12px}.lb.z{font-size:11px}}
 </style>
@@ -125,7 +134,7 @@ dialog p{margin:0 0 16px}dialog input{width:100%;min-height:42px;padding:6px 10p
     </div>
   </main>
   <aside class="side">
-    <div class="tabs" role="tablist"><button role="tab" data-act="tab" data-v="gente">Gente</button><button role="tab" data-act="tab" data-v="obras">Obras</button><button role="tab" data-act="tab" data-v="taller">Taller</button><button role="tab" data-act="tab" data-v="patrones">Patrones</button></div>
+    <div class="tabs" role="tablist"><button role="tab" data-act="tab" data-v="gente">Gente</button><button role="tab" data-act="tab" data-v="obras">Obras</button><button role="tab" data-act="tab" data-v="taller">Taller</button><button role="tab" data-act="tab" data-v="patrones">Patrones</button><button role="tab" data-act="tab" data-v="pres">Presentismo</button></div>
     <div id="panel"></div>
   </aside>
 </div>
@@ -145,7 +154,7 @@ const $=s=>document.querySelector(s), KEY='oficina-virtual:v2', ONLINE=true, H=3
 const CB=(()=>{try{return window.parent!==window&&window.parent.__taller3d||null}catch{return null}})();if(CB)document.documentElement.classList.add('adentro');
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const PLACES={taller:'En el taller',casa:'En casa',obra:'En obra',viaje:'En la calle',banco:'En el banco de suplentes',fuera:'No está hoy'};
+const PLACES={taller:'En el taller',casa:'En casa',obra:'En obra',viaje:'En la calle',banco:'En el banco de suplentes',playa:'De vacaciones',fuera:'No está hoy'};
 const REMOTE=['casa','obra','viaje'];
 const COND={nada:['–','Sin revisar'],bien:['✓','Bien'],atencion:['!','Atención'],problema:['✕','Problema']};
 const ITEMS={secc:'Seccionadora',peg:'Pegadora de cantos',cnc:'CNC',banco:'Banco de trabajo',placas:'Estantería de placas',comp:'Compresor',escr:'Escritorio',cabina:'Cabina de laca',mueble:'Mueble en armado',tacho:'Tacho de recortes',mesa:'Mesa de trabajo',escu:'Escuadradora telescópica',perf:'Perforadora múltiple',asp:'Aspirador',desk:'Escritorio con pantallas',estante:'Estantería o banco largo',mesada:'Mesada',pila:'Pila de placas',tarima:'Tarima de recepción',silla:'Banqueta',puerta:'Puerta',porton:'Portón',sanit:'Baño',casco:'Mueble bajo',ducato:'Fiat Ducato'};
@@ -181,7 +190,7 @@ function clean(o){ // todo lo que entra de afuera se revisa antes de usarlo
    zones:arr(o.zones).map(z=>({id:t(z.id),name:z.id=='trab'&&z.name=='Área de trabajo'?'Taller':t(z.name),x:n(z.x),z:n(z.z),w:n(z.w,2,.3),d:n(z.d,2,.3),cond:COND[z.cond]?z.cond:'nada',note:t(z.note),upd:hr(z.upd),poly:Array.isArray(z.poly)&&z.poly.length>2?z.poly.map(q=>[n(q?.[0],0,0,1),n(q?.[1],0,0,1)]):null})),
    walls:arr(o.walls).map(w=>({id:t(w.id),x1:n(w.x1),z1:n(w.z1),x2:n(w.x2),z2:n(w.z2)})),
    items:arr(o.items).filter(i=>ITEMS[i.type]).map(i=>({id:t(i.id),type:i.type,name:t(i.name),x:n(i.x),z:n(i.z),rot:n(i.rot),w:i.w?n(i.w,1,.02):null,d:i.d?n(i.d,1,.02):null})),
-   people:arr(o.people).map(p=>({id:t(p.id),name:t(p.name),role:t(p.role),place:PLACES[p.place]?p.place:'fuera',zone:p.zone?t(p.zone):null,task:t(p.task),obra:p.obra&&p.place=='obra'?t(p.obra):null,pos:Array.isArray(p.pos)?[n(p.pos[0]),n(p.pos[1])]:null})),
+   people:arr(o.people).map(p=>({id:t(p.id),name:t(p.name),role:t(p.role),place:PLACES[p.place]?p.place:'fuera',zone:p.zone?t(p.zone):null,task:t(p.task),obra:p.obra&&p.place=='obra'?t(p.obra):null,pos:Array.isArray(p.pos)?[n(p.pos[0]),n(p.pos[1])]:null,alta:fecha(p.alta)})),
    log:arr(o.log).filter(l=>PLACES[l.place]&&Number.isFinite(l.a)).map(l=>({p:t(l.p),place:l.place,zone:l.zone?t(l.zone):null,a:l.a,b:l.b==null?null:hr(l.b)})),
    insumos:arr(o.insumos).slice(0,300).filter(q=>q?.t).map(q=>({id:t(q.id)||uid(),k:q.k=='zone'?'zone':'item',ref:t(q.ref),donde:t(q.donde),t:t(q.t),a:hr(q.a),por:t(q.por)})),
    ...Object.fromEntries(['vidrio','ruteado'].map(c=>[c,Object.fromEntries(Object.entries(o[c]&&typeof o[c]=='object'?o[c]:{}).slice(0,500).map(([k,p])=>[t(k),{desde:fecha(p?.desde),listo:fecha(p?.listo)}]))])),
@@ -202,7 +211,7 @@ async function bajar(){const f=(await traer((await cliente()).from('oficina_esta
   const primera=!N.on;S=conDucato(ensanchar(clean(f.datos)));N.v=f.version;N.on=true;undo=[];if(primera){figs.clear();crew.clear();requestAnimationFrame(()=>view())}}
 // quién puede entrar lo decide Cerebrus; sin esa lista todavía instalada, la copia de esta PC sigue como antes
 async function permiso(yo){const {data,error}=await(await cliente()).rpc('oficina_puede');if(!error)return data===true?'compartido':'';if(/PGRST202|42883/.test(error.code||'')||/could not find/i.test(error.message||''))return !ONLINE&&VEN.includes(yo.rol)?'local':'';throw error}
-function desconectar(){clearTimeout(N.t);Object.assign(N,{on:false,v:0,cambios:0});undo=[];if(ONLINE)S=blank();else try{S=conDucato(ensanchar(clean(JSON.parse(localStorage.getItem(KEY)))))}catch{S=inicio()}figs.clear();crew.clear()}
+function desconectar(){AUS=[];clearTimeout(N.t);Object.assign(N,{on:false,v:0,cambios:0});undo=[];if(ONLINE)S=blank();else try{S=conDucato(ensanchar(clean(JSON.parse(localStorage.getItem(KEY)))))}catch{S=inicio()}figs.clear();crew.clear()}
 function change(fn){undo.push({s:JSON.stringify(S),img:planImg});if(undo.length>30)undo.shift();fn();save();refresh()}
 function goBack(){const u=undo.pop();if(!u)return;S=JSON.parse(u.s);if(u.img!==planImg){planImg=u.img;putPlan(planImg)}sel=null;save();refresh()}
 /* imagen del plano: va en la base del navegador porque pesa */
@@ -215,6 +224,58 @@ function setPlace(p,place,zone,pos=null){
   const now=Date.now(),o=S.log.find(l=>l.p===p.id&&l.b==null);if(o)o.b=now;
   p.place=place;p.zone=zone;if(place!=='fuera')S.log.push({p:p.id,place,zone,a:now,b:null});
 }
+/* ---------- faltas y vacaciones (Coco, 23/12; agregado en la PC de Cerebrus) ----------
+   Una libreta aparte (tabla oficina_ausencias, supabase/066). El lugar de cada uno SALE de la libreta: de vacaciones está en la playita;
+   si es del taller y faltó, en casa. Al terminar la fecha vuelve solo a su puesto (p.place no se toca). */
+/*<presentismo>*/
+const PRES0='2026-12-23'; // desde acá se cuenta: antes no se anotaba
+const isoD=d=>d.toLocaleDateString('sv'),masD=(f,n)=>{const[y,m,d]=f.split('-').map(Number);return isoD(new Date(y,m-1,d+n))},semD=f=>{const[y,m,d]=f.split('-').map(Number);return new Date(y,m-1,d).getDay()};
+const enAus=(a,f)=>a.desde<=f&&(!a.hasta||a.hasta>=f);
+function presentismo(ini,fin,hoy,desde,A,esFer){const dias=[];for(let f=ini;f<=fin;f=masD(f,1)){const w=semD(f),a=A.find(a=>enAus(a,f));dias.push({f,w,a,e:w==0||w==6?'finde':esFer(f)?'feriado':a?(a.tipo=='falta'?'falta':'vac'):f>hoy?'futuro':f<desde?'sin':'vino'})}
+  const n=(e,k=()=>true)=>dias.filter(q=>q.e==e&&k(q.f)).length,vino=n('vino'),fp=n('falta',f=>f<=hoy&&f>=desde);
+  return{dias,vino,cuenta:vino+fp,falto:n('falta',f=>f<=hoy),vac:n('vac'),pct:vino+fp?Math.min(fp?99:100,Math.round(vino/(vino+fp)*100)):null}}
+/*</presentismo>*/
+let AUS=[],ausMal='';const FER={};
+async function cargarAus(){if(!N.on){AUS=[];return}try{AUS=await traer((await cliente()).from('oficina_ausencias').select('id,persona,nombre,tipo,desde,hasta,nota').order('desde'));ausMal=''}catch(e){console.warn('Faltas y vacaciones:',e?.message||e);ausMal=sinTabla(e)?'sql':'red'}}
+const sinTabla=e=>/42P01|PGRST205/.test(e?.code||'')||/could not find the table/i.test(e?.message||'');
+function feriado(f){const y=f.slice(0,4);if(!(y in FER)){FER[y]=null;traerFer(y)}return !!FER[y]?.[f]}
+// los mismos feriados que usa Cerebrus para el reloj y el plazo de entrega
+async function traerFer(y){try{const g=CB&&window.parent.__ferGet?.(+y);if(g?.known){FER[y]=g.map;return}}catch{}try{const g=JSON.parse(localStorage.getItem('cotizator:fer:'+y));if(g?.map){FER[y]=g.map;return}}catch{}
+  try{const L=await(await fetch('https://api.argentinadatos.com/v1/feriados/'+y)).json();FER[y]=Object.fromEntries(L.map(q=>[String(q.fecha).slice(0,10),q.nombre||'Feriado']));refrescar()}catch{setTimeout(()=>delete FER[y],6e4)}}
+const esTaller=p=>/^taller/i.test(p.role.trim()),ausDe=(p,f=hoyF())=>AUS.find(a=>a.persona==p.id&&enAus(a,f)),donde=p=>{const a=ausDe(p);return a?a.tipo=='vacaciones'?'playa':'casa':p.place};
+const vuelveEl=a=>{let f=masD(a.hasta,1);for(let i=0;i<40&&([0,6].includes(semD(f))||feriado(f));i++)f=masD(f,1);return f},corridos=a=>{let n=1;for(let f=a.desde;f<a.hasta&&n<999;f=masD(f,1))n++;return n};
+const txtAus=a=>{const u=a.hasta==a.desde,r=u?'el '+corta(a.desde):a.hasta?`del ${corta(a.desde)} al ${corta(a.hasta)}`:'desde el '+corta(a.desde);return a.tipo=='falta'?(a.desde>hoyF()?'No viene ':'Faltó ')+r:'Vacaciones '+r+(a.hasta?` · ${corridos(a)} ${u?'día':'días corridos'}`:' · sin fecha de vuelta')};
+const corAus=a=>a.tipo=='falta'?'faltó':a.hasta?'vuelve '+corta(vuelveEl(a)):'vacaciones';
+// llevar a alguien a la playita o, si es del taller, a casa abre la anotación; sacarlo de ahí la termina
+function mover(p,k,hacer){const a=ausDe(p),tipo=k=='playa'?'vacaciones':k=='casa'&&esTaller(p)?'falta':null;
+  if(!tipo){if(a)volvio(p,a,hacer);else hacer();return}
+  if(a){sel={kind:'person',id:p.id};tab='gente';refresh();if(donde(p)!=k)toast(`${p.name} ya tiene algo anotado para hoy. Cambialo en su ficha.`);return}
+  draw();pedirAus({persona:p.id,tipo,desde:hoyF(),hasta:tipo=='falta'?hoyF():'',nota:''})}
+function volvio(p,a,hacer){const hoy=hoyF(),ayer=masD(hoy,-1),corta1=a.desde<hoy;draw();
+  ask(`<p><b>${a.tipo=='falta'?'¿Vino':'¿Volvió'} ${esc(p.name)}?</b><br>${corta1?`${a.tipo=='falta'?'La falta queda anotada':'Las vacaciones quedan anotadas'} hasta ayer, ${corta(ayer)}.`:'Se saca lo que estaba anotado desde hoy.'}</p>`,[['Sí',async()=>{if(await grabarAus(corta1?{id:a.id,hasta:ayer}:{id:a.id,borrar:1}))hacer()},1],['Cancelar',()=>refresh()]],()=>refresh())}
+async function grabarAus(v){let mal='';try{const T=(await cliente()).from('oficina_ausencias'),{id,borrar,...d}=v,{data,error}=await(borrar?T.delete().eq('id',id):id?T.update(d).eq('id',id):T.insert(d)).select('id');
+    if(error){console.warn('Faltas y vacaciones:',error.message);mal=/AUSENCIA_REPETIDA/.test(error.message)?'Ya tiene algo anotado en esos días.':sinTabla(error)?'Todavía falta correr el SQL 066 en Supabase.':'No se pudo guardar. Probá de nuevo.'}else if(!data?.length)mal='No se pudo guardar: alguien lo cambió recién.'}catch(e){console.warn('Faltas y vacaciones:',e?.message||e);mal='No hay conexión con Cerebrus.'}
+  await cargarAus();refresh();if(mal)toast(mal);return !mal}
+function pedirAus(v){if(!N.on||ausMal=='sql'){toast(N.on?'Todavía falta correr el SQL 066 en Supabase.':'Hace falta estar conectado a Cerebrus.');return}
+  const F=v.tipo=='falta',L=S.people.filter(p=>!F||esTaller(p)),p=S.people.find(p=>p.id==v.persona),leer=()=>({...v,persona:v.persona||$('#a-quien').value,desde:fecha($('#a-desde').value),hasta:fecha($('#a-hasta').value),nota:$('#a-nota').value.trim()});
+  ask(`<form method="dialog"><p><b>${F?'Falta':'Vacaciones'}${p?' de '+esc(p.name):''}</b></p>${p?'':`<label>¿Quién?<select id="a-quien">${L.map(q=>opt(q.id,q.name)).join('')}</select></label>`}<div class="two"><label>${F?'Desde':'Empiezan'}<input id="a-desde" type="date" min="2024-01-01" max="2099-12-31" required value="${esc(v.desde||'')}"></label><label>${F?'Hasta':'Último día'}<input id="a-hasta" type="date" min="2024-01-01" max="2099-12-31" value="${esc(v.hasta||'')}"></label></div><label>${F?'¿Por qué no vino?':'Anotación (opcional)'}<textarea id="a-nota" rows="3" maxlength="500">${esc(v.nota||'')}</textarea></label><p class="muted">${F?'Si falta un solo día, dejá la misma fecha en las dos.':'Si no sabés cuándo vuelve, dejá vacío el último día.'}</p></form>`,
+   [['Guardar',async()=>{const d=leer(),mal=!d.desde?'Falta la fecha de inicio.':d.hasta&&d.hasta<d.desde?'El último día no puede ser antes del primero.':'';if(F&&!d.hasta)d.hasta=d.desde;if(mal){toast(mal);pedirAus(d);return}const q=S.people.find(p=>p.id==d.persona),r={desde:d.desde,hasta:d.hasta||null,nota:d.nota};
+      if(await grabarAus(d.id?{id:d.id,...r}:{persona:d.persona,nombre:q?.name||'',tipo:d.tipo,...r}))toast(`${q?.name||'Listo'}: ${F?'falta anotada':'vacaciones anotadas'}.`);else pedirAus(d)},1],
+    ...(v.id?[['Borrar',()=>ask(`<p><b>¿Borrar esta anotación?</b><br>${esc(txtAus(v))}. No se puede recuperar.</p>`,[['Borrar',async()=>{if(await grabarAus({id:v.id,borrar:1}))toast('Anotación borrada.')}],['Cancelar',()=>{},1]])]]:[]),['Cancelar',()=>refresh()]],()=>refresh())}
+const filaAus=(a,quien)=>`<button class="row" data-act="editaus" data-id="${esc(a.id)}"><i class="dot" style="background:var(--${a.tipo=='falta'?'problema':'playa'})"></i><span>${quien?esc(S.people.find(p=>p.id==a.persona)?.name||a.nombre)+' · ':''}${txtAus(a)}${a.nota?`<small style="white-space:pre-wrap">${esc(a.nota)}</small>`:''}</span><small>Editar</small></button>`;
+const ausPersona=p=>{const L=AUS.filter(a=>a.persona==p.id).sort((a,b)=>b.desde.localeCompare(a.desde)).slice(0,5);return `<h2 style="margin-top:16px">Faltas y vacaciones</h2>${L.map(a=>filaAus(a)).join('')||'<p class="muted">Nada anotado.</p>'}<p class="acts" style="margin:10px 0 14px">${esTaller(p)?`<button class="btn" data-act="nuevaaus" data-t="falta" data-p="${esc(p.id)}">Anotar falta</button>`:''}<button class="btn" data-act="nuevaaus" data-t="vacaciones" data-p="${esc(p.id)}">Anotar vacaciones</button></p>`};
+/* presentismo: mes o año de cada uno del taller */
+const PR={m:null,anio:false},EST={vino:'Vino',falta:'Faltó',vac:'Vacaciones',feriado:'Feriado',futuro:'Todavía no llegó',sin:'Antes de empezar a anotar'};
+function presHTML(){if(!N.on)return '<p class="muted">Hace falta estar conectado a Cerebrus.</p>';if(ausMal)return `<div class="card" role="alert"><p><b>${ausMal=='sql'?'Falta un paso en la base.':'No se pudieron traer las faltas y vacaciones.'}</b> ${ausMal=='sql'?'Hay que correr el SQL 066 en Supabase.':'Se vuelve a probar solo.'}</p></div>`;
+  const hoy=hoyF(),m=PR.m||=hoy.slice(0,7),[y,mm]=m.split('-').map(Number),ini=PR.anio?y+'-01-01':m+'-01',fin=PR.anio?y+'-12-31':isoD(new Date(y,mm,0)),T=S.people.filter(esTaller),tit=PR.anio?String(y):new Date(y,mm-1,1).toLocaleDateString('es-AR',{month:'long',year:'numeric'});
+  let h=`<div class="pr-nav"><button class="btn" data-act="presmes" data-n="-1" aria-label="${PR.anio?'Año':'Mes'} anterior">‹</button><b>${tit[0].toUpperCase()+tit.slice(1)}</b><button class="btn" data-act="presmes" data-n="1" aria-label="${PR.anio?'Año':'Mes'} siguiente">›</button><button class="btn" data-act="presanio" aria-pressed="${PR.anio}">Año entero</button></div>`;
+  for(const p of T){const A=AUS.filter(a=>a.persona==p.id),desde=p.alta>PRES0?p.alta:PRES0,q=presentismo(ini,fin,hoy,desde,A,feriado),L=A.filter(a=>a.desde<=fin&&(!a.hasta||a.hasta>=ini)).reverse(),dn=(n,u,v)=>`<b>${n}</b> ${n==1?u:v}`;let cal;
+    if(PR.anio)cal=`<div class="pr-anio">${Array.from({length:12},(_,i)=>{const D=q.dias.filter(d=>+d.f.slice(5,7)==i+1),f=D.filter(d=>d.e=='falta'&&d.f<=hoy).length,v=D.filter(d=>d.e=='vac').length,c='EFMAMJJASOND'[i],n=new Date(y,i,1).toLocaleDateString('es-AR',{month:'long'});return `<button data-act="presir" data-m="${y}-${String(i+1).padStart(2,'0')}" class="${f?'falta':v?'vac':''}" data-tip="${n}: ${f} ${f==1?'falta':'faltas'}, ${v} de vacaciones" aria-label="${n}: ${f} faltas, ${v} días de vacaciones"><small>${c}</small>${f||(v?'V':'·')}</button>`}).join('')}</div>`;
+    else{const D=q.dias.filter(d=>d.e!='finde');cal=`<div class="pr-cal">${['L','M','M','J','V'].map(t=>`<span>${t}</span>`).join('')}${'<i></i>'.repeat(D[0].w-1)}${D.map(d=>`<button data-act="diaaus" data-p="${esc(p.id)}" data-f="${d.f}" class="${d.e}${d.f==hoy?' hoy':''}" ${d.e=='feriado'?'disabled':''} data-tip="${corta(d.f)}: ${d.e=='falta'&&d.f>hoy?'No viene':d.e=='feriado'?esc(FER[d.f.slice(0,4)]?.[d.f]||'Feriado'):EST[d.e]}${d.a?.nota?' · '+esc(d.a.nota):''}" aria-label="${corta(d.f)}: ${EST[d.e]}">${+d.f.slice(8)}${d.e=='falta'?'<small>F</small>':d.e=='vac'?'<small>V</small>':''}</button>`).join('')}</div>`}
+    h+=`<div class="card pr"><div class="pr-top"><b>${esc(p.name)}</b><span>${!q.cuenta?'Sin datos':q.cuenta<5?'Pocos días para el %':`<b>${q.pct} %</b> presentismo`}</span></div><div class="pr-cuerpo${PR.anio?' anio':''}">${cal}<p>${dn(q.vino,'día vino','días vino')}<br>${dn(q.falto,'falta','faltas')}<br>${dn(q.vac,'día hábil','días hábiles')} de vacaciones</p></div>${L.map(a=>filaAus(a)).join('')}</div>`}
+  if(!T.length)h+='<p class="muted">No hay nadie con el puesto «Taller».</p>';
+  h+=`<div class="legend">${[['bien','Vino'],['problema','Faltó'],['playa','Vacaciones'],['fuera','Feriado']].map(([c,t])=>`<span><i class="dot" style="background:var(--${c})"></i>${t}</span>`).join('')}</div><p class="muted">${PR.anio?'Tocá un mes para verlo por día.':'Tocá un día para anotar una falta.'} Cuenta de lunes a viernes, sin feriados, desde el ${corta(PRES0)}. Las vacaciones no bajan el presentismo.${FER[y]?'':' <b>Faltan los feriados de este año: no se pudieron traer.</b>'}</p>`;
+  const V=AUS.filter(a=>a.tipo=='vacaciones'&&(!a.hasta||a.hasta>=hoy));h+=`<h2>Vacaciones del equipo</h2>${V.map(a=>filaAus(a,1)).join('')||'<p class="muted">Nadie tiene vacaciones anotadas.</p>'}<p class="acts" style="margin-top:12px"><button class="btn primary" data-act="nuevaaus" data-t="vacaciones">Anotar vacaciones</button><button class="btn" data-act="nuevaaus" data-t="falta">Anotar falta</button></p>`;return h}
 const endOf=l=>Math.min(l.b??Date.now(),l.a+12*H);
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'recién':m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} d`};
 const inPoly=(p,x,y)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[a,b]=p[i],[e,f]=p[j];if((b>y)!=(f>y)&&x<(e-a)*(y-b)/(f-b)+a)c=!c}return c};
@@ -252,7 +313,7 @@ async function obras(){if(trayendo){otraVez=true;return}trayendo=true;try{
       const play=(e,p)=>reloj.some(t=>t.proyecto_id==q.id&&norma(t.etapa)==e&&(!p||t.parte==null||t.parte==p.id||t.parte==p.sector)),poner=(e,p,sectores)=>{const on=play(e,p),et=e=='taller'?(on?'activa':'pausa'):e;if(!ETAPAS[et])return;const v=OB.find(o=>o.id==q.id+':'+et);if(v){v.sectores.push(...sectores);v.play||=on}
           else OB.push({...base,id:q.id+':'+et,etapa:et,play:on,sectores,fab:CT.includes(e)?FAB.filter(f=>(e=='compras'||f.laca)&&movs.some(m=>m.proyecto_id==q.id&&(f.atras||m.tipo=='compra')&&f.re.test(m.proveedor.trim()))).map(f=>f.id):[]})};
       if(P.length)for(const p of P)poner(norma(p.etapa),p,[p.sector]);else poner(norma(q.estado),null,[])}
-    OB.sort((a,b)=>a.orden-b.orden||String(a.cliente).localeCompare(b.cliente));con={st:'ok',msg:'',en:Date.now(),quien:yo.nombre,yo:yo.id,jefe:['admin','gerente'].includes(yo.rol)};con.ventas=['admin','gerente'].includes(yo.rol);await subirViejas(new Set(L.map(q=>q.id)));await Promise.all([cargarNotas(),cargarVentas(),cargarIdas(),cargarLaca([...new Set(OB.filter(q=>q.etapa!='instalacion').map(q=>q.obraId))])]);TODAS=OB;filtrarOB();
+    OB.sort((a,b)=>a.orden-b.orden||String(a.cliente).localeCompare(b.cliente));con={st:'ok',msg:'',en:Date.now(),quien:yo.nombre,yo:yo.id,jefe:['admin','gerente'].includes(yo.rol)};con.ventas=['admin','gerente'].includes(yo.rol);await subirViejas(new Set(L.map(q=>q.id)));await Promise.all([cargarNotas(),cargarVentas(),cargarIdas(),cargarAus(),cargarLaca([...new Set(OB.filter(q=>q.etapa!='instalacion').map(q=>q.obraId))])]);TODAS=OB;filtrarOB();
   }catch(e){console.warn('Obras:',e?.message||e);con={...con,st:'error',msg:'No se pudieron traer las obras. Puede ser la conexión a internet.'}}
   finally{trayendo=false;refrescar();if(otraVez){otraVez=false;obras()}}}
 /* laqueado: si el presupuesto lo lleva, la obra se puede marcar "en pintura" (queda en el taller compartido) */
@@ -321,8 +382,8 @@ const PAR={ // muebles que se arman a la medida del plano: g, largo, fondo
  casco(g,w,d){box(g,w,1.05,d,0,0,0,WH);box(g,w,.03,d,0,1.05,0,MET)},
  pila(g,w,d){box(g,w,.12,d,0,0,0,DK);const c=[WD,WH,'#8f7b66',WH,WD],n=5;for(let i=0;i<n;i++)box(g,w*.92,1.25-.12*(i%3),d/n*.62,0,.12,-d/2+d*(i+.5)/n,c[i])},
  tarima(g,w,d){box(g,w,.14,d,0,0,0,DK);box(g,w*.9,.2,d*.85,0,.14,0,WD);box(g,w*.6,.14,d*.7,-w*.1,.34,0,WH)},
- ducato(g,w,d){ // furgón, trompa hacia -x (el portón)
-  box(g,w*.72,1.95,d,w*.14,.4,0,'#f4f5f5');box(g,w*.16,1.5,d*.97,-w*.29,.4,0,'#f4f5f5');box(g,w*.13,.75,d*.94,-w*.43,.4,0,'#f4f5f5');
+ ducato(g,w,d,col='#f4f5f5'){ // furgón, trompa hacia -x (el portón)
+  box(g,w*.72,1.95,d,w*.14,.4,0,col);box(g,w*.16,1.5,d*.97,-w*.29,.4,0,col);box(g,w*.13,.75,d*.94,-w*.43,.4,0,col);
   const v=box(g,.06,.85,d*.86,-w*.37,1.12,0,'#2b3940');v.rotation.z=-.5;for(const k of[-1,1]){box(g,w*.12,.5,.03,-w*.285,1.25,k*d*.49,'#2b3940');box(g,w*.3,.03,.03,w*.18,1.3,k*d*.502,MET);box(g,.05,.16,.34,-w*.5,.72,k*d*.33,'#ffe9a8');for(const x of[-w*.33,w*.3]){const c=cyl(g,.34,.24,x,.22,k*d*.46,'#22282b');c.rotation.x=Math.PI/2}}
   box(g,.08,.24,d*.96,-w*.5,.34,0,DK);box(g,.05,.12,.42,-w*.503,.78,0,RD);box(g,w*.9,.14,d*.9,0,.3,0,DK)},
  silla(g,w){cyl(g,w*.5,.05,0,.6,0,DK);cyl(g,.04,.6,0,0,0,MET);cyl(g,w*.42,.03,0,0,0,DK)},
@@ -344,6 +405,12 @@ const BUILD={
  cabina(g){box(g,2.8,1.7,.1,0,0,-.9,WH);box(g,.1,1.7,1.9,-1.4,0,0,WH);box(g,.1,1.7,1.9,1.4,0,0,WH);box(g,2.2,1,.05,0,.4,-.82,DK);legs(g,1.4,.6,.8,MET);box(g,1.4,.04,.6,0,.8,0,WH)},
  mueble(g){box(g,1.6,.1,.6,0,0,0,DK);box(g,.04,.75,.6,-.78,.1,0,WH);box(g,.04,.75,.6,.78,.1,0,WH);box(g,.04,.75,.6,0,.1,0,WH);box(g,1.6,.04,.6,0,.1,0,WH);box(g,1.56,.75,.02,0,.1,-.29,WD);box(g,.76,.73,.03,-.39,.11,.32,WD)},
  tacho(g){box(g,.8,.7,.8,0,0,0,DK);box(g,.7,.12,.6,0,.66,0,WD)}};
+function playita(g,W,D,n){box(g,W-.12,.03,D-.12,0,0,0,'#e3c98f').castShadow=false;box(g,W-.12,.05,1.15,0,0,-D/2+.64,'#3d9cc2').castShadow=false;box(g,W-.12,.056,.12,0,0,-D/2+1.24,'#f3f8f9').castShadow=false;
+  const px=-W/2+.75,pz=-D/2+1.95,TR='#8d6a43',HO='#3f9a4a';let x=px,y=0;for(let i=0;i<6;i++){cyl(g,.13-.011*i,.5,x,y,pz,TR).rotation.z=-.06*i;x+=.035*i+.02;y+=.46}
+  for(let i=0;i<8;i++){const h=new THREE.Group();h.position.set(x,y,pz);h.rotation.y=i*Math.PI/4+.2;const a=box(h,.95,.05,.3,.45,0,0,i%2?HO:'#4fb15b'),b=box(h,.8,.045,.22,1.15,-.24,0,i%2?HO:'#4fb15b');a.rotation.z=-.12;b.rotation.z=-.75;g.add(h)}
+  for(const [a,b] of[[.14,.08],[-.12,.1],[.02,-.15]]){const c=new THREE.Mesh(headG,mat('#6b4526'));c.scale.setScalar(.6);c.position.set(x+a,y-.12,pz+b);g.add(c)}
+  const sx=W/2-.95,sz=-.1;cyl(g,.035,1.9,sx,0,sz,WH);const s=new THREE.Mesh(new THREE.ConeGeometry(1,.45,8),mat(RD));s.position.set(sx,1.95,sz);s.castShadow=true;g.add(s);cyl(g,.05,.12,sx,2.12,sz,WH);const p=new THREE.Mesh(headG,mat('#f2f4f3'));p.position.set(sx-.1,.2,sz+1.7);p.castShadow=true;g.add(p);
+  for(let i=0;i<n;i++){const [a,b]=reposera(i,W);box(g,.62,.06,1.45,a,.4,b-.75,i%2?'#f0f3f4':'#4aa3c9').rotation.x=.52;box(g,.62,.08,.1,a,.03,b-.2,WD);for(const k of[-.27,.27])box(g,.05,.72,.05,a+k,0,b-1.25,WD)}}
 let low=false; // pantalla angosta
 const slim=()=>S.plan.w>S.plan.d*2,along=()=>low&&slim(); // taller largo en pantalla angosta: se mira a lo largo, desde la calle
 const bench=()=>{if(!S.zones.some(z=>z.id=='vereda'))return[];const c=sites()[0],giro=along()||(!low&&!slim());return[giro?{k:'banco',giro,x:c.x,z:c.z-2.2,w:c.w,d:1.6}:{k:'banco',x:c.x-2.2,z:c.z,w:1.6,d:c.d}]};
@@ -351,14 +418,23 @@ const fabs=()=>S.zones.some(z=>z.id=='vereda')?[...FAB.filter(f=>!f.atras).map((
 const casitas=()=>{const L=OB.filter(q=>q.etapa=='instalacion'),W=S.plan.w,D=S.plan.d,P=lugares(),w=4.4,d=3.4,out=[];if(!L.length)return out;
   if(along()){L.forEach((q,i)=>out.push({q,x:P[0].x-4.7*Math.floor((i+2)/3),z:P[(i+2)%3].z,w:4,d:3.7}));return out}
   if(!low&&!slim()){const n=Math.max(3,Math.floor(D/4));L.forEach((q,i)=>out.push({q,x:P[0].x+Math.floor((i+2)/n)*5,z:P[0].z+((i+2)%n)*4,w,d}));return out}
-  const z=P[0].z,der=P[2].x+w+.8,izq=P[0].x-(bench().length?3:.8),c=[[P[2].x,z]];for(let x=der;x+w<=W/2+.3;x+=w+.8)c.push([x,z]);for(let x=izq-w;x>=-W/2-.3;x-=w+.8)c.push([x,z]);
-  const n=Math.max(3,Math.floor((W+.8)/(w+.8)));for(let i=0;c.length<L.length;i++){const f=Math.floor(i/n);c.push([-(n*(w+.8)-.8)/2+(i%n)*(w+.8),z+(f+1)*4.6])}
+  const z=P[0].z,der=P[2].x+w+.8,izq=P[0].x-(bench().length?3:.8),c=[[P[2].x,z]];for(let x=der;x+w<=W/2+(slim()?7.7:.3);x+=w+.8)c.push([x,z]);for(let x=izq-w;x>=-W/2+(slim()?7.4:-.3);x-=w+.8)c.push([x,z]);
+  const n=Math.max(3,Math.floor((W+.8)/(w+.8)));for(let i=0;c.length<L.length;i++){const f=Math.floor(i/n);c.push([-(n*(w+.8)-.8)/2+(n-1-i%n)*(w+.8),z+(f+1)*4.6])}
   L.forEach((q,i)=>out.push({q,x:c[i][0],z:c[i][1],w,d}));return out};
-const pads=()=>[...sites(),...bench()],afuera=()=>[...pads(),...fabs(),...casitas()];
+// la playita va en la esquina de abajo a la izquierda (Coco, 23/12); en el celular, abajo de las fábricas
+/* la calle pasa por delante de la vereda (Coco, 23/12) y ahí estaciona Mario, el fletero de siempre: pegado al cordón y sin tapar el portón */
+const CALLE=5.6,calle=()=>slim()&&S.zones.some(z=>z.id=='vereda')?[{k:'calle',x:-S.plan.w/2-CALLE-.15,z:-S.plan.d/2-6.2,w:CALLE,d:S.plan.d+(along()?7.5:11.9)}]:[],cordon=()=>calle().length?CALLE+.2:0;
+const mario=()=>{const p=S.items.find(i=>i.type=='porton'),z0=-S.plan.d/2,fin=p?p.z-(p.w||4.4)/2:0;return{x:-S.plan.w/2-1.45,z:Math.max(z0+.2,Math.min(z0+3,fin-3.1))}};
+function pintarCalle(){for(const q of calle()){const cx=q.x+q.w/2,cz=q.z+q.d/2;box(world,q.w,.1,q.d,cx,-.16,cz,'#2f3335').castShadow=false;box(world,.16,.18,q.d,q.x+q.w+.02,-.16,cz,'#a9aeb0').castShadow=false;box(world,.12,.14,q.d,q.x+.06,-.16,cz,'#8d9294').castShadow=false;
+  for(let z=q.z+.7;z<q.z+q.d-.9;z+=2)box(world,.13,.012,1.1,q.x+q.w*.42,-.058,z+.4,'#d9dcdc').castShadow=false;
+  const m=mario(),g=new THREE.Group();PAR.ducato(g,5.4,2.05,'#7f93a6');for(const k of[-1,1]){box(g,.62,.5,.02,-.55,1.05,k*1.035,'#1d2021');box(g,.3,.3,.03,-.55,1.15,k*1.035,RD)}g.position.set(m.x,-.06,m.z);g.rotation.y=Math.PI/2;world.add(g)}}
+const playa=()=>{if(!S.zones.length)return[];const W=S.plan.w,D=S.plan.d,n=S.zones.some(z=>z.id=='vereda')?FAB.filter(f=>f.atras).length:0;return[along()?{k:'playa',x:-W/2-5.2-cordon(),z:-D/2-6.2,w:4.3,d:5}:slim()?{k:'playa',x:-W/2,z:D/2+1.3,w:6.7,d:4.4}:{k:'playa',x:-W/2-7.7,z:Math.max(D/2+1.3,-D/2+n*5.6),w:6.7,d:5}]};
+const enPlaya=()=>S.people.filter(p=>donde(p)=='playa'),reposera=(i,W)=>{const n=Math.max(1,Math.floor((W-2.2)/1.15));return[-W/2+1.9+(i%n)*1.15,1.55-Math.floor(i/n)*1.6]};
+const pads=()=>[...sites(),...bench(),...playa()],afuera=()=>[...pads(),...calle(),...fabs(),...casitas()];
 // «En obra» son las casitas mismas: el lugar suelto aparece solo si hay alguien en obra y ninguna instalación
-const sites=()=>lugares().filter(q=>q.k!='obra'||(!OB.some(o=>o.etapa=='instalacion')&&S.people.some(p=>p.place=='obra')));
+const sites=()=>lugares().filter(q=>q.k!='obra'||(!OB.some(o=>o.etapa=='instalacion')&&S.people.some(p=>donde(p)=='obra')));
 const AFUERA=['casa','viaje','obra'],lugares=()=>{const g=.7,W=S.plan.w,D=S.plan.d;
-  if(along()){const n=3.7,t=-(3*n+2*g)/2;return AFUERA.map((k,i)=>({k,x:-W/2-5.2,z:t+i*(n+g),w:4,d:n}))}
+  if(along()){const n=3.7,t=-(3*n+2*g)/2;return AFUERA.map((k,i)=>({k,x:-W/2-5.2-cordon(),z:t+i*(n+g),w:4,d:n}))}
   if(low||slim()){const w=4.8,q=slim()?1.6:g,t=-(3*w+2*q)/2;return AFUERA.map((k,i)=>({k,x:t+i*(w+q),z:D/2+1.3,w,d:3.4}))}
   const t=-(3*3.4+2*.6)/2;return AFUERA.map((k,i)=>({k,x:W/2+2,z:t+i*4,w:4.8,d:3.4}))};
 function free(g){g.traverse(o=>{if(o.isMesh&&o.geometry!==boxG&&o.geometry!==cylG)o.geometry.dispose();if(o.userData.own)o.material.dispose()});g.clear()}
@@ -378,8 +454,8 @@ function build(){
   for(const q of S.walls){const L=Math.hypot(q.x2-q.x1,q.z2-q.z1);if(L<.05)continue;const m=box(world,L+.14,1.15,.14,(q.x1+q.x2)/2,0,(q.z1+q.z2)/2,sel?.id==q.id?C.accent:C.wall);m.rotation.y=-Math.atan2(q.z2-q.z1,q.x2-q.x1);m.userData.kind='wall';m.userData.id=q.id}
   for(const i of S.items){const g=make(i);g.position.set(i.x,0,i.z);g.rotation.y=i.rot*Math.PI/180;g.userData={kind:'item',id:i.id};world.add(g);
     if(sel?.id==i.id){const b=new THREE.Box3().setFromObject(g);world.add(outline(b.min.x-.1,b.min.z-.1,b.max.x-b.min.x+.2,b.max.z-b.min.z+.2,.04,C.accent))}}
-  for(const q of pads()){const cx=q.x+q.w/2,cz=q.z+q.d/2;box(world,q.w,.16,q.d,cx,-.16,cz,C.ground).castShadow=false;world.add(outline(q.x,q.z,q.w,q.d,.02,C[q.k]));
-    const g=new THREE.Group();if(q.k=='banco'){g.position.set(cx,0,cz);g.scale.z=((q.giro?q.w:q.d)-.3)/4.2;if(q.giro)g.rotation.y=Math.PI/2;for(const z of[-1.9,0,1.9])box(g,.5,.4,.08,0,0,z,DK);box(g,.5,.07,4.2,0,.4,0,WD);box(g,.06,.4,4.2,.27,.55,0,WD);}else if(along()){g.position.set(q.x+q.w-.95,0,cz);g.rotation.y=-Math.PI/2}else g.position.set(cx,0,q.z+.95);world.add(g);
+  pintarCalle();for(const q of pads()){const cx=q.x+q.w/2,cz=q.z+q.d/2;box(world,q.w,.16,q.d,cx,-.16,cz,q.k=='playa'?'#cdb27a':C.ground).castShadow=false;world.add(outline(q.x,q.z,q.w,q.d,.05,C[q.k]));
+    const g=new THREE.Group();if(q.k=='playa'){g.position.set(cx,0,cz);if(along())g.rotation.y=-Math.PI/2;playita(g,along()?q.d:q.w,along()?q.w:q.d,Math.max(1,enPlaya().length))}else if(q.k=='banco'){g.position.set(cx,0,cz);g.scale.z=((q.giro?q.w:q.d)-.3)/4.2;if(q.giro)g.rotation.y=Math.PI/2;for(const z of[-1.9,0,1.9])box(g,.5,.4,.08,0,0,z,DK);box(g,.5,.07,4.2,0,.4,0,WD);box(g,.06,.4,4.2,.27,.55,0,WD);}else if(along()){g.position.set(q.x+q.w-.95,0,cz);g.rotation.y=-Math.PI/2}else g.position.set(cx,0,q.z+.95);world.add(g);
     if(q.k=='casa'){box(g,1.7,1,1.1,0,0,0,WH);const r=new THREE.Mesh(new THREE.ConeGeometry(1.25,.7,4),mat(RD));r.rotation.y=Math.PI/4;r.scale.set(1.15,1,.8);r.position.y=1.35;r.castShadow=true;g.add(r);box(g,.35,.6,.04,0,0,.56,WD)}
     if(q.k=='obra'){for(const x of[-1,0,1])box(g,.1,1.7,.1,x,0,0,DK);box(g,2.2,.08,.6,0,.8,0,WD);box(g,2.2,.08,.1,0,1.6,0,DK);box(g,.8,.7,.4,-.5,0,.1,WH)}
     if(q.k=='viaje'){box(g,4,.03,1.3,0,0,0,DK);for(let x=-1.6;x<1.8;x+=.8)box(g,.4,.035,.14,x,0,0,WH);box(g,.08,2.3,.08,1.5,0,-.7,DK);box(g,.08,.08,.7,1.5,2.3,-.4,DK);box(g,.2,.1,.3,1.5,2.2,-.1,'#ffe9a8')}}
@@ -390,7 +466,7 @@ function build(){
   for(const i of S.items)if(insumosDe('item',i.id,true).length){const m=new THREE.Mesh(avisoG,mat('#fbb315'));m.position.set(i.x,2.35,i.z);m.castShadow=true;m.userData={kind:'item',id:i.id};world.add(m)}
   for(const q of casitas()){box(world,q.w,.16,q.d,q.x+q.w/2,-.16,q.z+q.d/2,C.ground).castShadow=false;world.add(outline(q.x,q.z,q.w,q.d,.03,sel?.id==q.q.id?C.accent:C.obra))}
   lugarObras();for(const q of OB)for(const [i,sec] of paquetes(q).entries()){const p=pilas[i?q.id+'#'+i:q.id];if(!p)continue;const g=new THREE.Group();if(sec!=null)paquetito(g,i);else PILA[q.etapa=='pausa'?'compras':q.etapa](g,q);g.position.set(p[0],0,p[1]);if(along())g.rotation.y=-Math.PI/2;g.userData={kind:'obra',id:q.id};world.add(g);if(sel?.id==q.id&&q.etapa!='instalacion')world.add(outline(p[0]-.8,p[1]-.6,1.6,1.2,.05,C.accent))}
-  if(taller){const sp=spots(),usadas=new Set();S.people.filter(p=>p.place=='taller'&&sp[p.id]&&trabaja(p)).forEach((p,n)=>{const [x,z]=sp[p.id],m=S.items.filter(i=>['mesa','banco'].includes(i.type)&&!usadas.has(i.id)&&Math.hypot(i.x-x,i.z-z)<2.6).sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z))[0];if(m){usadas.add(m.id);armado(m.x+.1,.93,m.z+.05,n*5)}else armado(x,.02,z+1,n*5)})}
+  if(taller){const sp=spots(),usadas=new Set();S.people.filter(p=>donde(p)=='taller'&&sp[p.id]&&trabaja(p)).forEach((p,n)=>{const [x,z]=sp[p.id],m=S.items.filter(i=>['mesa','banco'].includes(i.type)&&!usadas.has(i.id)&&Math.hypot(i.x-x,i.z-z)<2.6).sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z))[0];if(m){usadas.add(m.id);armado(m.x+.1,.93,m.z+.05,n*5)}else armado(x,.02,z+1,n*5)})}
   const r=Math.max(w+14,d+6)*.75;Object.assign(sun.shadow.camera,{left:-r,right:r,top:r,bottom:-r,near:1,far:r*5});sun.position.set(-r*.7,r*1.5,r*.6);sun.shadow.camera.updateProjectionMatrix();
 }
 /* personas: quedan vivas entre cambios para que caminen de un lugar a otro */
@@ -462,9 +538,9 @@ function maquina(i){const g=new THREE.Group(),w=i.w||SIZE[i.type]?.[0]||3,d=i.d|
 function armado(x,y,z,fase){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(.78);world.add(g);
   const P=[[1.4,.1,.5,0,0,0,DK,0,0,1],[1.5,.05,.6,0,.1,0,WH,0,1,0],[.05,.72,.6,-.73,.15,0,WH,-1,.3,0],[.05,.72,.6,.73,.15,0,WH,1,.3,0],[1.46,.72,.03,0,.15,-.29,WD,0,1,-.6],[1.4,.04,.5,0,.5,0,WH,0,1,.6],[1.5,.05,.6,0,.86,0,WH,0,1,0],[.72,.68,.04,-.37,.16,.32,WD,-.5,.2,1],[.72,.68,.04,.37,.16,.32,WD,.5,.2,1],[.16,.03,.05,-.12,.66,.36,DK,0,0,1],[.16,.03,.05,.12,.66,.36,DK,0,0,1],[1.6,.06,.7,0,.91,0,DK,0,1,0]].map(p=>({m:box(g,...p.slice(0,7)),p}));
   const N=P.length,f=t=>{const k=((t/1.1+fase)%(N+4));P.forEach(({m,p},i)=>{const a=Math.min(1,Math.max(0,k-i)),q=1-(1-a)**3;m.visible=k>i;m.position.set(p[3]+p[7]*(1-q)*.9,p[4]+p[1]/2+p[8]*(1-q)*.9,p[5]+p[9]*(1-q)*.9)});g.position.y=y;const fin=Math.max(0,k-N-3.4)/.6;g.scale.setScalar(.78*(1-fin))};f(9);vivos.push(f)}
-const trabaja=p=>/^taller/i.test(p.role)&&p.place=='taller'?OB.some(q=>q.etapa=='activa'):!!casaDe(p);
+const trabaja=p=>/^taller/i.test(p.role)&&donde(p)=='taller'?OB.some(q=>q.etapa=='activa'):!!casaDe(p);
 // en qué casita está cada uno: la que se eligió o, si esa obra ya no está en Instalación, la primera
-const casaDe=p=>{if(p.place!='obra')return null;const L=OB.filter(q=>q.etapa=='instalacion');return L.find(q=>q.obraId==p.obra)||L[0]||null},enCasa=q=>S.people.filter(p=>casaDe(p)==q);
+const casaDe=p=>{if(donde(p)!='obra')return null;const L=OB.filter(q=>q.etapa=='instalacion');return L.find(q=>q.obraId==p.obra)||L[0]||null},enCasa=q=>S.people.filter(p=>casaDe(p)==q);
 /* con alguien adentro la casita queda sin techo y se ve la cocina que se va armando */
 function casaAbierta(g,q){const luz=q.play;box(g,3.6,.08,2.6,0,0,0,WD);box(g,3.6,1.35,.1,0,0,-1.27,WH);for(const x of[-1.77,1.77])box(g,.1,1.35,2.6,x,0,0,WH);for(const x of[-1.25,1.25])box(g,1.1,.3,.1,x,0,1.27,WH);for(const [w,d,x,z] of[[3.7,.16,0,-1.27],[.16,2.7,-1.77,0],[.16,2.7,1.77,0]])box(g,w,.06,d,x,1.35,z,C.obra);
   box(g,.55,.35,.42,1.35,.08,.85,'#b98a55');if(pend(q.obraId)){box(g,.06,1,.06,-2,0,1.3,DK);box(g,.6,.5,.05,-2,.75,1.33,'#ffd84a')}
@@ -488,8 +564,8 @@ const PILA={aprobado(g){for(const x of[-.35,.35])box(g,.05,1.3,.05,x,0,0,DK);box
     box(g,.95,.5,.4,-.75,0,1.4,WD);const w=new THREE.Group();w.position.set(-.05,0,1.4);w.rotation.y=-Math.PI/2;g.add(w);const c=new THREE.Mesh(bodyG,mat(C.obra)),h=new THREE.Mesh(headG,mat('#d9a87e')),br=new THREE.Group();c.position.y=.56;h.position.y=1.27;c.castShadow=h.castShadow=true;box(w,.44,.12,.44,0,1.36,0,'#ffcf24');br.position.set(.24,.92,.05);box(br,.11,.11,.42,0,-.05,.2,'#d9a87e');box(br,.05,.34,.05,0,-.05,.42,WD);box(br,.09,.1,.24,0,.27,.42,DK);w.add(c,h,br);w.scale.setScalar(.85);
     const f=v=>{const p=.5+.5*Math.sin(v*2.6);for(const m of V)m.material.emissiveIntensity=.85+.6*p;luzP.material.opacity=.28+.25*p;br.rotation.x=.35-1.3*Math.max(0,Math.sin(v*7))};f(.6);vivos.push(f)}}};
 function spots(){const o={},groups={};
-  for(const p of S.people){if(p.place=='fuera')continue;if(p.pos){o[p.id]=p.pos;continue}const cas=casaDe(p),pc=cas&&pilas[cas.id];if(pc){const i=enCasa(cas).indexOf(p),x=[-.75,.45,-.15][i%3],z=.15+.55*(i%3==2)+.3*Math.floor(i/3);o[p.id]=along()?[pc[0]-z,pc[1]+x,.08]:[pc[0]+x,pc[1]+z,.08];continue}const k=p.place=='taller'?'z:'+(p.zone||''):p.place;(groups[k]??=[]).push(p)}
-  for(const k in groups){let a=k.startsWith('z:')?S.zones.find(z=>z.id==k.slice(2)):pads().find(q=>q.k==k)||(k=='obra'?casitas()[0]:undefined);if(k=='banco'&&a){groups[k].forEach((p,i,L)=>{const t=(i+.5)/L.length;o[p.id]=a.giro?[a.x+.4+(a.w-.8)*t,a.z+a.d/2+.05,.14]:[a.x+a.w/2-.05,a.z+.4+(a.d-.8)*t,.14]});continue}
+  for(const p of S.people){const lug=donde(p);if(lug=='fuera')continue;if(p.pos&&!ausDe(p)){o[p.id]=p.pos;continue}const cas=casaDe(p),pc=cas&&pilas[cas.id];if(pc){const i=enCasa(cas).indexOf(p),x=[-.75,.45,-.15][i%3],z=.15+.55*(i%3==2)+.3*Math.floor(i/3);o[p.id]=along()?[pc[0]-z,pc[1]+x,.08]:[pc[0]+x,pc[1]+z,.08];continue}const k=lug=='taller'?'z:'+(p.zone||''):lug;(groups[k]??=[]).push(p)}
+  for(const k in groups){let a=k.startsWith('z:')?S.zones.find(z=>z.id==k.slice(2)):pads().find(q=>q.k==k)||(k=='obra'?casitas()[0]:undefined);if(k=='playa'&&a){groups[k].forEach((p,i)=>{const cx=a.x+a.w/2,cz=a.z+a.d/2,[x,z]=reposera(i,along()?a.d:a.w);o[p.id]=along()?[cx-z,cz+x,.38]:[cx+x,cz+z,.38]});continue}if(k=='banco'&&a){groups[k].forEach((p,i,L)=>{const t=(i+.5)/L.length;o[p.id]=a.giro?[a.x+.4+(a.w-.8)*t,a.z+a.d/2+.05,.14]:[a.x+a.w/2-.05,a.z+.4+(a.d-.8)*t,.14]});continue}
     a??={x:-S.plan.w/2,z:S.plan.d/2-1.6,w:S.plan.w,d:1.6};
     if(a.id){const L=groups[k],free=[],solid=[...Object.values(pilas).map(p=>[p[0],p[1],1,.75]),...S.items.filter(i=>i.type!='silla').map(i=>{const q=SIZE[i.type]||[2,1],g=Math.abs(Math.sin(i.rot*Math.PI/180))>.7,w=(i.w||q[0])*(i.type=='escu'?.5:1),d=i.d||q[1];return[i.x,i.z,(g?d:w)/2+.32,(g?w:d)/2+.32]})];
       for(let x=a.x+.45;x<=a.x+a.w-.4;x+=.3)for(let z=a.z+.45;z<=a.z+a.d-.4;z+=.3)if(inZone(a,x,z)&&!solid.some(q=>Math.abs(x-q[0])<q[2]&&Math.abs(z-q[1])<q[3]))free.push([x,z]);
@@ -500,11 +576,11 @@ function spots(){const o={},groups={};
 function crewSync(){const sp=spots();
   for(const [id,f] of figs)if(!sp[id]){crew.remove(f);figs.delete(id)}
   for(const p of S.people){const t=sp[p.id];if(!t)continue;let f=figs.get(p.id);
-    if(!f){f=new THREE.Group();const b=new THREE.Mesh(bodyG,mat(C[p.place])),h=new THREE.Mesh(headG,mat('#d9a87e')),r=new THREE.Mesh(new THREE.RingGeometry(.36,.45,28),new THREE.MeshBasicMaterial({color:C.ink}));b.position.y=.56;h.position.y=1.27;r.rotation.x=-Math.PI/2;r.position.y=.04;b.castShadow=h.castShadow=true;const br=new THREE.Group();br.position.set(.24,.92,.05);box(br,.11,.11,.42,0,-.05,.2,'#d9a87e');box(br,.05,.34,.05,0,-.05,.42,WD);box(br,.09,.1,.24,0,.27,.42,DK);f.add(b,h,r,br);f.position.set(t[0],0,t[1]);f.userData={kind:'person',id:p.id};crew.add(f);figs.set(p.id,f)}
-    f.children[0].material=mat(C[p.place]);f.children[2].material.color.set(C.ink);f.children[2].visible=sel?.id==p.id;f.trabaja=trabaja(p);f.children[3].visible=f.trabaja;if(!f.trabaja){f.children[0].position.y=.56;f.children[1].position.y=1.27;f.rotation.y=0}else f.rotation.y=p.place=='obra'?Math.PI*.8-(along()?Math.PI/2:0):p.place=='taller'&&!p.pos?0:Math.PI*.1;f.goal=t}}
+    if(!f){f=new THREE.Group();f.rotation.order='YXZ';const b=new THREE.Mesh(bodyG,mat(C[donde(p)])),h=new THREE.Mesh(headG,mat('#d9a87e')),r=new THREE.Mesh(new THREE.RingGeometry(.36,.45,28),new THREE.MeshBasicMaterial({color:C.ink}));b.position.y=.56;h.position.y=1.27;r.rotation.x=-Math.PI/2;r.position.y=.04;b.castShadow=h.castShadow=true;const br=new THREE.Group();br.position.set(.24,.92,.05);box(br,.11,.11,.42,0,-.05,.2,'#d9a87e');box(br,.05,.34,.05,0,-.05,.42,WD);box(br,.09,.1,.24,0,.27,.42,DK);f.add(b,h,r,br);f.position.set(t[0],0,t[1]);f.userData={kind:'person',id:p.id};crew.add(f);figs.set(p.id,f)}
+    const lug=donde(p);f.children[0].material=mat(C[lug]);f.rotation.x=lug=='playa'?-1.05:0;f.children[2].material.color.set(C.ink);f.children[2].visible=sel?.id==p.id;f.trabaja=trabaja(p);f.children[3].visible=f.trabaja;if(!f.trabaja){f.children[0].position.y=.56;f.children[1].position.y=1.27;f.rotation.y=lug=='playa'&&along()?-Math.PI/2:0}else f.rotation.y=lug=='obra'?Math.PI*.8-(along()?Math.PI/2:0):lug=='taller'&&!p.pos?0:Math.PI*.1;f.goal=t}}
 /* carteles */
 const lbs=new Map();let abierto=null; // sector cuyo nombre se está mostrando
-const ICO={diseno:'M4 20l1-5L16 4l4 4L9 19zM13 7l4 4',ventas:'M5 3h14v18H5zM8 6h8v4H8zM8 14h2M14 14h2M8 17h2M14 17h2',gastos:'M3 7h15v13H3zM3 7l12-4v4M18 11h3v5h-6a2.500 2.500 0 0 1 0-5h3',vereda:'M4 21l4-18M20 21L16 3M12 4v3M12 11v3M12 18v3',oficina:'M3 5h18v11H3zM8 20h8M12 16v4',camion:'M2 6h12v11H2zM14 10h4l4 4v3h-8M5 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0M15 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0',bano:'M6 3v9M5 12h15a6 6 0 0 1-6 6h-3a6 6 0 0 1-6-6zM10 18v3h5v-3M6 3h4v9',material:'M3 14h8v7H3zM13 14h8v7h-8zM8 4h8v7H8z',enviar:'M3 8l9-5 9 5v9l-9 5-9-5zM8 13l3 3 5-6',martillo:'M13 7L4 16l4 4 9-9M11 5l5-2 6 6-3 3z',pegar:'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z',aire:'M3 9h11a3 3 0 1 0-3-3M3 13h16a3 3 0 1 1-3 3M3 17h7a2 2 0 1 1-2 2',sierra:'M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3',taladro:'M3 5h11v6H3zM14 7h4M18 8h4M6 11l-1 9h5l1-9',pintura:'M4 4h14v5H4zM18 6h3v6h-9v3M10 15h4v6h-4z',placas:'M4 7l10-4v14L4 21zM14 5l3-1v14l-3 1M17 6l3-1v14l-3 1',cocina:'M5 9h13v5a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5zM18 10h2a2 2 0 0 1 0 5h-2M9 3v3M13 3v3',patio:'M12 13v8M12 3a5 5 0 0 1 4 8a4 4 0 0 1-8 0a5 5 0 0 1 4-8z',casa:'M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6',obra:'M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M10 8V5h4v3',calle:'M12 21c-5-6-7-9-7-12a7 7 0 0 1 14 0c0 3-2 6-7 12zM12 7a2 2 0 1 0 0 4a2 2 0 1 0 0-4',banco:'M3 12h18M5 12v7M19 12v7M4 6h16v3H4z',carrito:'M2 4h3l3 11h10l3-8H6M8 19a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15 19a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0',marca:'M5 21V4h13l-3 4 3 4H5'};
+const ICO={diseno:'M4 20l1-5L16 4l4 4L9 19zM13 7l4 4',ventas:'M5 3h14v18H5zM8 6h8v4H8zM8 14h2M14 14h2M8 17h2M14 17h2',gastos:'M3 7h15v13H3zM3 7l12-4v4M18 11h3v5h-6a2.500 2.500 0 0 1 0-5h3',vereda:'M4 21l4-18M20 21L16 3M12 4v3M12 11v3M12 18v3',oficina:'M3 5h18v11H3zM8 20h8M12 16v4',camion:'M2 6h12v11H2zM14 10h4l4 4v3h-8M5 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0M15 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0',bano:'M6 3v9M5 12h15a6 6 0 0 1-6 6h-3a6 6 0 0 1-6-6zM10 18v3h5v-3M6 3h4v9',material:'M3 14h8v7H3zM13 14h8v7h-8zM8 4h8v7H8z',enviar:'M3 8l9-5 9 5v9l-9 5-9-5zM8 13l3 3 5-6',martillo:'M13 7L4 16l4 4 9-9M11 5l5-2 6 6-3 3z',pegar:'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z',aire:'M3 9h11a3 3 0 1 0-3-3M3 13h16a3 3 0 1 1-3 3M3 17h7a2 2 0 1 1-2 2',sierra:'M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3',taladro:'M3 5h11v6H3zM14 7h4M18 8h4M6 11l-1 9h5l1-9',pintura:'M4 4h14v5H4zM18 6h3v6h-9v3M10 15h4v6h-4z',placas:'M4 7l10-4v14L4 21zM14 5l3-1v14l-3 1M17 6l3-1v14l-3 1',cocina:'M5 9h13v5a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5zM18 10h2a2 2 0 0 1 0 5h-2M9 3v3M13 3v3',patio:'M12 13v8M12 3a5 5 0 0 1 4 8a4 4 0 0 1-8 0a5 5 0 0 1 4-8z',casa:'M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6',obra:'M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M10 8V5h4v3',calle:'M12 21c-5-6-7-9-7-12a7 7 0 0 1 14 0c0 3-2 6-7 12zM12 7a2 2 0 1 0 0 4a2 2 0 1 0 0-4',banco:'M3 12h18M5 12v7M19 12v7M4 6h16v3H4z',carrito:'M2 4h3l3 11h10l3-8H6M8 19a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15 19a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0',playa:'M13 21c-1-5-1-8 0-12M13 9c-2-4-6-4-8-1 3-1 5 0 8 1M13 9c2-4 6-4 8-1-3-1-5 0-8 1M13 9c-3 0-5 2-5 5 1-3 3-4 5-5M13 9c3 0 4 2 4 5-1-3-2-4-4-5M4 21h17',marca:'M5 21V4h13l-3 4 3 4H5'};
 const icoDe=n=>(([[/d\+d|diseño/,'diseno'],[/venta|cotiz/,'ventas'],[/gasto|argos/,'gastos'],[/vereda/,'vereda'],[/oficina|escritorio/,'oficina'],[/maniobra|cochera|carga/,'camion'],[/baño/,'bano'],[/material/,'material'],[/enviar|entregar|terminado/,'enviar'],[/taller|trabajo|armado|banco/,'martillo'],[/pega/,'pegar'],[/compresor|aspira/,'aire'],[/escuadradora|sierra/,'sierra'],[/perfora|agujerea|taladro/,'taladro'],[/lijad|pintur|\blaca/,'pintura'],[/placa|stock|dep[oó]sito/,'placas'],[/cocina|comedor/,'cocina'],[/patio/,'patio']].find(q=>q[0].test(n.toLowerCase()))||[])[1]||'marca');
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[k]}"/></svg>`;
 /* cada etapa de Obras vive en una burbuja: el número dice cuántas hay y al tocarla se abre la lista */
@@ -514,13 +590,14 @@ function labelSync(){const keep=new Set(),host=$('#labels');
   const add=(k,cls,html,pos,on)=>{keep.add(k);let e=lbs.get(k);if(!e){e={el:document.createElement(/\bi\b/.test(cls)?'button':'div')};if(e.el.type)e.el.type='button';host.append(e.el);lbs.set(k,e)}e.el.className='lb '+cls+(on?' sel':'');if(e.html!==html)e.el.innerHTML=e.html=html;e.pos=pos;e.keep=!!on||/class="n\b/.test(html)||/cond (problema|atencion)/.test(html);e.w=e.el.offsetWidth;e.h=e.el.offsetHeight;return e},tocable=(e,q)=>{if(!q.sim)Object.assign(e.el.dataset,{act:'pick',k:'obra',id:q.id})}; // el nombre de la obra también se toca
   const icono=(k,ic,nombre,extra,pos,on)=>{on||=abierto==k;const L=heat||edit?[]:obrasEn(k);if(L.length&&abierto==k){add('L'+k,'lista',listaHTML(k,ic,nombre,L),pos,true);return}
     const n=L.length||(k=='zventas'&&!heat&&!edit&&VTA?VTA.n:0),tarde=L.some(tardeDe),vivo=L.some(q=>q.play),falta=heat||edit?0:k=='fcompras'?S.insumos?.length||0:k[0]=='z'?insumosDe('zone',k.slice(1)).length:0,que=k=='zventas'?'presupuesto':'obra',e=add(k,'z i'+(n?' con':'')+(vivo?' vivo':''),extra+svg(ic)+(on?`<span>${esc(nombre)}</span>`:'')+(n?`<span class="n${vivo?' vivo':''}${tarde?' tarde':''}">${n}</span>`:'')+(falta?`<span class="c">${svg('carrito')}</span>`:''),pos,on),nom=nombre+(n?`: ${n} ${que}${n==1?'':'s'}`:'')+(vivo?', trabajando ahora':'')+(tarde?', con atraso':'')+(falta?', falta comprar insumos':'');e.el.title=nom;e.el.setAttribute('aria-label',nom);e.el.dataset.act='sector';e.el.dataset.k=k};
-  for(const p of S.people)if(figs.has(p.id))add('p'+p.id,'p',`<i class="dot" style="background:var(--${p.place})"></i>${esc(p.name)}`,()=>{const q=figs.get(p.id)?.position;return q&&[q.x,1.6+q.y,q.z]},sel?.id==p.id);
+  for(const p of S.people)if(figs.has(p.id))add('p'+p.id,'p',`<i class="dot" style="background:var(--${donde(p)})"></i>${esc(p.name)}${ausDe(p)?` <small>· ${corAus(ausDe(p))}</small>`:''}`,()=>{const q=figs.get(p.id)?.position;return q&&[q.x,1.6+q.y,q.z]},sel?.id==p.id).el.dataset.per=p.id;
   if(!heat)for(const q of OB)if(pilas[q.id]&&(sel?.id==q.id||q.etapa=='instalacion')){const v=plazo(q.entrega);tocable(add('o'+q.id,'o',(v&&v.n<0?'⚠ ':'')+(q.play?'▶ ':q.etapa=='pausa'?'❚❚ ':'')+esc(q.cliente)+(pend(q.obraId)?` · ✎ ${pend(q.obraId)}`:'')+(q.etapa=='instalacion'&&q.obra&&q.obra!=q.cliente?`<small>${esc(q.obra)}</small>`:'')+(paquetes(q).length>1&&stage.clientWidth>=520?`<small>${esc(q.sectores[0])}</small>`:'')+(afuera3(q)?`<small>${pasada(pintando(q))||pasada(ruteando(q))?'⚠ ':''}${afuera3(q)}</small>`:''),()=>[pilas[q.id][0],q.etapa=='instalacion'?2.35:1.25,pilas[q.id][1]],sel?.id==q.id),q);if(sel?.id==q.id&&stage.clientWidth>=520)paquetes(q).forEach((x,i)=>{if(i&&pilas[q.id+'#'+i])add('o'+q.id+'#'+i,'o',esc(x),()=>[pilas[q.id+'#'+i][0],1.05,pilas[q.id+'#'+i][1]],true)})}
   for(const q of fabs()){if(!q.f){icono('fcompras','carrito','En compras','',()=>[q.x+3.8,3,q.z+1.6],sel?.id=='compras');continue}const n=obrasDe(q.f.id).length,fv=faltaEnc(q.f).length;const ch=low&&q.f.atras;add('f'+q.f.id,'z',esc(ch?q.f.name.split(' ')[0]:q.f.name)+(n?` · ${n}${ch?'':n==1?' obra':' obras'}`:'')+(fv?` · <b class="enc">${fv} ${ch?'a pedir':'para encargar'}</b>`:''),()=>[q.x+q.w/2,3.6,q.z+q.d/2-.4],sel?.id==q.f.id);
     if(!heat){const E=estanEn(q.f);E.forEach((o,i)=>{const p=q.f.laca?pintando(o):ruteando(o);if(stage.clientWidth<520&&sel?.id!=o.id&&!pasada(p))return;tocable(add('o@'+q.f.id+o.obraId,'o',(pasada(p)?'⚠ ':'')+esc(o.cliente)+(p.fin?`<small>${pasada(p)?'debía volver el ':'vuelve el '}${corta(p.fin)}</small>`:''),()=>{const [x,z]=lugarFab(q,i,E.length);return[x,1.2,z]},sel?.id==o.id),o)})}}
+  if(calle().length&&!heat)add('fmario','z','Mario · fletero',()=>{const m=mario();return[m.x,3,m.z]});
   const use=heat&&usage();
   for(const z of S.zones)if(!heat||use[z.id]||sel?.id==z.id)icono('z'+z.id,icoDe(z.name),z.name,(heat||z.cond=='nada'?'':`<span class="cond ${z.cond}">${COND[z.cond][0]}</span>`)+(heat?`<b>${Math.round(use[z.id]||0)} h</b>`:''),()=>along()?[z.x+z.w-.5,.05,z.z+z.d/2]:[z.x+z.w/2,.05,z.z+.35],sel?.id==z.id);
-  for(const q of pads())icono('r'+q.k,{casa:'casa',obra:'obra',viaje:'calle',banco:'banco'}[q.k],q.k=='banco'?'Banco de suplentes':PLACES[q.k],'',()=>along()?[q.x+.1,.05,q.z+q.d/2]:[q.x+q.w/2,.05,q.z+q.d-.05]);
+  for(const q of pads())icono('r'+q.k,{casa:'casa',obra:'obra',viaje:'calle',banco:'banco',playa:'playa'}[q.k],q.k=='banco'?'Banco de suplentes':q.k=='playa'?'La playita':PLACES[q.k],'',()=>along()?[q.x+.1,.05,q.z+q.d/2]:[q.x+q.w/2,.05,q.z+q.d-.05]);
   for(const [k,e] of lbs)if(!keep.has(k)){e.el.remove();lbs.delete(k)}}
 const v3=new THREE.Vector3();
 const orden=([k,e])=>e.keep?2:low&&k[0]=='f'&&!e.el.type?1:0;
@@ -543,7 +620,7 @@ R.setAnimationLoop(ms=>{const obrando=[...figs.values()].filter(f=>f.trabaja);if
   if(dirty){dirty=false;R.render(scene,cam);placeLabels()}});
 function loadTex(){planTex?.dispose();planTex=null;if(!planImg||!S.plan.image){draw();return}new THREE.TextureLoader().load(planImg,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;planTex=t;draw()})}
 let SIM=false;const SIMO={id:'_sim:activa',obraId:'_sim',cliente:'Obra de prueba',obra:'Cocina',etapa:'activa',play:true,sectores:[],fab:[],entrega:null,nro:'',orden:-1,sim:true};
-function draw(){OB=OB.filter(q=>!q.sim);if(SIM)OB.unshift(SIMO);C.nada=css('fuera');for(const k of['stage','floor','wall','ground','accent','ink','taller','casa','obra','viaje','banco','bien','atencion','problema','h0','h1','h2','h3','h4','h5','h6'])C[k]=css(k);build();crewSync();labelSync();dirty=true}
+function draw(){OB=OB.filter(q=>!q.sim);if(SIM)OB.unshift(SIMO);C.nada=css('fuera');for(const k of['stage','floor','wall','ground','accent','ink','taller','casa','obra','viaje','banco','playa','bien','atencion','problema','h0','h1','h2','h3','h4','h5','h6'])C[k]=css(k);build();crewSync();labelSync();dirty=true}
 
 /* ---------- mouse y dedo ---------- */
 const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),0);let drag=null,scalePts=[];
@@ -554,11 +631,12 @@ const find=s=>s&&({zone:S.zones,item:S.items,wall:S.walls,person:S.people,obra:O
 const sn=v=>Math.round(v*10)/10;
 function snapEnd(p,from){let x=sn(p.x),z=sn(p.z);for(const w of S.walls)for(const q of[[w.x1,w.z1],[w.x2,w.z2]])if(Math.hypot(q[0]-p.x,q[1]-p.z)<.35)[x,z]=q;if(from){if(Math.abs(x-from[0])<.35)x=from[0];if(Math.abs(z-from[1])<.35)z=from[1]}return[x,z]}
 stage.addEventListener('pointerdown',e=>{
-  if(e.target!==R.domElement||e.button||!e.isPrimary)return;const g=ground(e);if(!g)return;
+  const nom=e.target.closest?.('.lb.p')?.dataset.per; // también se agarra desde el nombre: a veces una burbuja tapa el cuerpo
+  if(e.target!==R.domElement&&!nom||e.button||!e.isPrimary)return;if(nom&&tool)return;const g=ground(e);if(!g)return;
   const base={x0:e.clientX,y0:e.clientY,g};
   if(tool=='scale'){ctl.enabled=false;drag={...base,mode:'scale'}}
   else if(tool){ctl.enabled=false;drag={...base,mode:tool,from:tool=='wall'?snapEnd(g):[sn(g.x),sn(g.z)]}}
-  else{const k=pick(e);drag={...base,mode:'pick',k};
+  else{const k=nom?{kind:'person',id:nom}:pick(e);drag={...base,mode:'pick',k};
     if(k?.kind=='person')Object.assign(drag,{mode:'move',fig:figs.get(k.id)});
     else if(edit&&k&&(k.kind=='item'||(k.kind=='zone'&&sel?.id==k.id)))drag.mode='move';
     if(drag.mode=='move'){ctl.enabled=false;const o=find(k);drag.start=k.kind=='person'?[drag.fig.position.x,drag.fig.position.z]:[o.x,o.z]}}
@@ -566,7 +644,7 @@ stage.addEventListener('pointerdown',e=>{
 addEventListener('pointermove',e=>{if(!drag||!e.isPrimary)return;if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>6)drag.moved=true;if(!drag.moved||drag.mode=='pick'||drag.mode=='scale')return;
   const g=ground(e);if(!g)return;
   if(drag.mode=='move'){const x=drag.start[0]+g.x-drag.g.x,z=drag.start[1]+g.z-drag.g.z;drag.at=[sn(x),sn(z)];
-    if(drag.fig)drag.fig.position.set(x,.15,z);else if(drag.k.kind=='item'){const o=world.children.find(c=>c.userData.id==drag.k.id);o?.position.set(...[drag.at[0],0,drag.at[1]])}
+    if(drag.fig){drag.fig.rotation.x=0;drag.fig.position.set(x,.15,z)}else if(drag.k.kind=='item'){const o=world.children.find(c=>c.userData.id==drag.k.id);o?.position.set(...[drag.at[0],0,drag.at[1]])}
     else{const o=find(drag.k);free(ghost);ghost.add(outline(...drag.at,o.w,o.d,.06,C.accent))}}
   else{free(ghost);const to=drag.mode=='wall'?snapEnd(g,drag.from):[sn(g.x),sn(g.z)];drag.to=to;const[a,b]=drag.from;
     if(drag.mode=='wall'){const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a,.1,b),new THREE.Vector3(to[0],.1,to[1])]),new THREE.LineBasicMaterial({color:C.accent}));l.userData.own=1;ghost.add(l);hint(`Pared de ${Math.hypot(to[0]-a,to[1]-b).toFixed(1)} m`)}
@@ -585,7 +663,7 @@ function finish(e,cancel){if(!drag||!e.isPrimary)return;const D=drag;drag=null;c
   if(!D.fig){change(()=>{o.x=D.at[0];o.z=D.at[1]});return}
   D.fig.position.y=0;const[x,z]=D.at,q=pads().find(q=>x>=q.x&&x<=q.x+q.w&&z>=q.z&&z<=q.z+q.d)||(cs=>cs&&{k:'obra',ob:cs.q})(casitas().find(q=>x>=q.x&&x<=q.x+q.w&&z>=q.z&&z<=q.z+q.d)),zz=zoneAt(x,z),inside=Math.abs(x)<=S.plan.w/2&&Math.abs(z)<=S.plan.d/2;
   if(!q&&!inside){draw();return}
-  sel={kind:'person',id:o.id};tab='gente';change(()=>{if(q){setPlace(o,q.k,null);if(q.ob)o.obra=q.ob.obraId}else setPlace(o,'taller',zz?.id||null,[x,z])});toast(`${o.name}: ${q?.ob?'en la obra de '+q.ob.cliente:q?PLACES[q.k].toLowerCase():zz?zz.name:'en el taller'}`,true)}
+  const ausente=ausDe(o);mover(o,q?q.k:'taller',()=>{sel={kind:'person',id:o.id};tab='gente';change(()=>{if(q){setPlace(o,q.k,null);if(q.ob)o.obra=q.ob.obraId}else setPlace(o,'taller',zz?.id||null,[x,z])});toast(`${o.name}: ${q?.ob?'en la obra de '+q.ob.cliente:q?PLACES[q.k].toLowerCase():zz?zz.name:'en el taller'}`,!ausente)})}
 addEventListener('pointerup',e=>finish(e));addEventListener('pointercancel',e=>finish(e,true));
 function marks(){free(ghost);for(const p of scalePts){const m=new THREE.Mesh(new THREE.SphereGeometry(.14),new THREE.MeshBasicMaterial({color:C.problema}));m.userData.own=1;m.position.set(p.x,.1,p.z);ghost.add(m)}dirty=true}
 
@@ -619,15 +697,15 @@ const filaInsumo=q=>{const ok=find({kind:q.k,id:q.ref}),d=[ok?.name||q.donde,q.p
 const insumosHTML=(k,o)=>`<h2 style="margin-top:18px">Insumos para comprar</h2>${insumosDe(k,o.id).map(filaInsumo).join('')||'<p class="muted">No falta nada.</p>'}<form id="f-insumo" data-k="${k}" data-ref="${esc(o.id)}"><label>¿Qué hay que comprar?<input name="t" maxlength="200" required autocomplete="off"></label><button class="btn primary">Avisar</button></form><div style="height:14px"></div>`;
 document.addEventListener('submit',e=>{if(e.target.id!='f-insumo')return;e.preventDefault();const f=e.target,t=f.t.value.trim(),k=f.dataset.k,ref=f.dataset.ref,o=find({kind:k,id:ref});if(!t||!o)return;change(()=>{S.insumos=[...(S.insumos||[]),{id:uid(),k,ref,donde:o.name,t,a:Date.now(),por:con.quien||''}]});toast('Aviso guardado: falta '+t+'.',true)});
 function cardHTML(){const o=find(sel);if(!o||CB&&sel.kind=='obra')return'';let h='';
-  if(sel.kind=='person')h=`<div class="two">${fld('name','Nombre',o.name)}${fld('role','Puesto',o.role)}</div><label>Dónde está<select data-f="place">${Object.entries(PLACES).map(([k,t])=>opt(k,t,o.place)).join('')}</select></label>${o.place=='taller'?`<label>En qué zona<select data-f="zone">${opt('','Sin zona fija',o.zone||'')}${S.zones.map(z=>opt(z.id,z.name,o.zone)).join('')}</select></label>`:''}${casaDe(o)?`<label>En qué obra<select data-f="obra">${OB.filter(q=>q.etapa=='instalacion').map(q=>opt(q.obraId,q.cliente+(q.obra&&q.obra!=q.cliente?' · '+q.obra:''),casaDe(o).obraId)).join('')}</select></label>`:''}${fld('task','Qué está haciendo',o.task)}`;
+  if(sel.kind=='person')h=`<div class="two">${fld('name','Nombre',o.name)}${fld('role','Puesto',o.role)}</div><label>Dónde está<select data-f="place">${Object.entries(PLACES).map(([k,t])=>opt(k,t,donde(o))).join('')}</select></label>${donde(o)=='taller'?`<label>En qué zona<select data-f="zone">${opt('','Sin zona fija',o.zone||'')}${S.zones.map(z=>opt(z.id,z.name,o.zone)).join('')}</select></label>`:''}${casaDe(o)?`<label>En qué obra<select data-f="obra">${OB.filter(q=>q.etapa=='instalacion').map(q=>opt(q.obraId,q.cliente+(q.obra&&q.obra!=q.cliente?' · '+q.obra:''),casaDe(o).obraId)).join('')}</select></label>`:''}${fld('task','Qué está haciendo',o.task)}${N.on&&!ausMal?ausPersona(o):''}`;
   if(sel.kind=='zone')h=fld('name','Zona',o.name)+`<label>Cómo está<select data-f="cond">${Object.entries(COND).map(([k,t])=>opt(k,t[1],o.cond)).join('')}</select></label><label>Qué pasa ahí<textarea data-f="note" rows="2">${esc(o.note)}</textarea></label>`+(edit?`<div class="two">${fld('w','Ancho (m)',+o.w.toFixed(2),'inputmode="decimal"')}${fld('d','Fondo (m)',+o.d.toFixed(2),'inputmode="decimal"')}</div><p class="muted">Con la zona elegida, arrastrala para moverla.</p>`:'')+insumosHTML('zone',o);
   if(sel.kind=='item')h=fld('name','Máquina o mueble',o.name)+(edit?'<p class="muted">Arrastralo en el taller para moverlo.</p>':'')+(['puerta','porton','silla'].includes(o.type)?'':insumosHTML('item',o));
   if(sel.kind=='wall')h=`<p>Pared de ${Math.hypot(o.x2-o.x1,o.z2-o.z1).toFixed(2)} m</p>`;
   if(sel.kind=='zone'){const L=OB.filter(q=>ETAPAS[q.etapa][1]==o.id);if(L.length||(con.st=='ok'&&['term','mat','trab','dd'].includes(o.id)))h=`<h2>${esc(o.name)}</h2>`+(L.length?L.map(filaObra).join(''):'<p>No hay ninguna obra acá ahora.</p>')+(o.id=='dd'?'<p class="acts" style="margin:14px 0 0"><button class="btn primary" data-act="ir" data-h="obras">Ver en Cerebrus</button></p>':'')+'<div style="height:14px"></div>'+h;if(o.id=='ventas')h=ventasHTML()+h}
   return `<div class="card">${h}<div class="acts"><button class="btn" data-act="close">Cerrar</button>${sel.kind=='item'&&edit?'<button class="btn" data-act="rot">Girar</button>':''}${sel.kind=='person'||edit?'<button class="btn danger" data-act="del">Eliminar</button>':''}</div></div>`}
-function gente(){let h=cardHTML();for(const k in PLACES){const L=S.people.filter(p=>p.place==k);if(!L.length)continue;h+=`<h2>${PLACES[k]}</h2>`+L.map(p=>{const l=S.log.find(l=>l.p==p.id&&l.b==null),z=S.zones.find(z=>z.id==p.zone);return `<button class="row" data-act="pick" data-k="person" data-id="${esc(p.id)}"><i class="dot" style="background:var(--${k})"></i><span>${esc(p.name)}<small>${esc([...new Set([z?.name,casaDe(p)?.cliente,p.task||p.role])].filter(Boolean).join(' · '))}</small></span><small>${l?ago(l.a):''}</small></button>`}).join('')}
+function gente(){let h=cardHTML();for(const k in PLACES){const L=S.people.filter(p=>donde(p)==k);if(!L.length)continue;h+=`<h2>${PLACES[k]}</h2>`+L.map(p=>{const a=ausDe(p);if(a)return `<button class="row" data-act="pick" data-k="person" data-id="${esc(p.id)}"><i class="dot" style="background:var(--${k})"></i><span>${esc(p.name)}<small>${txtAus(a)}${a.nota?' · '+esc(a.nota):''}</small></span></button>`;const l=S.log.find(l=>l.p==p.id&&l.b==null),z=S.zones.find(z=>z.id==p.zone);return `<button class="row" data-act="pick" data-k="person" data-id="${esc(p.id)}"><i class="dot" style="background:var(--${k})"></i><span>${esc(p.name)}<small>${esc([...new Set([z?.name,casaDe(p)?.cliente,p.task||p.role])].filter(Boolean).join(' · '))}</small></span><small>${l?ago(l.a):''}</small></button>`}).join('')}
   if(!S.people.length)h+='<p class="muted">Todavía no hay nadie cargado.</p>';
-  return h+'<p class="acts" style="margin-top:16px"><button class="btn primary" data-act="addp">Agregar persona</button></p><p class="muted">Para cambiar a alguien de lugar, arrastralo en el taller.</p>'}
+  return h+'<p class="acts" style="margin-top:16px"><button class="btn primary" data-act="addp">Agregar persona</button></p><p class="muted">Para cambiar a alguien de lugar, arrastralo en el taller. A la playita: vacaciones. Alguien del taller a casa: faltó.</p>'}
 /* anotaciones de cada obra: son las mismas de Cerebrus (tabla anotaciones) */
 const KN='oficina-virtual:notas',borr={},TIPOS={tarea:'Tarea',problema:'Problema'};let ANOT={},GENTE={},notasMal=false,vuelta=0,subiendo=false;
 const nuevoId=()=>crypto.randomUUID?.()||'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16));
@@ -693,9 +771,9 @@ function patrones(){const now=Date.now(),from=now-days*24*H,L=S.log.filter(l=>en
   h+=`<h2>Cuánta gente hay en el taller</h2><div class="heat"><span></span>${Array.from({length:13},(_,i)=>`<span>${i%2?'':i+7}</span>`).join('')}${[1,2,3,4,5,6].map(d=>`<span>${DN[d]}</span>`+Array.from({length:13},(_,i)=>{const v=cell(d,i+7);return `<i style="background:var(--h${v<=0?0:Math.min(6,1+Math.floor(v/gm*5.999))})" data-tip="${DN[d]} ${i+7} h: ${v.toFixed(1).replace('.',',')} personas"></i>`}).join('')).join('')}</div><p class="muted">Color más ${true?'claro':'oscuro'}: más gente a esa hora, en promedio. Un registro que quedó sin cerrar cuenta 12 h como máximo.</p>`;
   return h}
 function refresh(){const cerrado=ONLINE&&!N.on;document.body.classList.toggle('cerrado',cerrado);if(cerrado){tab='obras';sel=null}$('[data-act=plan]').hidden=N.on;$('.tools [data-v=scale]').hidden=N.on;
-  if(sel&&!find(sel))sel=null;draw();const n={};for(const p of S.people)n[p.place]=(n[p.place]||0)+1;
-  $('#counts').innerHTML=['taller',...REMOTE,'banco'].map(k=>`<span><i class="dot" style="background:var(--${k})"></i><b>${n[k]||0}</b> ${k=='banco'?'en el banco':PLACES[k].toLowerCase()}</span>`).join('');
-  $('#panel').innerHTML={gente,taller,patrones,obras:panelObras}[tab]();buttons()}
+  if(sel&&!find(sel))sel=null;draw();const n={};for(const p of S.people)n[donde(p)]=(n[donde(p)]||0)+1;
+  $('#counts').innerHTML=['taller',...REMOTE,'banco','playa'].map(k=>`<span><i class="dot" style="background:var(--${k})"></i><b>${n[k]||0}</b> ${k=='banco'?'en el banco':PLACES[k].toLowerCase()}</span>`).join('');
+  $('#panel').innerHTML={gente,taller,patrones,obras:panelObras,pres:presHTML}[tab]();buttons()}
 $('#add-item').innerHTML='<option value="">+ Máquina o mueble</option>'+Object.entries(ITEMS).map(([k,t])=>`<option value="${k}">${t}</option>`).join('');
 $('#add-item').onchange=e=>{const t=e.target.value;e.target.value='';if(!t)return;setTool(null);const i={id:uid(),type:t,name:ITEMS[t],x:0,z:0,rot:0};tab='taller';sel={kind:'item',id:i.id};change(()=>S.items.push(i));toast('Quedó en el centro. Arrastralo a su lugar.')};
 const ACT={
@@ -704,10 +782,13 @@ const ACT={
  pick:b=>choose({kind:b.dataset.k,id:b.dataset.id}),close(){choose(null)},undo(){goBack();$('#toast').hidden=true;loadTex()},
  rot(){change(()=>{const o=find(sel);o.rot=(o.rot+45)%360})},
  del(){const s=sel,o=find(s);sel=null;change(()=>{const k={zone:'zones',item:'items',wall:'walls',person:'people'}[s.kind];S[k]=S[k].filter(q=>q.id!=s.id);if(s.kind=='person')S.log=S.log.filter(l=>l.p!=s.id);if(s.kind=='zone')for(const p of S.people)if(p.zone==s.id)setPlace(p,'taller',null,p.pos)});toast(`Se eliminó ${o.name||'la pared'}.`,true)},
- addp(){const p={id:uid(),name:'Persona nueva',role:'',place:'fuera',zone:null,task:'',pos:null};sel={kind:'person',id:p.id};change(()=>{S.people.push(p);setPlace(p,'taller',null)});$('#panel').scrollTop=0;$('[data-f=name]').select()},
+ addp(){const p={id:uid(),name:'Persona nueva',role:'',place:'fuera',zone:null,task:'',pos:null,alta:hoyF()};sel={kind:'person',id:p.id};change(()=>{S.people.push(p);setPlace(p,'taller',null)});$('#panel').scrollTop=0;$('[data-f=name]').select()},
  delnota(b){const {id,obra}=b.dataset;ask('<p><b>¿Borrar esta nota?</b><br>Se borra también de Cerebrus y no se puede recuperar.</p>',[['Borrar',async()=>{try{const c=await cliente(),d=await traer(c.from('anotaciones').delete().eq('id',id).select('id'));if(!d.length)throw Error('sin permiso')}catch(e){console.warn('Notas:',e?.message||e);toast('No se pudo borrar la nota.')}await cargarNotas();refrescar()}],['Cancelar',()=>{},1]])},
  cerrarlista(){const k=abierto;abierto=null;labelSync();dirty=true;lbs.get(k)?.el.focus()},
- sector(b){const k=b.dataset.k,on=b.classList.contains('sel');if(!heat&&!edit&&obrasEn(k).length){choose(null);abierto=k;labelSync();dirty=true;lbs.get('L'+k)?.el.querySelector('.cuerpo button').focus({preventScroll:true});return}if(k[0]=='z')choose(on?null:{kind:'zone',id:k.slice(1)});else if(k=='fcompras')choose(on?null:{kind:'fab',id:'compras'});else{choose(null);abierto=on?null:k;labelSync();dirty=true}},
+ sector(b){const k=b.dataset.k,on=b.classList.contains('sel');if(!heat&&!edit&&obrasEn(k).length){choose(null);abierto=k;labelSync();dirty=true;lbs.get('L'+k)?.el.querySelector('.cuerpo button').focus({preventScroll:true});return}if(k[0]=='z')choose(on?null:{kind:'zone',id:k.slice(1)});else if(k=='fcompras')choose(on?null:{kind:'fab',id:'compras'});else{choose(null);abierto=on?null:k;if(k=='rplaya'&&!on){tab='pres';refresh()}labelSync();dirty=true}},
+ nuevaaus:b=>pedirAus({persona:b.dataset.p||'',tipo:b.dataset.t,desde:hoyF(),hasta:b.dataset.t=='falta'?hoyF():'',nota:''}),editaus(b){const a=AUS.find(a=>a.id==b.dataset.id);if(a)pedirAus({...a})},
+ diaaus(b){const p=S.people.find(p=>p.id==b.dataset.p),f=b.dataset.f,a=p&&ausDe(p,f);if(p)pedirAus(a?{...a}:{persona:p.id,tipo:'falta',desde:f,hasta:f,nota:''})},
+ presmes(b){const[y,m]=PR.m.split('-').map(Number);PR.m=isoD(new Date(y,m-1+b.dataset.n*(PR.anio?12:1),1)).slice(0,7);refresh()},presanio(){PR.anio=!PR.anio;refresh()},presir(b){PR.m=b.dataset.m;PR.anio=false;refresh()},
  ir:b=>irA(b.dataset.h),
  simular(){SIM=!SIM;$('[data-act=simular]').textContent=SIM?'Parar simulación':'Simular trabajo';$('[data-act=simular]').setAttribute('aria-pressed',SIM);if(!SIM&&sel?.id==SIMO.id)sel=null;abierto=null;heat=false;refresh();const z=S.zones.find(z=>/taller|trabajo|armado/i.test(z.name)&&S.people.some(p=>p.zone==z.id))||S.zones.find(z=>z.id=='trab');if(SIM&&z){const t=new THREE.Vector3(z.x+z.w*.55,.6,z.z+z.d*.5),v=cam.position.clone().sub(ctl.target).normalize();ctl.target.copy(t);cam.position.copy(t).addScaledVector(v,low?27:19);ctl.update();dirty=true}else view();toast(SIM?'Simulación: una obra de prueba con el play encendido. No se guarda nada.':'Simulación terminada.')},
  comprado(b){const x=S.insumos?.find(q=>q.id==b.dataset.id);if(!x)return;change(()=>{S.insumos=S.insumos.filter(q=>q.id!=x.id)});toast('Comprado: '+x.t+'.',true)},
@@ -729,6 +810,7 @@ document.addEventListener('submit',async e=>{if(e.target.id!='f-entrar')return;e
   if(msg){con={st:'off',msg,en:0};refresh();const m=$('#f-entrar [name=mail]');if(m){m.value=mail;$('#f-entrar [name=clave]').focus()}return}
   con={st:'cargando',msg:'',en:0};refresh();obras()});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.pint){const p=marcaDe(t.dataset.pint,t.dataset.tipo),v=fecha(t.value);if(p&&(v||!t.value)&&v!=p.fin)marcarIda(t.dataset.pint,t.dataset.tipo,'fecha',v?'Fecha guardada.':'Se sacó la fecha.',v);return}if(t.dataset.nota){marcarNota(t.dataset.obra,t.dataset.nota,t.checked);return}if(t.dataset.actChange=='days'){days=+t.value;refresh();return}const k=t.dataset.f,o=find(sel);if(!k||!o)return;const v=t.value.trim();
+  if(k=='place'){mover(o,v,()=>change(()=>setPlace(o,v,null)));return}
   change(()=>{if(k=='place')setPlace(o,v,null);else if(k=='zone')setPlace(o,'taller',v||null);else if(k=='w'||k=='d'){const n=parseFloat(v.replace(',','.'));if(n>.3&&n<200)o[k]=n}else if(k=='name')o.name=v||o.name;else o[k]=v;if(k=='cond'||k=='note')o.upd=Date.now()})});
 $('#f-plan').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)readPlan(f)};
 $('#f-json').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text()),n=conDucato(ensanchar(clean(o))),img=typeof o.planImg=='string'&&o.planImg.startsWith('data:image/')?o.planImg:null;sel=null;change(()=>{S=n;planImg=img});putPlan(img);loadTex();view();toast('Copia abierta.',true)}catch{toast('Ese archivo no es una copia de la oficina virtual.')}};
