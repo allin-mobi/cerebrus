@@ -369,8 +369,8 @@ function plazo(f){if(!f)return null;const h=new Date();h.setHours(0,0,0,0);const
 const stage=$('#stage'),R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;stage.prepend(R.domElement);
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,600),ctl=new OrbitControls(cam,R.domElement);
 ctl.maxPolarAngle=1.45;ctl.minDistance=4;ctl.maxDistance=150;ctl.addEventListener('change',()=>dirty=true);
-// clic derecho gira el taller y Shift + clic derecho lo desplaza (pedido de Coco), también si se empieza arriba de un cartel
-ctl.mouseButtons.RIGHT=THREE.MOUSE.ROTATE;stage.addEventListener('contextmenu',e=>e.preventDefault());
+// clic izquierdo gira y clic derecho desplaza (pedido de Coco), también si se empieza arriba de un cartel
+ctl.mouseButtons.RIGHT=THREE.MOUSE.PAN;stage.addEventListener('contextmenu',e=>e.preventDefault());
 stage.addEventListener('pointerdown',e=>{if(e.button==2&&e.target!==R.domElement&&e.target.closest('#labels'))R.domElement.dispatchEvent(new PointerEvent('pointerdown',e))});
 const hemi=new THREE.HemisphereLight(0xffffff,0x9aa3a6,1.7),sun=new THREE.DirectionalLight(0xfff3e0,2.2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;
 scene.add(hemi,sun,sun.target);
