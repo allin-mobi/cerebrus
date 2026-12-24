@@ -35,7 +35,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .app{height:100vh;height:100dvh;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 372px;grid-template-areas:"bar bar" "stage side"}
 .bar{grid-area:bar;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
 .volver{color:var(--accent);text-decoration:none;font-weight:600;font-size:14px;padding:6px 0}
-.cerrado .side{position:fixed;inset:0;z-index:50;border:0;background:var(--panel)}.cerrado .tabs{display:none}.cerrado #panel{width:min(400px,100%);margin:8vh auto 0;overflow:auto}
+.cerrado .side{position:fixed;inset:0;z-index:50;border:0;background:var(--panel)}.cerrado .tabs{display:none}.abriendo{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:24vh;color:var(--muted)}.abriendo i{width:30px;height:30px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:gira .8s linear infinite}@keyframes gira{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.abriendo i{animation:none}}.cerrado #panel{width:min(400px,100%);margin:8vh auto 0;overflow:auto}
 h1{font:700 19px/1.1 var(--label);margin:0}
 .counts{display:flex;flex-wrap:wrap;gap:4px 16px;flex:1;font-size:14px;color:var(--muted)}
 .counts b{color:var(--ink);font-weight:600}
@@ -135,7 +135,7 @@ body.hoja:not(.cerrado) .side{transform:none;visibility:visible;transition:trans
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
-<body>
+<body class="cerrado">
 <div class="app">
   <header class="bar"><a class="volver" href="./">← Cerebrus</a><h1>Oficina virtual</h1><div class="counts" id="counts"></div></header>
   <main class="stage" id="stage">
@@ -154,7 +154,7 @@ body.hoja:not(.cerrado) .side{transform:none;visibility:visible;transition:trans
   </main>
   <aside class="side">
     <div class="tabs" role="tablist"><button role="tab" data-act="tab" data-v="gente">Gente</button><button role="tab" data-act="tab" data-v="obras">Obras</button><button role="tab" data-act="tab" data-v="taller">Taller</button><button role="tab" data-act="tab" data-v="patrones">Patrones</button><button role="tab" data-act="tab" data-v="pres">Presentismo</button><button type="button" class="cierra" data-act="cierra" aria-label="Cerrar">×</button></div>
-    <div id="panel"></div>
+    <div id="panel"><div class="abriendo" role="status"><i aria-hidden="true"></i>Abriendo el taller…</div></div>
   </aside>
 </div>
 <div id="tip" hidden></div><div id="toast" role="status" hidden></div>
@@ -406,7 +406,11 @@ const FAB=[{id:'dilegno',name:'Dilegno',re:/dilegno/i},{id:'linkesm',name:'Linke
  {id:'maderbot',name:'Maderbot / 3 Ejes',re:/^(maderbo[tr]|(3|tres) ?ejes)\b/i,atras:'cnc',enc:'ruteado',a:'a Maderbot',hace:'Hace los ruteados y las perforaciones CNC.'},{id:'rumbo',name:'Rumbo Laser',re:/^rumbo l[aá]ser/i,atras:'laser',hace:'Corta con láser materiales pequeños.'},{id:'vidrieria',name:'Vidriería',re:/vidri|\bespejos?\b/i,atras:'vidrio',enc:'vidrio',a:'a la vidriería',hace:'Vidrios y espejos.'}];
 const CEREBRUS=ONLINE?'./':'https://allin-mobi.github.io/cerebrus/',irA=h=>{if(MIRA&&!/^obra=/.test(h))return;if(CB){CB.ir(h);return}const u=CEREBRUS+'#'+h;if(!window.open(u,'cerebrus'))location.href=u};
 const VEN=['admin','gerente','administrativo'];
-let sb=null,OB=[],con={st:'off',msg:'',en:0};
+let sb=null,OB=[];
+/* Con la sesión de Cerebrus ya abierta nunca se muestra el ingreso: mientras se busca dice «Abriendo el taller…» (Coco, 24/12).
+   Adentro de Cerebrus el formulario no existe: si algo falla, se ofrece probar de nuevo. */
+const sinSesion=()=>CB?{st:'error',msg:'No se encontró tu sesión de Cerebrus.',en:0}:{st:'off',msg:'',en:0};
+let con=localStorage.getItem(NUBE.sesion)?{st:'cargando',msg:'',en:0}:sinSesion();
 const norma=e=>({produccion:'taller',entregado:'terminado'})[e]||e;
 async function cliente(){if(sb)return sb;const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/+esm');
   return sb=createClient(NUBE.url,NUBE.clave,{auth:{storageKey:NUBE.sesion,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}})}
@@ -414,7 +418,7 @@ async function traer(q){const {data,error}=await q;if(error)throw error;return d
 let trayendo=false,otraVez=false,TODAS=[],SOLO=null; // SOLO: obras que deja ver el filtro de Cerebrus (null = todas)
 const filtrarOB=()=>{OB=SOLO?TODAS.filter(q=>SOLO.has(q.obraId)):[...TODAS]};
 async function obras(){if(trayendo){otraVez=true;return}trayendo=true;try{
-    const c=await cliente(),{data:{session}}=await c.auth.getSession();if(!session){OB=[];ANOT={};if(N.on)desconectar();con={st:'off',msg:'',en:0};return}
+    const c=await cliente(),{data:{session}}=await c.auth.getSession();if(!session){OB=[];ANOT={};if(N.on)desconectar();con=sinSesion();return}
     if(!con.en)con={...con,st:'cargando'};
     const yo=(await traer(c.from('perfiles').select('id,nombre,rol,activo').eq('id',session.user.id)))[0];
     const modo=yo?.activo?await permiso(yo):'',d=modo||!yo?.activo?null:await verTaller();if(!modo&&!d){OB=[];ANOT={};if(N.on)desconectar();con={st:'no',msg:'',en:0};return}
@@ -549,12 +553,12 @@ let low=false; // pantalla angosta
 /* calles alrededor del taller (Coco, 24/12): fábricas, servicios y vecinos quedan en su manzana, cruzando la calle */
 const conCalle=()=>slim()&&S.zones.some(z=>z.id=='vereda'),RUA=()=>conCalle()?low?2.4:3.8:0,atras=()=>RUA()?5.5+RUA():6.2,alLado=()=>RUA()?RUA()+.5:1,adelante=()=>RUA()?RUA()+.5:1.3;
 const slim=()=>S.plan.w>S.plan.d*2,along=()=>low&&slim(); // taller largo en pantalla angosta: se mira a lo largo, desde la calle
-const bench=()=>{if(!S.zones.some(z=>z.id=='vereda'))return[];const c=sites()[0],giro=along()||(!low&&!slim());return[giro?{k:'banco',giro,x:c.x+c.w-4,z:c.z-2.2,w:4,d:1.6}:{k:'banco',x:c.x-2.2,z:c.z,w:1.6,d:c.d}]};
+const bench=()=>{if(!S.zones.some(z=>z.id=='vereda'))return[];const c=sites()[0];/* los suplentes quedan de cara a la cámara «De frente» (Coco, 24/12): en el celular esa cámara mira desde la calle */return[along()?{k:'banco',x:c.x+c.w-1.9,z:c.z-4.2,w:1.6,d:3.8}:low||slim()?{k:'banco',giro:true,x:c.x-4.55,z:c.z+c.d-2.2,w:4,d:1.8}:{k:'banco',giro:true,x:c.x+c.w-4,z:c.z-2.2,w:4,d:1.6}]};
 const fabs=()=>S.zones.some(z=>z.id=='vereda')?[...FAB.filter(f=>!f.atras).map((f,i)=>({k:'fab',f,x:-S.plan.w/2+.3+i*7.3,z:-S.plan.d/2-atras(),w:6.7,d:5})),...FAB.filter(f=>f.atras).map((f,i)=>({k:'fab',f,x:slim()?S.plan.w/2+alLado():-S.plan.w/2-7.7,z:-S.plan.d/2+i*(slim()?5.38:5.6),w:6.7,d:5})),{k:'compras',x:-S.plan.w/2+.3+FAB.filter(f=>!f.atras).length*7.3,z:-S.plan.d/2-atras(),w:12,d:5}]:[];
 const casitas=()=>{const L=OB.filter(q=>q.etapa=='instalacion'),W=S.plan.w,D=S.plan.d,P=lugares(),w=4.4,d=3.4,out=[];if(!L.length)return out;
   if(along()){L.forEach((q,i)=>out.push({q,x:P[1].x-4.7*Math.floor((i+2)/3)-(i?1:0),z:P[0].z+((i+2)%3)*4.4,w:4,d:3.7}));return out}
   if(!low&&!slim()){const n=Math.max(3,Math.floor(D/4));L.forEach((q,i)=>out.push({q,x:P[0].x+Math.floor((i+2)/n)*5,z:P[0].z+((i+2)%n)*4,w,d}));return out}
-  const z=P[0].z,der=P[1].x+w+.8,izq=P[0].x-(bench().length?3:.8),c=[[P[1].x,z]];for(let x=der;x+w<=W/2+(slim()?6.7+alLado():.3);x+=w+.8)c.push([x,z]);for(let x=izq-w;x>=-W/2+(slim()?7.4:-.3);x-=w+.8)c.push([x,z]);
+  const z=P[0].z,der=P[1].x+w+.8,izq=P[0].x-(bench().length?5.1:.8),c=[[P[1].x,z]];for(let x=der;x+w<=W/2+(slim()?6.7+alLado():.3);x+=w+.8)c.push([x,z]);for(let x=izq-w;x>=-W/2+(slim()?7.4:-.3);x-=w+.8)c.push([x,z]);
   const n=Math.max(3,Math.floor((W+.8)/(w+.8)));for(let i=0;c.length<L.length;i++){const f=Math.floor(i/n);c.push([-(n*(w+.8)-.8)/2+(n-1-i%n)*(w+.8),z+(f+1)*4.6+.4])}
   L.forEach((q,i)=>out.push({q,x:c[i][0],z:c[i][1],w,d}));return out};
 // la playita va en la esquina de abajo a la izquierda (Coco, 23/12); en el celular, abajo de las fábricas
@@ -1069,8 +1073,8 @@ const notasHTML=q=>`<h2 style="margin-top:18px">Anotaciones</h2><form id="f-nota
 const filaObra=o=>{const v=plazo(o.entrega);return `<button class="row" data-act="pick" data-k="obra" data-id="${esc(o.id)}"><span aria-hidden="true">${v&&v.n<0?'⚠':o.play?'▶':o.etapa=='pausa'?'❚❚':'▪'}</span><span>${esc(o.cliente)}<small>${esc([o.obra!=o.cliente&&o.obra,o.sectores.join(', '),afuera3(o),txtEnc(o)&&'⚠ Falta encargar '+txtEnc(o)].filter(Boolean).join(' · '))}</small></span><small>${v?v.txt:''}</small></button>`};
 function panelObras(){const q=find(sel);if(q?.sim)return `<div class="card"><h2>Obra de prueba</h2><p>Es una simulación: así se ve el taller cuando una obra tiene el play encendido. No existe en Cerebrus y no se guarda nada.</p><p class="acts"><button class="btn primary" data-act="simular">Parar simulación</button><button class="btn" data-act="close">Cerrar</button></p></div>`;
   if(con.st=='off')return `<h2>${ONLINE?'Oficina virtual':'Obras de Cerebrus'}</h2><p>Entrá con tu usuario de Cerebrus${ONLINE?'.':' y cada obra aparece en el taller, según su etapa.'}</p><form class="card" id="f-entrar"><label>Mail<input name="mail" type="email" autocomplete="username" required></label><label>Clave<input name="clave" type="password" autocomplete="current-password" required></label>${con.msg?`<p role="alert"><b>${esc(con.msg)}</b></p>`:''}<button class="btn primary">Entrar</button></form><p class="muted">Se ven las obras y las ventas, sin montos.</p>`;
-  if(ONLINE&&!N.on&&con.st=='error')return `<div class="card" role="alert"><p><b>No se pudo abrir la oficina.</b> Puede ser la conexión a internet.</p><button class="btn primary" data-act="traer">Probar de nuevo</button></div>`;
-  if(con.st=='cargando')return '<p>Trayendo las obras…</p>';
+  if(ONLINE&&!N.on&&con.st=='error')return `<div class="card" role="alert"><p><b>No se pudo abrir el taller.</b> Puede ser la conexión a internet.</p><button class="btn primary" data-act="traer">Probar de nuevo</button></div>`;
+  if(con.st=='cargando')return ONLINE&&!N.on?'<div class="abriendo" role="status"><i aria-hidden="true"></i>Abriendo el taller…</div>':'<p>Trayendo las obras…</p>';
   if(con.st=='no')return '<p><b>Tu usuario no tiene acceso a la oficina virtual.</b></p><button class="btn" data-act="salir">Entrar con otro usuario</button>';
   let h=con.st=='error'?`<div class="card" role="alert"><p><b>${esc(con.msg)}</b></p>${con.en?`<p class="muted">Lo que ves es de ${ago(con.en)}.</p>`:''}<button class="btn" data-act="traer">Probar de nuevo</button></div>`:'';
   if(sel?.kind=='obra'&&q&&!CB){const v=plazo(q.entrega);h+=`<div class="card"><h2>${esc(q.cliente)}</h2>${q.obra&&q.obra!=q.cliente?`<p>${esc(q.obra)}</p>`:''}<p class="acts" style="margin:10px 0"><button class="btn primary" data-act="ir" data-h="obra=${esc(encodeURIComponent(q.obraId))}">Ver planos y mediciones</button></p><table><tr><td>Etapa</td><td>${ETAPAS[q.etapa][0]}</td></tr><tr><td>Reloj</td><td>${q.play?'En marcha':'Parado'}</td></tr>${q.fab.length?`<tr><td>Compras a</td><td>${q.fab.map(i=>FAB.find(f=>f.id==i).name).join(', ')}</td></tr>`:''}<tr><td>Entrega</td><td>${v?`${v.t}${v.n<0?' (atrasada)':''}`:'Sin fecha'}</td></tr>${q.nro?`<tr><td>Presupuesto</td><td>${esc(q.nro)}</td></tr>`:''}${q.sectores.length?`<tr><td>Sectores</td><td>${esc(q.sectores.join(', '))}</td></tr>`:''}</table>${MIRA?(afuera3(q)?`<p>${esc(afuera3(q))}</p>`:''):pinturaHTML(q)+FAB.filter(f=>f.enc).map(f=>encHTML(f,q)).join('')+notasHTML(q)}<p class="acts" style="margin-bottom:0"><button class="btn" data-act="ir" data-h="obra=${esc(encodeURIComponent(q.obraId))}">Ver en Cerebrus</button><button class="btn" data-act="close">Cerrar</button></p></div>`}
