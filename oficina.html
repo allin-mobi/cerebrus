@@ -225,11 +225,18 @@ function ensanchar(o){
   for(const p of o.people)if(p.pos)p.pos=p.place=='taller'&&!p.zone?[p.pos[0],p.pos[1]*K]:null;
   o.plan.d=b.plan.d;return o}
 // los talleres guardados antes de la camioneta la reciben una sola vez
-function conDucato(o){if(!o.ducato&&o.zones.some(z=>z.id=='playa')&&!o.items.some(i=>i.type=='ducato'))o.items.push(miTaller().items.find(i=>i.type=='ducato'));o.ducato=true;return conPerfiles(unDeposito(unTaller(conOficina(o))))}
+function conDucato(o){if(!o.ducato&&o.zones.some(z=>z.id=='playa')&&!o.items.some(i=>i.type=='ducato'))o.items.push(miTaller().items.find(i=>i.type=='ducato'));o.ducato=true;return conBisagras(conPerfiles(unDeposito(unTaller(conOficina(o)))))}
 /*<perfiles>*/
 // la perfilería de aluminio va en el rincón entre los baños del frente y la playa de maniobras (Coco, 24/12). Se agrega una sola vez
 function conPerfiles(o){const b=o.zones.find(z=>z.id=='banos'),p=o.zones.find(z=>z.id=='playa');if(o.perfiles)return o;o.perfiles=true;if(!b||!p||o.items.some(i=>i.type=='perfiles'))return o;const w=b.x-p.x;if(w>1.2)o.items.push({id:'iperfiles',type:'perfiles',name:'Perfilería de aluminio',x:p.x+w/2,z:b.z+b.d-.5,rot:0,w:w-.3,d:.8});return o}
 /*</perfiles>*/
+/*<bisagras>*/
+// la mitad derecha del banco de herramientas es «Stock bisagras», otro lugar de Argos (Coco, 29/12). Se parte una sola vez; el banco conserva su código (sus insumos siguen ahí)
+function conBisagras(o){if(o.bisagras)return o;o.bisagras=true;const b=o.items.find(i=>i.type=='estante'&&/^banco de herramientas$/i.test(String(i.name||'').trim())&&i.w>5);
+  if(!b||o.items.some(i=>/^stock bisagras$/i.test(String(i.name||'').trim())))return o;
+  const r=(b.rot||0)*Math.PI/180,q=b.w/4,m={...b,id:'ibisa',name:'Stock bisagras',x:b.x+q*Math.cos(r),z:b.z-q*Math.sin(r),w:b.w/2-.015};delete m.stock;
+  b.x-=q*Math.cos(r);b.z+=q*Math.sin(r);b.w=b.w/2-.015;o.items.push(m);return o}
+/*</bisagras>*/
 // la Oficina 1 se reparte una sola vez en sus tres sectores, cada uno con quien se sienta ahí
 const SECTORES=[];
 function conOficina(o){const i=o.oficina3?-1:o.zones.findIndex(z=>z.id=='ofi1');o.oficina3=true;if(i<0)return o;const z=o.zones[i],de={};
@@ -303,7 +310,7 @@ const fecha=v=>/^20\d\d-\d\d-\d\d$/.test(v||'')?v:null;
 function clean(o){ // todo lo que entra de afuera se revisa antes de usarlo
   if(!o||o.v!==1||!o.plan)throw Error('formato');
   const n=(v,d=0,a=-500,b=500)=>Number.isFinite(+v)?Math.min(b,Math.max(a,+v)):d,t=v=>String(v??'').slice(0,300),arr=v=>Array.isArray(v)?v:[],hr=v=>Number.isFinite(+v)?+v:Date.now();
-  return {v:1,ducato:!!o.ducato,perfiles:!!o.perfiles,oficina3:!!o.oficina3,demo:!!o.demo,plan:{w:n(o.plan.w,15,1),d:n(o.plan.d,10,1),image:!!o.plan.image},
+  return {v:1,ducato:!!o.ducato,perfiles:!!o.perfiles,bisagras:!!o.bisagras,oficina3:!!o.oficina3,demo:!!o.demo,plan:{w:n(o.plan.w,15,1),d:n(o.plan.d,10,1),image:!!o.plan.image},
    zones:arr(o.zones).map(z=>({id:t(z.id),name:z.id=='trab'&&z.name=='Área de trabajo'?'Taller':z.id=='gastor'&&z.name=='Gastor / Argos'?'Administración':z.id=='ofi2'&&z.name=='Oficina 2'?'Oficina Técnica':t(z.name),x:n(z.x),z:n(z.z),w:n(z.w,2,.3),d:n(z.d,2,.3),cond:COND[z.cond]?z.cond:'nada',note:t(z.note),upd:hr(z.upd),poly:Array.isArray(z.poly)&&z.poly.length>2?z.poly.map(q=>[n(q?.[0],0,0,1),n(q?.[1],0,0,1)]):null,...(typeof z.stock=='boolean'?{stock:z.stock}:{})})),
    walls:arr(o.walls).map(w=>({id:t(w.id),x1:n(w.x1),z1:n(w.z1),x2:n(w.x2),z2:n(w.z2)})),
    items:arr(o.items).filter(i=>ITEMS[i.type]).map(i=>({id:t(i.id),type:i.type,name:t(i.name),x:n(i.x),z:n(i.z),rot:n(i.rot),w:i.w?n(i.w,1,.02):null,d:i.d?n(i.d,1,.02):null,...(COND[i.cond]&&i.cond!='nada'||i.note?{cond:COND[i.cond]?i.cond:'nada',note:t(i.note),upd:hr(i.upd)}:{}),...(typeof i.stock=='boolean'?{stock:i.stock}:{})})),
@@ -333,7 +340,7 @@ async function empujar(){if(N.yendo||!N.on||!N.cambios)return;N.yendo=true;const
     else{N.v=data;N.cambios-=antes;if(N.cambios)N.t=setTimeout(empujar,300)}}
   catch(e){console.warn('Taller:',e?.message||e);toast('No se pudo guardar el cambio del taller. Se vuelve a probar solo.')}finally{N.yendo=false}}
 async function bajar(){const f=(await traer((await cliente()).from('oficina_estado').select('version,datos').eq('id',1)))[0];if(!f)throw Error('falta el taller guardado');if(N.cambios||drag||f.version==N.v)return;
-  const primera=!N.on,d=clean(f.datos),nuevo=faltaDeposito(d)||!d.perfiles;S=conDucato(ensanchar(d));N.v=f.version;N.on=true;undo=[];if(nuevo)subir();/* que Argos ya vea el depósito */if(primera){figs.clear();crew.clear();requestAnimationFrame(()=>view())}}
+  const primera=!N.on,d=clean(f.datos),nuevo=faltaDeposito(d)||!d.perfiles||!d.bisagras;S=conDucato(ensanchar(d));N.v=f.version;N.on=true;undo=[];if(nuevo)subir();/* que Argos ya vea el depósito */if(primera){figs.clear();crew.clear();requestAnimationFrame(()=>view())}}
 // quién puede entrar lo decide Cerebrus; sin esa lista todavía instalada, la copia de esta PC sigue como antes
 async function permiso(yo){const {data,error}=await(await cliente()).rpc('oficina_puede');if(!error)return data===true?'compartido':'';if(/PGRST202|42883/.test(error.code||'')||/could not find/i.test(error.message||''))return !ONLINE&&VEN.includes(yo.rol)?'local':'';throw error}
 function desconectar(){MIRA=false;AUS=[];LLEG={on:false,hoy:{},dias:{},de:''};clearTimeout(N.t);Object.assign(N,{on:false,v:0,cambios:0});undo=[];if(ONLINE)S=blank();else try{S=conDucato(ensanchar(clean(JSON.parse(localStorage.getItem(KEY)))))}catch{S=inicio()}figs.clear();crew.clear()}
